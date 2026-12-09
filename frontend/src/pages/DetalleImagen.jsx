@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import Avatar from "../atoms/Avatar.jsx";
-import BotonMeGusta from "../atoms/BotonMeGusta.jsx";
-import Ventana from "../molecules/Ventana.jsx";
-import BarraLateral from "../organism/BarraLateral.jsx";
+import Avatar from "../atoms/Avatar";
+import BotonMeGusta from "../atoms/BotonMeGusta";
+import Ventana from "../molecules/Ventana";
+import BarraLateral from "../organism/BarraLateral";
 import {
     USUARIO_ACTUAL,
     fechaCorta,
@@ -11,7 +11,7 @@ import {
     idDeLaDireccion,
     llamarApi,
     usuarioActual,
-} from "../servicios/api.js";
+} from "../servicios/api";
 
 // Cuenta una sola vista por imagen en cada sesión del navegador (recargar no suma vistas)
 function debeContarVista(imagenId) {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Ventana from "../molecules/Ventana.jsx";
-import { cerrarSesion, cerrarVentana, guardarSesion, llamarApi } from "../servicios/api.js";
+import Ventana from "../molecules/Ventana";
+import { cerrarSesion, cerrarVentana, guardarSesion, llamarApi } from "../servicios/api";
 
 const REGLAS_CONTRASENA = [
     {

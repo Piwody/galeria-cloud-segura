@@ -1,5 +1,5 @@
-import BarraLateral from "../organism/BarraLateral.jsx";
-import BarraPestanas from "../organism/BarraPestanas.jsx";
+import BarraLateral from "../organism/BarraLateral";
+import BarraPestanas from "../organism/BarraPestanas";
 
 const RESUMEN = [
     {

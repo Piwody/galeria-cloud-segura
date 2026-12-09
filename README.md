@@ -53,7 +53,7 @@ galeria-cloud-segura/
 │       ├── atoms/             Avatar, BotonMeGusta, IconoCorazon
 │       ├── molecules/         TarjetaImagen, Ventana, Campana
 │       ├── organism/          BarraLateral, BarraPestanas, Mosaico, PanelFiltros, ventanas
-│       ├── paginas/           Un componente por pantalla
+│       ├── pages/             Un componente por pantalla
 │       └── comun.css          Estilos compartidos
 ├── active-directory/         Fase 4 de AD: scripts, reportes y respaldo de GPO (acceso \\SERVER01\Muralia)
 ├── pruebas-seguridad/        Guiones de las pruebas de la Fase 4 de Seguridad

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import Campana from "../molecules/Campana.jsx";
-import BarraLateral from "../organism/BarraLateral.jsx";
-import BarraPestanas from "../organism/BarraPestanas.jsx";
-import Mosaico from "../organism/Mosaico.jsx";
-import PanelFiltros from "../organism/PanelFiltros.jsx";
-import VentanaCuenta from "../organism/VentanaCuenta.jsx";
-import VentanaNotificaciones from "../organism/VentanaNotificaciones.jsx";
-import useNotificaciones from "../servicios/useNotificaciones.js";
-import { colorAvatar, iniciales, llamarApi, usuarioActual } from "../servicios/api.js";
+import Campana from "../molecules/Campana";
+import BarraLateral from "../organism/BarraLateral";
+import BarraPestanas from "../organism/BarraPestanas";
+import Mosaico from "../organism/Mosaico";
+import PanelFiltros from "../organism/PanelFiltros";
+import VentanaCuenta from "../organism/VentanaCuenta";
+import VentanaNotificaciones from "../organism/VentanaNotificaciones";
+import useNotificaciones from "../servicios/useNotificaciones";
+import { colorAvatar, iniciales, llamarApi, usuarioActual } from "../servicios/api";
 
 const FILTROS_VACIOS = {
     visibilidad: "Todas",

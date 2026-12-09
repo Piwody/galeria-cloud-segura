@@ -1,5 +1,5 @@
-import Avatar from "../atoms/Avatar.jsx";
-import { esAdministrador, usuarioActual } from "../servicios/api.js";
+import Avatar from "../atoms/Avatar";
+import { esAdministrador, usuarioActual } from "../servicios/api";
 
 const MENU = [
     {

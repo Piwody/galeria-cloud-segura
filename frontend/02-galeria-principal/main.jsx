@@ -1,8 +1,13 @@
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./estilos.css";
-import GaleriaPrincipal from "../src/paginas/GaleriaPrincipal.jsx";
-import { protegerPagina } from "../src/servicios/api.js";
+import GaleriaPrincipal from "../src/pages/GaleriaPrincipal";
+import { protegerPagina } from "../src/servicios/api";
 
 if (protegerPagina(false)) {
-    createRoot(document.getElementById("root")).render(<GaleriaPrincipal />);
+    createRoot(document.getElementById("root")).render(
+        <StrictMode>
+            <GaleriaPrincipal />
+        </StrictMode>,
+    );
 }

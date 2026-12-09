@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import Avatar from "../atoms/Avatar.jsx";
-import Ventana from "../molecules/Ventana.jsx";
-import BarraLateral from "../organism/BarraLateral.jsx";
-import BarraPestanas from "../organism/BarraPestanas.jsx";
-import { cerrarVentana, llamarApi } from "../servicios/api.js";
+import Avatar from "../atoms/Avatar";
+import Ventana from "../molecules/Ventana";
+import BarraLateral from "../organism/BarraLateral";
+import BarraPestanas from "../organism/BarraPestanas";
+import { cerrarVentana, llamarApi } from "../servicios/api";
 
 const NUEVO_VACIO = {
     nombre: "",

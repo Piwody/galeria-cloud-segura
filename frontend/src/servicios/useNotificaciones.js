@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { USUARIO_ACTUAL, llamarApi } from "./api.js";
+import { USUARIO_ACTUAL, llamarApi } from "./api";
 
 // Las notificaciones son las imágenes que subieron otros usuarios.
 // "Limpiar" guarda la fecha de la última imagen vista.

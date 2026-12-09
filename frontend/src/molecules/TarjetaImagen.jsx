@@ -1,30 +1,22 @@
-import Avatar from "../atoms/Avatar.jsx";
-import BotonMeGusta from "../atoms/BotonMeGusta.jsx";
+import Avatar from "../atoms/Avatar";
+import BotonMeGusta from "../atoms/BotonMeGusta";
+import CategoriaImagen from "../atoms/CategoriaImagen";
+import DescripcionImagen from "../atoms/DescripcionImagen";
+import FotoImagen from "../atoms/FotoImagen";
+import TituloImagen from "../atoms/TituloImagen";
+import VisibilidadImagen from "../atoms/VisibilidadImagen";
 
-// Tarjeta de una imagen en la galería: foto, título, descripción, categoría,
-// visibilidad, autor y me gusta. Al hacer clic abre el detalle.
+// Tarjeta de una imagen en la galería. Al hacer clic abre el detalle.
 function TarjetaImagen({ imagen, altura, onCambio }) {
     return (
         <a class="tarjeta" href={"../04-detalle-imagen/index.html?id=" + imagen.id}>
-            <div class={"tarjeta-imagen " + altura}>
-                <img src={imagen.url} alt={imagen.titulo} />
-            </div>
+            <FotoImagen url={imagen.url} titulo={imagen.titulo} altura={altura} />
             <div class="tarjeta-info">
-                <h2 class="tarjeta-titulo">{imagen.titulo}</h2>
-                {imagen.descripcion && <p class="tarjeta-descripcion">{imagen.descripcion}</p>}
+                <TituloImagen titulo={imagen.titulo} />
+                {imagen.descripcion && <DescripcionImagen descripcion={imagen.descripcion} />}
                 <div class="tarjeta-fila">
-                    <span class="insignia insignia-crema">
-                        <img src="img/punto-oscuro.svg" alt="" width="6" height="6" />
-                        <span class="categoria">{imagen.categoria.nombre}</span>
-                    </span>
-                    <img
-                        class="visibilidad"
-                        src={imagen.visibilidad === "Privada" ? "img/candado.svg" : "img/mundo.svg"}
-                        alt={imagen.visibilidad}
-                        title={imagen.visibilidad}
-                        width="16"
-                        height="16"
-                    />
+                    <CategoriaImagen categoria={imagen.categoria.nombre} />
+                    <VisibilidadImagen visibilidad={imagen.visibilidad} />
                 </div>
                 <div class="tarjeta-fila">
                     <span class="autor">

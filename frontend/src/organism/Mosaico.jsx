@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import TarjetaImagen from "../molecules/TarjetaImagen.jsx";
+import TarjetaImagen from "../molecules/TarjetaImagen";
 
 const ALTURAS = ["alta", "media", "baja"];
 

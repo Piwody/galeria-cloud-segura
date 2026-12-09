@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import Ventana from "../molecules/Ventana.jsx";
-import BarraLateralRegistro from "../organism/BarraLateralRegistro.jsx";
-import { USUARIO_ACTUAL, cerrarVentana, esAdministrador, idDeLaDireccion, llamarApi } from "../servicios/api.js";
+import Ventana from "../molecules/Ventana";
+import BarraLateralRegistro from "../organism/BarraLateralRegistro";
+import { USUARIO_ACTUAL, cerrarVentana, esAdministrador, idDeLaDireccion, llamarApi } from "../servicios/api";
 
 const TIPOS_PERMITIDOS = ["image/jpeg", "image/png", "image/webp"];
 const TAMANO_MAXIMO = 10 * 1024 * 1024;

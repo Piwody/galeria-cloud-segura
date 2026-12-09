@@ -1,6 +1,6 @@
-import Avatar from "../atoms/Avatar.jsx";
-import Ventana from "../molecules/Ventana.jsx";
-import { fechaCorta, hora } from "../servicios/api.js";
+import Avatar from "../atoms/Avatar";
+import Ventana from "../molecules/Ventana";
+import { fechaCorta, hora } from "../servicios/api";
 
 function VentanaNotificaciones({ nuevas, onLimpiar }) {
     return (

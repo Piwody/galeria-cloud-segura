@@ -1,8 +1,13 @@
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./estilos.css";
-import GestionUsuarios from "../src/paginas/GestionUsuarios.jsx";
-import { protegerPagina } from "../src/servicios/api.js";
+import GestionUsuarios from "../src/pages/GestionUsuarios";
+import { protegerPagina } from "../src/servicios/api";
 
 if (protegerPagina(true)) {
-    createRoot(document.getElementById("root")).render(<GestionUsuarios />);
+    createRoot(document.getElementById("root")).render(
+        <StrictMode>
+            <GestionUsuarios />
+        </StrictMode>,
+    );
 }

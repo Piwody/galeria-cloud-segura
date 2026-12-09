@@ -6,7 +6,7 @@ Tecnología elegida: **React** (con Vite). El frontend del Avance 2/3 (HTML, CSS
 
 | Antes (Avance 3) | Ahora (Avance 4) |
 |---|---|
-| Un `index.html` + `script.js` por pantalla, con `document.createElement` | Un componente de React por pantalla (`frontend/src/paginas/`) |
+| Un `index.html` + `script.js` por pantalla, con `document.createElement` | Un componente de React por pantalla (`frontend/src/pages/`) |
 | `api.js` y `coleccion.js` sueltos | `frontend/src/servicios/api.js` (fetch, sesión) y `useNotificaciones.js` |
 | Se abría con Live Server | `npm run dev` para editar y `npm run build` para la versión de producción |
 | Se subía la carpeta del proyecto a S3 | Se sube la carpeta `frontend/dist` |
@@ -20,13 +20,13 @@ Tecnología elegida: **React** (con Vite). El frontend del Avance 2/3 (HTML, CSS
 
 | Requisito | Dónde |
 |---|---|
-| Obtener y mostrar imágenes dinámicamente | `paginas/GaleriaPrincipal.jsx` → `GET /imagenes`, `organism/Mosaico.jsx` |
+| Obtener y mostrar imágenes dinámicamente | `pages/GaleriaPrincipal.jsx` → `GET /imagenes`, `organism/Mosaico.jsx` |
 | Título, categoría y descripción de cada imagen | `molecules/TarjetaImagen.jsx` |
 | Filtrar por categoría | Chips de categorías: cada clic vuelve a pedir `GET /imagenes?categoria_id=` |
 | Buscador | Campo de búsqueda (título, descripción, autor y categoría) con `useState` |
-| Formulario de registro con validación | `paginas/RegistroImagen.jsx` → función `validar()` antes de enviar |
+| Formulario de registro con validación | `pages/RegistroImagen.jsx` → función `validar()` antes de enviar |
 | Actualizar la galería después de registrar | Al registrar vuelve a la galería, que pide la lista de nuevo y muestra el aviso "Imagen registrada" |
-| Detalle dinámico | `paginas/DetalleImagen.jsx` → `GET /imagenes/{id}` + "Más del autor" |
+| Detalle dinámico | `pages/DetalleImagen.jsx` → `GET /imagenes/{id}` + "Más del autor" |
 | Estados de carga y errores de conexión | Mensajes "Cargando…", errores de la API y "No se pudo conectar con la API" en `servicios/api.js` |
 | Seguridad de la sesión y permisos | Ver la sección "Seguridad incluida" |
 | CORS para el sitio de S3 | `backend/app/config.py` → `ORIGENES_PERMITIDOS` (acepta `s3-website` y `localhost`) |
@@ -106,5 +106,5 @@ http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com
 | 1:00 – 2:00 | Galería: imágenes cargadas desde la API, chips de categoría, buscador, filtros y orden. Abrir F12 → Red y mostrar `GET /imagenes?categoria_id=…` respondido por `localhost:8000`. | Integrante 1 |
 | 2:00 – 3:00 | Registro: mostrar los mensajes de validación, registrar una imagen y ver que aparece en la galería. En Red: `POST /imagenes/subida`, subida a S3 y `POST /imagenes`. | Integrante 2 |
 | 3:00 – 3:45 | Detalle: descripción, categoría, datos, "Más del autor", me gusta y guardar. | Integrante 3 |
-| 3:45 – 4:30 | Explicación técnica en VS Code: carpetas `atoms`, `molecules`, `organism` y `paginas`; `useState` para la búsqueda y los filtros; `useEffect` para pedir datos a la API; `servicios/api.js`; CORS en `config.py`; `npm run build` y `aws s3 sync`. | Integrante 3 |
+| 3:45 – 4:30 | Explicación técnica en VS Code: carpetas `atoms`, `molecules`, `organism` y `pages`; `useState` para la búsqueda y los filtros; `useEffect` para pedir datos a la API; `servicios/api.js`; CORS en `config.py`; `npm run build` y la subida a S3. | Integrante 3 |
 | 4:30 – 5:00 | Aporte de cada integrante (una frase cada uno) y cierre. | Todos |

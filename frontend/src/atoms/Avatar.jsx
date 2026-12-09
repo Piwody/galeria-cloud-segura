@@ -1,4 +1,4 @@
-import { colorAvatar, iniciales } from "../servicios/api.js";
+import { colorAvatar, iniciales } from "../servicios/api";
 
 // Círculo con las iniciales del usuario. El color depende de su id.
 function Avatar({ usuario, clase }) {

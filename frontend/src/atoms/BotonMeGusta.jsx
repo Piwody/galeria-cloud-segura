@@ -1,6 +1,6 @@
 import { useState } from "react";
-import IconoCorazon from "./IconoCorazon.jsx";
-import { USUARIO_ACTUAL, formatoNumero, llamarApi } from "../servicios/api.js";
+import IconoCorazon from "./IconoCorazon";
+import { USUARIO_ACTUAL, formatoNumero, llamarApi } from "../servicios/api";
 
 // Botón de corazón. Al tocarlo cambia al instante y luego confirma con la API.
 // Si la API falla, vuelve a como estaba.

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import Campana from "../molecules/Campana.jsx";
-import TarjetaImagen from "../molecules/TarjetaImagen.jsx";
-import BarraLateral from "../organism/BarraLateral.jsx";
-import BarraPestanas from "../organism/BarraPestanas.jsx";
-import useNotificaciones from "../servicios/useNotificaciones.js";
-import { USUARIO_ACTUAL, colorAvatar, iniciales, llamarApi, usuarioActual } from "../servicios/api.js";
+import Campana from "../molecules/Campana";
+import TarjetaImagen from "../molecules/TarjetaImagen";
+import BarraLateral from "../organism/BarraLateral";
+import BarraPestanas from "../organism/BarraPestanas";
+import useNotificaciones from "../servicios/useNotificaciones";
+import { USUARIO_ACTUAL, colorAvatar, iniciales, llamarApi, usuarioActual } from "../servicios/api";
 
 const ALTURAS = ["media", "alta", "baja", "media"];
 
