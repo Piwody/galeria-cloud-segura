@@ -68,3 +68,16 @@ class Favorito(Base):
     usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id", ondelete="CASCADE"), primary_key=True)
     imagen_id: Mapped[int] = mapped_column(ForeignKey("imagenes.id", ondelete="CASCADE"), primary_key=True)
     fecha: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+
+
+class RegistroAuditoria(Base):
+    """Bitácora de acciones críticas (CS-12). La API solo permite agregar y consultar, nunca editar ni borrar."""
+    __tablename__ = "registro_auditoria"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    fecha: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+    usuario_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    accion: Mapped[str] = mapped_column(String(40))
+    detalle: Mapped[str] = mapped_column(Text, default="")
+    ip: Mapped[str] = mapped_column(String(45), default="")
+    resultado: Mapped[str] = mapped_column(String(20), default="ok")

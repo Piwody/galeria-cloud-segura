@@ -35,3 +35,9 @@ TIPOS_PERMITIDOS = {
     "image/webp": ".webp",
 }
 TAMANO_MAXIMO = 10 * 1024 * 1024
+
+# Sesión: el login entrega un token firmado que vence a las 8 horas
+HORAS_SESION = 8
+# Política de contraseñas (RS-02): mínimo 12 caracteres, una mayúscula y un número
+LARGO_MINIMO_CONTRASENA = 12
+LARGO_MAXIMO_DESCRIPCION = 1000

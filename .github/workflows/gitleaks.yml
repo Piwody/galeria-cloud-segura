@@ -1,0 +1,23 @@
+# CS-11 · Detección de secretos: revisa cada push y pull request con Gitleaks.
+# Si encuentra una clave (por ejemplo de AWS), el pipeline falla y el cambio no se integra.
+name: Detección de secretos
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Instalar Gitleaks 8.21.2
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
+      - name: Revisar todo el historial
+        run: ./gitleaks git --redact --verbose --exit-code 1 .

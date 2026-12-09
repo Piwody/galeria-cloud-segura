@@ -21,7 +21,7 @@ La aplicación tiene tres roles:
 ## Arquitectura
 
 ```
-Navegador ──► Frontend (HTML, CSS y JavaScript) publicado en S3 (muralia-app-913051689392)
+Navegador ──► Frontend en React (versión de producción de Vite) publicado en S3 (muralia-app-913051689392)
    │
    │ 1. POST /imagenes/subida  ──► FastAPI firma un permiso de 5 minutos
    │ 2. POST directo a S3       ──► el archivo se guarda en el bucket muralia-media-913051689392
@@ -43,9 +43,20 @@ y datos de las imágenes (con su URL de S3)
 
 ```
 galeria-cloud-segura/
-├── index.html                 Redirige al inicio de sesión
-├── api.js                     Conexión del frontend con la API
-├── 01-inicio-sesion/ … 08-seguridad/   Una carpeta por pantalla
+├── frontend/                  Aplicación en React (Vite)
+│   ├── index.html             Redirige al inicio de sesión
+│   ├── 01-inicio-sesion/ … 09-guardados/   Una página por pantalla: index.html, main.jsx y el style.css del Avance 2
+│   ├── public/                Íconos e imágenes de cada pantalla y error.html
+│   ├── .env                   Dirección de la API (VITE_API_URL=http://localhost:8000)
+│   └── src/
+│       ├── servicios/         api.js (fetch a la API, sesión) y useNotificaciones.js
+│       ├── atoms/             Avatar, BotonMeGusta, IconoCorazon
+│       ├── molecules/         TarjetaImagen, Ventana, Campana
+│       ├── organism/          BarraLateral, BarraPestanas, Mosaico, PanelFiltros, ventanas
+│       ├── paginas/           Un componente por pantalla
+│       └── comun.css          Estilos compartidos
+├── active-directory/         Fase 4 de AD: scripts, reportes y respaldo de GPO (acceso \\SERVER01\Muralia)
+├── pruebas-seguridad/        Guiones de las pruebas de la Fase 4 de Seguridad
 ├── despliegue/
 │   ├── politica-bucket.json            Lectura pública del sitio web
 │   ├── politica-bucket-imagenes.json   Lectura pública de la carpeta imagenes/
@@ -59,7 +70,8 @@ galeria-cloud-segura/
         ├── database.py        Conexión a SQLite (o a RDS PostgreSQL, opcional)
         ├── models.py          Tablas: usuarios, categorías, imágenes
         ├── schemas.py         Datos que entran y salen de la API
-        ├── seguridad.py       Cifrado de contraseñas
+        ├── seguridad.py       Argon2id, token de sesión firmado y bloqueo de intentos
+        ├── autenticacion.py   Usuario del token y verificación de rol en cada petición
         ├── s3.py              Conexión con Amazon S3 (firmar subidas, comprobar y borrar)
         ├── datos_iniciales.py Datos de ejemplo de la primera vez
         ├── routers/           Endpoints de cada recurso
@@ -109,14 +121,15 @@ Con el backend encendido, la documentación interactiva está en http://localhos
 
 | Pantalla | Qué hace con la API |
 |---|---|
-| `02` Galería | Lista las imágenes y las categorías, y filtra por categoría |
+| `01` Inicio de sesión | Inicia sesión y registra usuarios nuevos |
+| `02` Galería | Lista las imágenes y las categorías, filtra por categoría (en la API), busca y ordena |
 | `03` Registro | Registra imágenes, crea categorías nuevas y edita imágenes (`?id=`) |
 | `04` Detalle | Muestra una imagen (`?id=`), otras del mismo autor y la elimina |
 | `05` Usuarios | Lista, registra, edita, suspende y elimina usuarios |
+| `06`, `07`, `09` | Mis imágenes, favoritos y guardados del usuario |
 
-| `01` Inicio de sesión | Inicia sesión y registra usuarios nuevos |
 
-Las pantallas `06`, `07` y `08` siguen siendo solo diseño. Las imágenes nuevas se registran a nombre del usuario que inició sesión.
+La pantalla `08` sigue siendo solo diseño. Las imágenes nuevas se registran a nombre del usuario que inició sesión.
 
 ## Cómo ejecutar el backend
 
@@ -160,9 +173,17 @@ Navegador ──► uploads/<id>.jpg ──► Lambda muralia-moderacion ──�
 - Cada objeto queda etiquetado como `moderacion=approved` o `moderacion=rejected`.
 - Seguridad del bucket: cifrado AES-256, versionado, solo HTTPS, solo formatos de imagen y lectura pública únicamente en `approved/`.
 
-## Cómo ver el frontend en el computador
+## Cómo ver el frontend en el computador (React)
 
-Abre la carpeta del proyecto en VS Code y abre cualquier `index.html` con **Live Server**. El backend debe estar encendido.
+Con el backend encendido, en otra terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Se abre en http://localhost:5173. Al guardar un archivo, la página se actualiza sola.
 
 ## Sitio publicado en Amazon S3
 
@@ -174,10 +195,10 @@ http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com
 
 ## Cómo publicar el frontend en Amazon S3
 
-1. En la consola de AWS entra a **S3** y crea un bucket, por ejemplo `muralia-app-913051689392`.
-2. En **Bloquear acceso público**, desmarca la opción y confirma.
-3. Sube el contenido de la carpeta del proyecto **menos la carpeta `backend`**: `index.html`, `api.js` y las carpetas `01-…` a `08-…`. Arrastra las carpetas completas para que se conserven las rutas.
-4. En **Propiedades → Alojamiento de sitios web estáticos**, actívalo con documento de índice `index.html`.
+1. Genera la versión de producción: `cd frontend`, `npm install` y `npm run build`. Queda en la carpeta `frontend/dist`.
+2. En la consola de AWS entra a **S3** y crea un bucket, por ejemplo `muralia-app-913051689392`. En **Bloquear acceso público**, desmarca la opción y confirma.
+3. Sube **el contenido** de `frontend/dist` (no la carpeta `dist` en sí): `index.html`, `error.html`, `assets/` y las carpetas `01-…` a `09-…`. O desde la terminal: `aws s3 sync frontend/dist s3://muralia-app-913051689392 --delete`.
+4. En **Propiedades → Alojamiento de sitios web estáticos**, actívalo con documento de índice `index.html` y documento de error `error.html`.
 5. En **Permisos → Política del bucket**, pega [politica-bucket.json](despliegue/politica-bucket.json). Si usas otro bucket, cambia `muralia-app-913051689392` por su nombre.
 6. Abre el **punto de enlace del sitio web** que aparece en Propiedades (`http://…s3-website-…amazonaws.com`).
 
@@ -218,7 +239,8 @@ python -m uvicorn app.main:app --reload
 
 ## Tecnologías
 
-- **HTML5 y CSS3**: estructura y estilos, con Flexbox, Grid y media queries.
+- **React y Vite**: componentes, estado (`useState`, `useEffect`) y versión de producción del frontend.
+- **CSS3**: los estilos del Avance 2, con Flexbox, Grid y media queries.
 - **JavaScript**: `fetch()` para comunicarse con la API.
 - **Python, FastAPI y Uvicorn**: la API.
 - **SQLAlchemy y SQLite**: la base de datos local.

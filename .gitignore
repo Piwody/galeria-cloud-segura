@@ -4,3 +4,5 @@ __pycache__/
 backend/galeria.db
 backend/galeria.db.bak
 backend/uploads/
+
+backend/.secreto_sesion

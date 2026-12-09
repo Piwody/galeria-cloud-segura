@@ -46,7 +46,7 @@ IMAGENES = [
     ("Iglesia de San Francisco", "imagen-12.svg", "Arquitectura", "gabriel.teran@muralia.com", "Pública", "Fachada de la iglesia."),
 ]
 
-CARPETA_EJEMPLOS = CARPETA_BACKEND.parent / "02-galeria-principal" / "img"
+CARPETA_EJEMPLOS = CARPETA_BACKEND.parent / "frontend" / "public" / "02-galeria-principal" / "img"
 
 
 def cargar_datos_iniciales(sesion: Session):

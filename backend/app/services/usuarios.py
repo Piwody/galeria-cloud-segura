@@ -1,10 +1,12 @@
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Usuario
 from app.schemas import InicioSesion, UsuarioActualizar, UsuarioCrear, UsuarioRespuesta
-from app.seguridad import cifrar_contrasena, verificar_contrasena
+from app.seguridad import (cifrar_contrasena, limpiar_fallos, necesita_migrar, registrar_fallo,
+                           segundos_de_bloqueo, verificar_contrasena)
+from app.services import auditoria
 
 
 def a_respuesta(usuario: Usuario) -> UsuarioRespuesta:
@@ -92,13 +94,33 @@ def eliminar(sesion: Session, usuario_id: int):
     sesion.commit()
 
 
-def iniciar_sesion(sesion: Session, datos: InicioSesion) -> Usuario:
+def iniciar_sesion(sesion: Session, datos: InicioSesion, request: Request | None = None) -> Usuario:
     identificador = datos.identificador.strip().lower()
+    ip = auditoria.ip_de(request)
+    espera = segundos_de_bloqueo(identificador, ip)
+    if espera:
+        auditoria.registrar(sesion, "login_bloqueado", None, request, identificador, resultado="denegado")
+        raise HTTPException(429, f"Demasiados intentos fallidos. Intenta de nuevo en {(espera + 59) // 60} minutos",
+                            headers={"Retry-After": str(espera)})
     usuario = sesion.scalar(select(Usuario).where(
         or_(Usuario.correo == identificador, Usuario.usuario == identificador)
     ))
     if usuario is None or not verificar_contrasena(datos.contrasena, usuario.contrasena):
+        bloqueada = registrar_fallo(identificador, ip)
+        auditoria.registrar(sesion, "login_fallido", usuario.id if usuario else None, request,
+                            identificador, resultado="fallido")
+        if bloqueada:
+            auditoria.registrar(sesion, "cuenta_bloqueada", usuario.id if usuario else None, request,
+                                f"{identificador}: 5 intentos fallidos, bloqueo de 15 min", resultado="denegado")
         raise HTTPException(401, "Correo, usuario o contraseña incorrectos")
     if usuario.estado != "Activo":
+        auditoria.registrar(sesion, "login_cuenta_inactiva", usuario.id, request, usuario.estado,
+                            resultado="denegado")
         raise HTTPException(403, f"Tu cuenta está {usuario.estado.lower()[:-1]}a. Habla con un administrador")
+    limpiar_fallos(identificador)
+    # Migración a Argon2id (H-05): el hash viejo se reemplaza en el primer login correcto
+    if necesita_migrar(usuario.contrasena):
+        usuario.contrasena = cifrar_contrasena(datos.contrasena)
+        sesion.commit()
+    auditoria.registrar(sesion, "login_correcto", usuario.id, request)
     return usuario

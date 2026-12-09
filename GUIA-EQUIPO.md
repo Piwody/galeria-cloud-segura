@@ -7,7 +7,7 @@ Esta guía es para que cualquiera del grupo pueda encender Muralia en su computa
 ```
 Tu navegador
    │
-   ├── Páginas (HTML, CSS, JS) ──► desde S3 (enlace público) o desde Live Server (para editar)
+   ├── Páginas (React) ──► desde S3 (enlace público) o con npm run dev (para editar)
    │
    └── Datos ──► API local FastAPI en TU computador (http://localhost:8000)
                     │
@@ -31,11 +31,11 @@ winget install -e --id Amazon.AWSCLI --accept-package-agreements --accept-source
 winget install -e --id Microsoft.VisualStudioCode --accept-package-agreements --accept-source-agreements
 ```
 
-Cierra PowerShell y ábrelo de nuevo para que reconozca los programas. Luego instala la extensión **Live Server** de VS Code:
-
 ```powershell
-code --install-extension ritwickdey.LiveServer
+winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements
 ```
+
+Cierra PowerShell y ábrelo de nuevo para que reconozca los programas. Node.js trae `npm`, que se usa para el frontend en React.
 
 Si algún `winget` dice que el programa ya está instalado, no pasa nada: sigue con el siguiente.
 
@@ -113,7 +113,7 @@ Tienes dos formas. Las dos usan tu backend.
 | Para… | Abre | Notas |
 |---|---|---|
 | Ver la versión publicada (la del video) | http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com | La primera vez, en el ícono de la barra de direcciones permite el **acceso a la red local** y recarga. |
-| Editar el código y ver los cambios en vivo | VS Code → abre la carpeta `galeria-cloud-segura` → clic derecho en `index.html` → **Open with Live Server** | Se abre en `http://127.0.0.1:5500`. |
+| Editar el código y ver los cambios en vivo | En otra terminal: `cd frontend`, `npm install` (solo la primera vez) y `npm run dev` | Se abre en `http://localhost:5173`. |
 
 ### Usuarios de ejemplo
 
@@ -134,7 +134,7 @@ Los administradores ven además **Usuarios** y **Seguridad** en el menú.
 
 | Qué cambias | Dónde | Cómo se ve el cambio |
 |---|---|---|
-| Diseño, textos, pantallas | Carpetas `01-…` a `09-…`, `api.js`, `comun.css`, `coleccion.js` | Guarda el archivo (Ctrl + S) y **Live Server recarga la página solo**. |
+| Diseño, textos, pantallas | `frontend/src/…` (componentes) y `frontend/0X-…/style.css` (estilos) | Guarda el archivo (Ctrl + S) y **Vite recarga la página solo**. |
 | Lógica de la API, reglas, base de datos | `backend/app/…` | Guarda el archivo y **uvicorn se reinicia solo** (por el `--reload`). Mira la terminal por si sale un error. |
 | Probar un endpoint sin la página | http://localhost:8000/docs | Elige el endpoint → **Try it out** → **Execute**. |
 
@@ -173,7 +173,9 @@ Solo cuando los cambios ya estén probados **y subidos a GitHub**. Desde la carp
 
 ```powershell
 cd $HOME\Documents\galeria-cloud-segura
-aws s3 sync . s3://muralia-app-913051689392 --delete --exclude ".git/*" --exclude ".gitignore" --exclude ".vscode/*" --exclude ".venv/*" --exclude "backend/*" --exclude "despliegue/*" --exclude "*.md"
+cd frontend
+npm run build
+aws s3 sync dist s3://muralia-app-913051689392 --delete
 ```
 
 Después abre el enlace de S3 y recarga con **Ctrl + F5**. Como el bucket tiene control de versiones, si algo sale mal se puede volver a la versión anterior de cualquier archivo.
@@ -199,7 +201,6 @@ python -m uvicorn app.main:app --reload
 | "No se pudo conectar con el servidor" | El backend está apagado o el navegador lo bloquea | Enciende el backend (paso 5) y permite el **acceso a la red local** en la barra de direcciones |
 | "El backend no pudo conectarse con AWS S3" | Falta tu clave o está mal | Repite `aws configure` y revisa con `aws sts get-caller-identity` |
 | La galería sale vacía | La primera vez el backend arrancó sin clave y no pudo subir los ejemplos | Configura la clave y haz el paso 10 |
-| La página se recarga sola a cada rato | Live Server está vigilando la base de datos | Usa la carpeta completa del repo (trae `.vscode/settings.json`) y reinicia Live Server |
 | `No module named 'app'` | Corriste `uvicorn` fuera de la carpeta `backend` | Usa `.\iniciar.ps1` desde la carpeta principal, o `cd backend` antes |
 | `[Errno 10048]` o puerto 8000 en uso | Ya hay un backend encendido | Cierra la otra ventana del backend o reinicia el computador |
 | No puedo iniciar sesión con Sofía o Andrés | Están inactiva y suspendido a propósito | Usa otro usuario de la tabla |

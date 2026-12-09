@@ -1,0 +1,3 @@
+﻿"Name";"DNSHostName";"Enabled";"OperatingSystem";"DistinguishedName"
+"SERVER01";"SERVER01.adlab.local";"True";"Windows Server 2025 Standard Evaluation";"CN=SERVER01,OU=Domain Controllers,DC=adlab,DC=local"
+"CLIENT01";"CLIENT01.adlab.local";"True";"Windows 11 Enterprise Evaluation";"CN=CLIENT01,OU=Equipos,OU=Galeria,DC=adlab,DC=local"

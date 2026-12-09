@@ -1,0 +1,6 @@
+﻿"Name";"AccountName";"AccessControlType";"AccessRight"
+"Galeria";"ADLAB\DL_Galeria_ControlTotal";"Allow";"Full"
+"Galeria";"ADLAB\DL_Galeria_Propuesta";"Allow";"Change"
+"Galeria";"ADLAB\DL_Galeria_Publicacion";"Allow";"Change"
+"Galeria";"ADLAB\DL_Galeria_Aprobacion";"Allow";"Change"
+"Galeria";"ADLAB\DL_Galeria_Lectura";"Allow";"Read"

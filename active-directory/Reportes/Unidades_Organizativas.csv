@@ -1,0 +1,6 @@
+﻿"Name";"DistinguishedName"
+"Galeria";"OU=Galeria,DC=adlab,DC=local"
+"Usuarios";"OU=Usuarios,OU=Galeria,DC=adlab,DC=local"
+"Grupos";"OU=Grupos,OU=Galeria,DC=adlab,DC=local"
+"Cuentas_Admin";"OU=Cuentas_Admin,OU=Galeria,DC=adlab,DC=local"
+"Equipos";"OU=Equipos,OU=Galeria,DC=adlab,DC=local"

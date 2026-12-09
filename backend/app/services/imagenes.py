@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app import s3
 from app.config import S3_CARPETA, TAMANO_MAXIMO, TIPOS_PERMITIDOS
-from app.models import Favorito, Imagen, MeGusta
+from app.models import Favorito, Imagen, MeGusta, Usuario
 from app.schemas import (FirmaSubida, ImagenActualizar, ImagenCrear, ImagenRespuesta,
                          SolicitudSubida)
 from app.services import categorias, usuarios
@@ -38,8 +38,28 @@ def buscar(sesion: Session, imagen_id: int) -> Imagen:
     return imagen
 
 
-def listar(sesion: Session, categoria_id: int | None, usuario_id: int | None) -> list[Imagen]:
+def puede_ver(imagen: Imagen, visitante: Usuario | None) -> bool:
+    """Una imagen privada solo la ven su autor y los administradores (H-03)."""
+    if imagen.visibilidad != "Privada":
+        return True
+    return visitante is not None and (visitante.id == imagen.usuario_id or visitante.rol == "Administrador")
+
+
+def buscar_visible(sesion: Session, imagen_id: int, visitante: Usuario | None) -> Imagen:
+    imagen = buscar(sesion, imagen_id)
+    if not puede_ver(imagen, visitante):
+        # 404 y no 403: así no se revela que la imagen privada existe
+        raise HTTPException(404, "La imagen no existe")
+    return imagen
+
+
+def listar(sesion: Session, categoria_id: int | None, usuario_id: int | None,
+           visitante: Usuario | None = None) -> list[Imagen]:
     consulta = select(Imagen).order_by(Imagen.fecha_registro.desc())
+    if visitante is None:
+        consulta = consulta.where(Imagen.visibilidad != "Privada")
+    elif visitante.rol != "Administrador":
+        consulta = consulta.where((Imagen.visibilidad != "Privada") | (Imagen.usuario_id == visitante.id))
     if categoria_id is not None:
         consulta = consulta.where(Imagen.categoria_id == categoria_id)
     if usuario_id is not None:
@@ -47,18 +67,16 @@ def listar(sesion: Session, categoria_id: int | None, usuario_id: int | None) ->
     return list(sesion.scalars(consulta))
 
 
-def listar_guardadas(sesion: Session, usuario_id: int) -> list[Imagen]:
-    usuarios.buscar(sesion, usuario_id)
+def listar_guardadas(sesion: Session, visitante: Usuario) -> list[Imagen]:
     consulta = (select(Imagen).join(Favorito, Favorito.imagen_id == Imagen.id)
-                .where(Favorito.usuario_id == usuario_id).order_by(Favorito.fecha.desc()))
-    return list(sesion.scalars(consulta))
+                .where(Favorito.usuario_id == visitante.id).order_by(Favorito.fecha.desc()))
+    return [i for i in sesion.scalars(consulta) if puede_ver(i, visitante)]
 
 
-def listar_con_me_gusta(sesion: Session, usuario_id: int) -> list[Imagen]:
-    usuarios.buscar(sesion, usuario_id)
+def listar_con_me_gusta(sesion: Session, visitante: Usuario) -> list[Imagen]:
     consulta = (select(Imagen).join(MeGusta, MeGusta.imagen_id == Imagen.id)
-                .where(MeGusta.usuario_id == usuario_id).order_by(MeGusta.fecha.desc()))
-    return list(sesion.scalars(consulta))
+                .where(MeGusta.usuario_id == visitante.id).order_by(MeGusta.fecha.desc()))
+    return [i for i in sesion.scalars(consulta) if puede_ver(i, visitante)]
 
 
 def sumar_vista(sesion: Session, imagen: Imagen):
@@ -66,9 +84,9 @@ def sumar_vista(sesion: Session, imagen: Imagen):
     sesion.commit()
 
 
-def _alternar(sesion: Session, modelo, imagen_id: int, usuario_id: int) -> Imagen:
-    imagen = buscar(sesion, imagen_id)
-    usuarios.buscar(sesion, usuario_id)
+def _alternar(sesion: Session, modelo, imagen_id: int, visitante: Usuario) -> Imagen:
+    imagen = buscar_visible(sesion, imagen_id, visitante)
+    usuario_id = visitante.id
     existente = sesion.get(modelo, (usuario_id, imagen_id))
     if existente is None:
         sesion.add(modelo(usuario_id=usuario_id, imagen_id=imagen_id))
@@ -79,17 +97,20 @@ def _alternar(sesion: Session, modelo, imagen_id: int, usuario_id: int) -> Image
     return imagen
 
 
-def alternar_me_gusta(sesion: Session, imagen_id: int, usuario_id: int) -> Imagen:
-    return _alternar(sesion, MeGusta, imagen_id, usuario_id)
+def alternar_me_gusta(sesion: Session, imagen_id: int, visitante: Usuario) -> Imagen:
+    return _alternar(sesion, MeGusta, imagen_id, visitante)
 
 
-def alternar_guardada(sesion: Session, imagen_id: int, usuario_id: int) -> Imagen:
-    return _alternar(sesion, Favorito, imagen_id, usuario_id)
+def alternar_guardada(sesion: Session, imagen_id: int, visitante: Usuario) -> Imagen:
+    return _alternar(sesion, Favorito, imagen_id, visitante)
 
 
-def verificar_autor(imagen: Imagen, usuario_id: int):
-    if imagen.usuario_id != usuario_id:
-        raise HTTPException(403, "Solo el autor de la imagen puede editarla o eliminarla")
+def verificar_autor(imagen: Imagen, usuario: Usuario, permitir_admin: bool = False):
+    if imagen.usuario_id == usuario.id:
+        return
+    if permitir_admin and usuario.rol == "Administrador":
+        return
+    raise HTTPException(403, "Solo el autor de la imagen puede editarla o eliminarla")
 
 
 def firmar_subida(sesion: Session, datos: SolicitudSubida) -> FirmaSubida:
@@ -104,9 +125,8 @@ def firmar_subida(sesion: Session, datos: SolicitudSubida) -> FirmaSubida:
         raise HTTPException(503, "El backend no pudo conectarse con AWS S3. Revisa las credenciales")
 
 
-def crear(sesion: Session, datos: ImagenCrear) -> Imagen:
+def crear(sesion: Session, datos: ImagenCrear, autor: Usuario) -> Imagen:
     categorias.buscar(sesion, datos.categoria_id)
-    usuarios.buscar(sesion, datos.usuario_id)
 
     clave = s3.clave_de(datos.url)
     if clave is None:
@@ -140,7 +160,7 @@ def crear(sesion: Session, datos: ImagenCrear) -> Imagen:
         descripcion=datos.descripcion,
         visibilidad=datos.visibilidad,
         categoria_id=datos.categoria_id,
-        usuario_id=datos.usuario_id,
+        usuario_id=autor.id,
     )
     sesion.add(imagen)
     sesion.commit()
@@ -148,9 +168,9 @@ def crear(sesion: Session, datos: ImagenCrear) -> Imagen:
     return imagen
 
 
-def actualizar(sesion: Session, imagen_id: int, datos: ImagenActualizar, usuario_id: int) -> Imagen:
-    imagen = buscar(sesion, imagen_id)
-    verificar_autor(imagen, usuario_id)
+def actualizar(sesion: Session, imagen_id: int, datos: ImagenActualizar, usuario: Usuario) -> Imagen:
+    imagen = buscar_visible(sesion, imagen_id, usuario)
+    verificar_autor(imagen, usuario)
     if datos.categoria_id is not None and datos.categoria_id != imagen.categoria_id:
         nueva = categorias.buscar(sesion, datos.categoria_id)
         # Si cambia la categoría, el archivo también cambia de carpeta en S3
@@ -174,9 +194,10 @@ def actualizar(sesion: Session, imagen_id: int, datos: ImagenActualizar, usuario
     return imagen
 
 
-def eliminar(sesion: Session, imagen_id: int, usuario_id: int):
-    imagen = buscar(sesion, imagen_id)
-    verificar_autor(imagen, usuario_id)
+def eliminar(sesion: Session, imagen_id: int, usuario: Usuario):
+    imagen = buscar_visible(sesion, imagen_id, usuario)
+    # El Administrador puede eliminar cualquier imagen (H-08)
+    verificar_autor(imagen, usuario, permitir_admin=True)
     clave = s3.clave_de(imagen.url)
     sesion.delete(imagen)
     sesion.commit()

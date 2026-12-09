@@ -1,0 +1,3 @@
+/* Estilos de la pantalla (Avance 2) y luego los componentes compartidos */
+@import "./style.css";
+@import "../src/comun.css";
