@@ -2,13 +2,13 @@ import Skeleton from "../atoms/Skeleton";
 
 function TarjetaSkeleton({ altura }) {
     return (
-        <div class="tarjeta">
+        <div className="tarjeta">
             <Skeleton clase={"tarjeta-imagen " + altura} />
-            <div class="tarjeta-info">
+            <div className="tarjeta-info">
                 <Skeleton clase="skeleton-titulo" />
                 <Skeleton clase="skeleton-linea" />
                 <Skeleton clase="skeleton-linea corta" />
-                <div class="tarjeta-fila">
+                <div className="tarjeta-fila">
                     <Skeleton clase="skeleton-chip" />
                     <Skeleton clase="skeleton-circulo" />
                 </div>

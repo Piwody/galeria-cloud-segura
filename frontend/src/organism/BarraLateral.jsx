@@ -47,8 +47,8 @@ const ADMINISTRACION = [
 
 function enlaces(lista, activo) {
     return lista.map((opcion) => (
-        <a key={opcion.clave} href={opcion.enlace} class={opcion.clave === activo ? "menu-item activo" : "menu-item"}>
-            <opcion.icono size={20} color={opcion.clave === activo ? "#FFEFB3" : "white"} />
+        <a key={opcion.clave} href={opcion.enlace} className={opcion.clave === activo ? "menu-item activo" : "menu-item"}>
+            <opcion.icono size={20} color={opcion.clave === activo ? "var(--uide-dorado-claro)" : "white"} />
             {opcion.texto}
         </a>
     ));
@@ -59,26 +59,26 @@ function BarraLateral({ activo }) {
     const esAdmin = esAdministrador();
 
     return (
-        <aside class="barra-lateral solo-escritorio">
-            <div class="logo">
-                <LogoFlor size={30} color="#FFEFB3" />
-                <span class="logo-texto">Muralia</span>
+        <aside className="barra-lateral solo-escritorio">
+            <div className="logo">
+                <LogoFlor size={30} color="var(--uide-dorado-claro)" />
+                <span className="logo-texto">Muralia</span>
             </div>
-            <p class="logo-subtitulo">Galería Cloud Segura</p>
+            <p className="logo-subtitulo">Galería Cloud Segura</p>
 
-            <p class="menu-titulo">Menú</p>
-            <nav class="menu">{enlaces(MENU, activo)}</nav>
+            <p className="menu-titulo">Menú</p>
+            <nav className="menu">{enlaces(MENU, activo)}</nav>
 
-            {esAdmin && <p class="menu-titulo menu-titulo-admin">Administración</p>}
-            {esAdmin && <nav class="menu">{enlaces(ADMINISTRACION, activo)}</nav>}
+            {esAdmin && <p className="menu-titulo menu-titulo-admin">Administración</p>}
+            {esAdmin && <nav className="menu">{enlaces(ADMINISTRACION, activo)}</nav>}
 
-            <div class="usuario-actual">
+            <div className="usuario-actual">
                 <Avatar usuario={usuario} />
-                <div class="usuario-actual-datos">
-                    <p class="usuario-actual-nombre">{usuario.nombre}</p>
-                    {esAdmin && <p class="usuario-actual-rol">{usuario.rol}</p>}
+                <div className="usuario-actual-datos">
+                    <p className="usuario-actual-nombre">{usuario.nombre}</p>
+                    {esAdmin && <p className="usuario-actual-rol">{usuario.rol}</p>}
                 </div>
-                <a href="../01-inicio-sesion/index.html" class="salir">
+                <a href="../01-inicio-sesion/index.html" className="salir">
                     <LuLogOut size={20} color="white" title="Cerrar sesión" />
                 </a>
             </div>

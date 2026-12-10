@@ -5,11 +5,11 @@
 }
 
 body {
-    background-color: #FBF8EF;
+    background-color: var(--uide-papel);
     font-family: "Arimo", sans-serif;
     font-size: 14px;
     line-height: 1.5;
-    color: #013E37;
+    color: var(--uide-texto);
 }
 
 a {
@@ -20,7 +20,7 @@ a {
 button {
     font-family: "Arimo", sans-serif;
     font-size: 14px;
-    color: #013E37;
+    color: var(--uide-vino-oscuro);
     cursor: pointer;
 }
 
@@ -37,19 +37,19 @@ img {
     height: 40px;
     border-radius: 50%;
     font-weight: bold;
-    color: #FFEFB3;
+    color: var(--uide-dorado-claro);
 }
 
 .avatar-verde {
-    background-color: #0A5A50;
+    background-color: var(--uide-vino);
 }
 
 .avatar-verde-oscuro {
-    background-color: #013E37;
+    background-color: var(--uide-vino-oscuro);
 }
 
 .avatar-vino {
-    background-color: #963F38;
+    background-color: var(--uide-azul);
 }
 
 .insignia {
@@ -64,7 +64,7 @@ img {
 }
 
 .insignia-crema {
-    background-color: #FFEFB3;
+    background-color: var(--uide-dorado-claro);
 }
 
 .boton {
@@ -80,13 +80,13 @@ img {
 }
 
 .boton-verde {
-    background-color: #0A5A50;
+    background-color: var(--uide-vino);
     color: white;
 }
 
 .boton-blanco {
     background-color: white;
-    border: 1px solid #E6E0CF;
+    border: 1px solid var(--uide-linea);
 }
 
 .boton-icono {
@@ -97,7 +97,7 @@ img {
     width: 44px;
     height: 44px;
     background-color: white;
-    border: 1px solid #E6E0CF;
+    border: 1px solid var(--uide-linea);
     border-radius: 12px;
 }
 
@@ -108,7 +108,7 @@ img {
     width: 44px;
     height: 44px;
     background-color: white;
-    border: 1px solid #E6E0CF;
+    border: 1px solid var(--uide-linea);
     border-radius: 50%;
 }
 
@@ -126,7 +126,7 @@ img {
 .boton:focus,
 .boton-icono:focus,
 .boton-redondo:focus {
-    outline: 2px solid #0A5A50;
+    outline: 2px solid var(--uide-dorado);
 }
 
 .logo {
@@ -152,7 +152,7 @@ img {
     font-weight: bold;
     letter-spacing: 1.3px;
     text-transform: uppercase;
-    color: #0A5A50;
+    color: var(--uide-vino);
 }
 
 .encabezado-botones {
@@ -165,7 +165,7 @@ img {
 .contador {
     margin-top: 4px;
     font-size: 12px;
-    color: #5E6F6B;
+    color: var(--uide-gris);
     white-space: nowrap;
 }
 
@@ -181,16 +181,16 @@ img {
     flex-direction: column;
     overflow: hidden;
     background-color: white;
-    border: 1px solid #E6E0CF;
+    border: 1px solid var(--uide-linea);
     border-radius: 16px;
 }
 
 .tarjeta:hover {
-    border-color: #0A5A50;
+    border-color: var(--uide-vino);
 }
 
 .tarjeta:focus {
-    outline: 2px solid #0A5A50;
+    outline: 2px solid var(--uide-dorado);
 }
 
 .tarjeta-imagen img {
@@ -222,7 +222,7 @@ img {
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    color: #5E6F6B;
+    color: var(--uide-gris);
     white-space: nowrap;
 }
 
@@ -250,7 +250,7 @@ img {
     gap: 4px;
     font-size: 12px;
     font-weight: bold;
-    color: #5E6F6B;
+    color: var(--uide-gris);
 }
 
 .ventana {
@@ -261,7 +261,7 @@ img {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background-color: rgba(1, 62, 55, 0.55);
+    background-color: rgba(var(--uide-vino-oscuro-rgb), 0.55);
 }
 
 .ventana:target {
@@ -287,7 +287,7 @@ img {
 }
 
 .ventana-caja p {
-    color: #5E6F6B;
+    color: var(--uide-gris);
 }
 
 
@@ -309,18 +309,18 @@ img {
         flex-shrink: 0;
         width: 256px;
         padding: 28px 20px 20px;
-        background-color: #013E37;
+        background-color: var(--uide-vino-oscuro);
     }
 
     .barra-lateral .logo-texto {
         font-size: 26px;
-        color: #FFEFB3;
+        color: var(--uide-dorado-claro);
     }
 
     .logo-subtitulo,
     .usuario-actual-rol {
         font-size: 12px;
-        color: rgba(255, 239, 179, 0.7);
+        color: rgba(var(--uide-dorado-claro-rgb), 0.7);
     }
 
     .menu-titulo {
@@ -329,7 +329,7 @@ img {
         font-weight: bold;
         letter-spacing: 1.3px;
         text-transform: uppercase;
-        color: rgba(255, 239, 179, 0.55);
+        color: rgba(var(--uide-dorado-claro-rgb), 0.55);
     }
 
     .menu-titulo-admin {
@@ -353,14 +353,14 @@ img {
     }
 
     .menu-item:hover {
-        background-color: rgba(255, 239, 179, 0.08);
+        background-color: rgba(var(--uide-dorado-claro-rgb), 0.08);
     }
 
     .activo,
     .activo:hover {
-        background-color: #0A5A50;
+        background-color: var(--uide-vino);
         font-weight: bold;
-        color: #FFEFB3;
+        color: var(--uide-dorado-claro);
     }
 
     .usuario-actual {
@@ -369,7 +369,7 @@ img {
         gap: 10px;
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid rgba(255, 239, 179, 0.15);
+        border-top: 1px solid rgba(var(--uide-dorado-claro-rgb), 0.15);
     }
 
     .usuario-actual-datos {
@@ -444,7 +444,7 @@ img {
         height: 80px;
         padding: 0 22px 12px;
         background-color: white;
-        border-top: 1px solid #E6E0CF;
+        border-top: 1px solid var(--uide-linea);
     }
 
     .tab {
@@ -454,12 +454,12 @@ img {
         gap: 4px;
         width: 60px;
         font-size: 12px;
-        color: #5E6F6B;
+        color: var(--uide-gris);
         cursor: pointer;
     }
 
     .tab.activa {
-        color: #013E37;
+        color: var(--uide-vino-oscuro);
     }
 
     .tab-subir {
@@ -468,7 +468,7 @@ img {
         justify-content: center;
         width: 52px;
         height: 52px;
-        background-color: #0A5A50;
+        background-color: var(--uide-vino);
         border-radius: 50%;
     }
 }

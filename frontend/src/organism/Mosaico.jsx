@@ -36,9 +36,9 @@ function Mosaico({ imagenes, cargando, onCambio }) {
     });
 
     return (
-        <section class="galeria" id="galeria">
+        <section className="galeria" id="galeria">
             {grupos.map((grupo, numero) => (
-                <div class="galeria-columna" key={numero}>
+                <div className="galeria-columna" key={numero}>
                     {grupo.map((item, index) =>
                         cargando ? (
                             <TarjetaSkeleton key={index} altura={item.altura} />

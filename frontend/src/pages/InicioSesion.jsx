@@ -136,49 +136,49 @@ function InicioSesion() {
 
     return (
         <>
-            <main class="contenedor">
-                <section class="presentacion">
-                    <header class="logo">
-                        <LogoFlor size={30} color="#FFEFB3" />
+            <main className="contenedor">
+                <section className="presentacion">
+                    <header className="logo">
+                        <LogoFlor size={30} color="var(--uide-dorado-claro)" />
                         <span>Muralia</span>
                     </header>
-                    <div class="mensaje">
-                        <p class="etiqueta">EST. 2026</p>
+                    <div className="mensaje">
+                        <p className="etiqueta">EST. 2026</p>
                         <h1>
                             Tu galería,
                             <br />
                             segura en la nube.
                         </h1>
-                        <p class="descripcion solo-grande">
+                        <p className="descripcion solo-grande">
                             Organiza, comparte y protege tus imágenes con Galería Cloud Segura. Acceso controlado por
                             roles y almacenamiento en AWS.
                         </p>
-                        <p class="descripcion solo-movil">Accede para ver y gestionar tus imágenes.</p>
+                        <p className="descripcion solo-movil">Accede para ver y gestionar tus imágenes.</p>
                     </div>
-                    <footer class="caracteristicas">
+                    <footer className="caracteristicas">
                         <p>
-                            <LuShield size={18} color="#FFEFB3" />
+                            <LuShield size={18} color="var(--uide-dorado-claro)" />
                             Acceso por roles (Administrador · Editor · Usuario)
                         </p>
                         <p>
-                            <LuCloud size={18} color="#FFEFB3" />
+                            <LuCloud size={18} color="var(--uide-dorado-claro)" />
                             Imágenes almacenadas en AWS S3
                         </p>
                         <p>
-                            <LuLock size={18} color="#FFEFB3" />
+                            <LuLock size={18} color="var(--uide-dorado-claro)" />
                             Conexión cifrada (HTTPS)
                         </p>
                     </footer>
                 </section>
-                <section class="zona-login">
-                    <div class="tarjeta-login">
+                <section className="zona-login">
+                    <div className="tarjeta-login">
                         <h2>Iniciar sesión</h2>
-                        <p class="subtitulo">Ingresa con tu correo o usuario para continuar.</p>
+                        <p className="subtitulo">Ingresa con tu correo o usuario para continuar.</p>
                         <form id="form-login" onSubmit={ingresar} noValidate>
-                            <div class="campo">
+                            <div className="campo">
                                 <label htmlFor="correo">Correo o usuario</label>
-                                <div class="entrada">
-                                    <LuUser size={18} color="#5E6F6B" />
+                                <div className="entrada">
+                                    <LuUser size={18} color="var(--uide-gris)" />
                                     <input
                                         type="text"
                                         id="correo"
@@ -190,10 +190,10 @@ function InicioSesion() {
                                     />
                                 </div>
                             </div>
-                            <div class="campo">
+                            <div className="campo">
                                 <label htmlFor="contrasena">Contraseña</label>
-                                <div class="entrada">
-                                    <LuLock size={18} color="#5E6F6B" />
+                                <div className="entrada">
+                                    <LuLock size={18} color="var(--uide-gris)" />
                                     <input
                                         type="password"
                                         id="contrasena"
@@ -205,8 +205,8 @@ function InicioSesion() {
                                     />
                                 </div>
                             </div>
-                            <div class="opciones">
-                                <label class="recordar">
+                            <div className="opciones">
+                                <label className="recordar">
                                     <input
                                         type="checkbox"
                                         name="recordar"
@@ -219,25 +219,25 @@ function InicioSesion() {
                                 <a href="#recuperar">¿Olvidaste tu contraseña?</a>
                             </div>
                             <p
-                                class={mensajeLogin.exito ? "mensaje-form exito" : "mensaje-form"}
+                                className={mensajeLogin.exito ? "mensaje-form exito" : "mensaje-form"}
                                 id="mensaje-login"
                                 role="alert"
                             >
                                 {mensajeLogin.texto}
                             </p>
-                            <button type="submit" class="boton-ingresar" id="boton-ingresar" disabled={ingresando}>
+                            <button type="submit" className="boton-ingresar" id="boton-ingresar" disabled={ingresando}>
                                 {ingresando ? "Ingresando…" : "Ingresar"}
                             </button>
                         </form>
-                        <a class="boton-secundario boton-registro" href="#registro">
+                        <a className="boton-secundario boton-registro" href="#registro">
                             Registrar nuevo usuario
                         </a>
-                        <div class="separador">
+                        <div className="separador">
                             <span></span>
                             <p>o</p>
                             <span></span>
                         </div>
-                        <p class="solicitud">
+                        <p className="solicitud">
                             ¿No tienes cuenta? <a href="#solicitar">Solicitar acceso al administrador</a>
                         </p>
                     </div>
@@ -247,11 +247,11 @@ function InicioSesion() {
             <Ventana id="registro" onSubmit={registrarse}>
                 <h2>Registrar nuevo usuario</h2>
                 <p>Crea tu cuenta para subir y guardar imágenes en Muralia.</p>
-                <div class="fila-campos">
-                    <div class="campo">
+                <div className="fila-campos">
+                    <div className="campo">
                         <label htmlFor="registro-nombre">Nombre *</label>
-                        <div class="entrada">
-                            <LuUser size={18} color="#5E6F6B" />
+                        <div className="entrada">
+                            <LuUser size={18} color="var(--uide-gris)" />
                             <input
                                 type="text"
                                 id="registro-nombre"
@@ -264,10 +264,10 @@ function InicioSesion() {
                             />
                         </div>
                     </div>
-                    <div class="campo">
+                    <div className="campo">
                         <label htmlFor="registro-apellido">Apellido *</label>
-                        <div class="entrada">
-                            <LuUser size={18} color="#5E6F6B" />
+                        <div className="entrada">
+                            <LuUser size={18} color="var(--uide-gris)" />
                             <input
                                 type="text"
                                 id="registro-apellido"
@@ -281,10 +281,10 @@ function InicioSesion() {
                         </div>
                     </div>
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="registro-usuario">Usuario *</label>
-                    <div class="entrada">
-                        <LuUser size={18} color="#5E6F6B" />
+                    <div className="entrada">
+                        <LuUser size={18} color="var(--uide-gris)" />
                         <input
                             type="text"
                             id="registro-usuario"
@@ -297,10 +297,10 @@ function InicioSesion() {
                         />
                     </div>
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="registro-correo">Correo *</label>
-                    <div class="entrada">
-                        <LuUser size={18} color="#5E6F6B" />
+                    <div className="entrada">
+                        <LuUser size={18} color="var(--uide-gris)" />
                         <input
                             type="email"
                             id="registro-correo"
@@ -312,10 +312,10 @@ function InicioSesion() {
                         />
                     </div>
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="registro-contrasena">Contraseña *</label>
-                    <div class="entrada">
-                        <LuLock size={18} color="#5E6F6B" />
+                    <div className="entrada">
+                        <LuLock size={18} color="var(--uide-gris)" />
                         <input
                             type="password"
                             id="registro-contrasena"
@@ -327,22 +327,22 @@ function InicioSesion() {
                             onChange={(e) => cambiarRegistro("contrasena", e.target.value)}
                         />
                     </div>
-                    <ul class="requisitos" id="requisitos-contrasena">
+                    <ul className="requisitos" id="requisitos-contrasena">
                         {REGLAS_CONTRASENA.map((regla) => (
-                            <li key={regla.clave} class={regla.cumple(registro.contrasena) ? "cumple" : ""}>
+                            <li key={regla.clave} className={regla.cumple(registro.contrasena) ? "cumple" : ""}>
                                 {regla.texto}
                             </li>
                         ))}
                     </ul>
                 </div>
-                <p class="mensaje-form" id="mensaje-registro" role="alert">
+                <p className="mensaje-form" id="mensaje-registro" role="alert">
                     {mensajeRegistro}
                 </p>
-                <div class="ventana-botones">
-                    <a href="#" class="boton-secundario">
+                <div className="ventana-botones">
+                    <a href="#" className="boton-secundario">
                         Cancelar
                     </a>
-                    <button type="submit" class="boton-ingresar" id="boton-registrar" disabled={registrando}>
+                    <button type="submit" className="boton-ingresar" id="boton-registrar" disabled={registrando}>
                         {registrando ? "Registrando…" : "Registrarme"}
                     </button>
                 </div>
@@ -351,18 +351,18 @@ function InicioSesion() {
             <Ventana id="recuperar">
                 <h2>Recuperar contraseña</h2>
                 <p>Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.</p>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="correo-recuperar">Correo</label>
-                    <div class="entrada">
-                        <LuUser size={18} color="#5E6F6B" />
+                    <div className="entrada">
+                        <LuUser size={18} color="var(--uide-gris)" />
                         <input type="email" id="correo-recuperar" placeholder="tu.correo@muralia.com" />
                     </div>
                 </div>
-                <div class="ventana-botones">
-                    <a href="#" class="boton-secundario">
+                <div className="ventana-botones">
+                    <a href="#" className="boton-secundario">
                         Cancelar
                     </a>
-                    <a href="#" class="boton-ingresar">
+                    <a href="#" className="boton-ingresar">
                         Enviar enlace
                     </a>
                 </div>
@@ -371,25 +371,25 @@ function InicioSesion() {
             <Ventana id="solicitar">
                 <h2>Solicitar acceso</h2>
                 <p>El administrador revisará tu solicitud y te dará un rol.</p>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="nombre-solicitud">Nombre completo</label>
-                    <div class="entrada">
-                        <LuUser size={18} color="#5E6F6B" />
+                    <div className="entrada">
+                        <LuUser size={18} color="var(--uide-gris)" />
                         <input type="text" id="nombre-solicitud" placeholder="Tu nombre" />
                     </div>
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="correo-solicitud">Correo</label>
-                    <div class="entrada">
-                        <LuUser size={18} color="#5E6F6B" />
+                    <div className="entrada">
+                        <LuUser size={18} color="var(--uide-gris)" />
                         <input type="email" id="correo-solicitud" placeholder="tu.correo@muralia.com" />
                     </div>
                 </div>
-                <div class="ventana-botones">
-                    <a href="#" class="boton-secundario">
+                <div className="ventana-botones">
+                    <a href="#" className="boton-secundario">
                         Cancelar
                     </a>
-                    <a href="#" class="boton-ingresar">
+                    <a href="#" className="boton-ingresar">
                         Enviar solicitud
                     </a>
                 </div>

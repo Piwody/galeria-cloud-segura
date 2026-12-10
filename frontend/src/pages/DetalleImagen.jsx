@@ -171,36 +171,36 @@ function DetalleImagen() {
 
     return (
         <>
-            <div class={esAutor ? "pagina es-autor" : "pagina"}>
+            <div className={esAutor ? "pagina es-autor" : "pagina"}>
                 <BarraLateral activo="galeria" />
 
-                <main class="contenido">
-                    <header class="barra-superior solo-escritorio">
-                        <a href="../02-galeria-principal/index.html" class="boton boton-blanco">
-                            <LuChevronLeft size={18} color="#013E37" />
+                <main className="contenido">
+                    <header className="barra-superior solo-escritorio">
+                        <a href="../02-galeria-principal/index.html" className="boton boton-blanco">
+                            <LuChevronLeft size={18} color="var(--uide-vino-oscuro)" />
                             Volver
                         </a>
-                        <p class="vista-como">{"Vista como: " + usuario.rol}</p>
+                        <p className="vista-como">{"Vista como: " + usuario.rol}</p>
                     </header>
 
-                    <div class="cuerpo">
-                        <section class="visor">
-                            <div class="imagen-principal">
+                    <div className="cuerpo">
+                        <section className="visor">
+                            <div className="imagen-principal">
                                 {cargando && <Skeleton clase="skeleton-visor" />}
                                 {imagen && (
                                     <img
-                                        class="imagen-principal-img"
+                                        className="imagen-principal-img"
                                         id="imagen"
                                         src={imagen.url}
                                         alt={imagen.titulo}
                                     />
                                 )}
 
-                                <div class="acciones-flotantes solo-movil">
-                                    <a href="../02-galeria-principal/index.html" class="boton-icono">
-                                        <LuChevronLeft size={18} color="#013E37" title="Volver" />
+                                <div className="acciones-flotantes solo-movil">
+                                    <a href="../02-galeria-principal/index.html" className="boton-icono">
+                                        <LuChevronLeft size={18} color="var(--uide-vino-oscuro)" title="Volver" />
                                     </a>
-                                    <div class="acciones-flotantes-derecha">
+                                    <div className="acciones-flotantes-derecha">
                                         {imagen && (
                                             <BotonMeGusta
                                                 imagen={imagen}
@@ -209,12 +209,12 @@ function DetalleImagen() {
                                                 soloIcono={true}
                                             />
                                         )}
-                                        <a href="#compartir" class="boton-icono">
-                                            <LuShare2 size={18} color="#013E37" title="Compartir" />
+                                        <a href="#compartir" className="boton-icono">
+                                            <LuShare2 size={18} color="var(--uide-vino-oscuro)" title="Compartir" />
                                         </a>
                                         <button
                                             type="button"
-                                            class={"boton-icono guardar" + claseGuardar}
+                                            className={"boton-icono guardar" + claseGuardar}
                                             title={guardada ? "Quitar de guardadas" : "Guardar"}
                                             aria-pressed={guardada ? "true" : "false"}
                                             onClick={alternarGuardada}
@@ -225,14 +225,14 @@ function DetalleImagen() {
                                 </div>
                             </div>
 
-                            <div class="mas-del-autor solo-escritorio" id="mas-del-autor">
+                            <div className="mas-del-autor solo-escritorio" id="mas-del-autor">
                                 <p id="mas-del-autor-titulo">
                                     {delAutor.length > 0 ? "Más de " + imagen.usuario.nombre : ""}
                                 </p>
                                 {delAutor.map((otra) => (
                                     <a
                                         key={otra.id}
-                                        class="miniatura"
+                                        className="miniatura"
                                         href={"index.html?id=" + otra.id}
                                         title={otra.titulo}
                                     >
@@ -242,15 +242,15 @@ function DetalleImagen() {
                             </div>
                         </section>
 
-                        <section class="informacion">
-                            <div class="cabecera">
-                                <div class="insignias">
-                                    <span class="insignia insignia-crema">
-                                        <FaCircle size={6} color="#013E37" />
+                        <section className="informacion">
+                            <div className="cabecera">
+                                <div className="insignias">
+                                    <span className="insignia insignia-crema">
+                                        <FaCircle size={6} color="var(--uide-vino-oscuro)" />
                                         <span id="insignia-categoria">{imagen ? imagen.categoria.nombre : "…"}</span>
                                     </span>
-                                    <span class="insignia insignia-verde">
-                                        <FaCircle size={6} color="#0A5A50" />
+                                    <span className="insignia insignia-verde">
+                                        <FaCircle size={6} color="var(--uide-vino)" />
                                         <span id="insignia-visibilidad">{imagen ? imagen.visibilidad : "…"}</span>
                                     </span>
                                 </div>
@@ -262,22 +262,22 @@ function DetalleImagen() {
                                     </>
                                 ) : (
                                     <>
-                                        <h1 class="titulo" id="titulo">
+                                        <h1 className="titulo" id="titulo">
                                             {titulo}
                                         </h1>
-                                        <p class="descripcion" id="descripcion">
+                                        <p className="descripcion" id="descripcion">
                                             {error ? error : imagen.descripcion}
                                         </p>
                                     </>
                                 )}
-                                <div class="estadisticas solo-escritorio">
-                                    <span class="estadistica" id="estadistica-me-gusta">
+                                <div className="estadisticas solo-escritorio">
+                                    <span className="estadistica" id="estadistica-me-gusta">
                                         {imagen && (
                                             <BotonMeGusta imagen={imagen} onCambio={setImagen} conTexto={true} />
                                         )}
                                     </span>
-                                    <span class="estadistica">
-                                        <LuEye size={16} color="#5E6F6B" />
+                                    <span className="estadistica">
+                                        <LuEye size={16} color="var(--uide-gris)" />
                                         <span>
                                             <span id="dato-vistas">{imagen ? formatoNumero(imagen.vistas) : "0"}</span>{" "}
                                             vistas
@@ -286,136 +286,136 @@ function DetalleImagen() {
                                 </div>
                             </div>
 
-                            <hr class="solo-escritorio" />
+                            <hr className="solo-escritorio" />
 
-                            <div class="bloque solo-escritorio">
-                                <h2 class="bloque-titulo">Información de la imagen</h2>
-                                <dl class="datos">
-                                    <div class="dato">
+                            <div className="bloque solo-escritorio">
+                                <h2 className="bloque-titulo">Información de la imagen</h2>
+                                <dl className="datos">
+                                    <div className="dato">
                                         <dt>Categoría</dt>
                                         <dd id="dato-categoria">{imagen ? imagen.categoria.nombre : "…"}</dd>
                                     </div>
-                                    <div class="dato">
+                                    <div className="dato">
                                         <dt>Fecha de registro</dt>
                                         <dd id="dato-fecha">
                                             {imagen ? fecha + " · " + hora(imagen.fecha_registro) : "…"}
                                         </dd>
                                     </div>
-                                    <div class="dato">
+                                    <div className="dato">
                                         <dt>Formato</dt>
                                         <dd id="dato-formato">{imagen ? imagen.formato : "…"}</dd>
                                     </div>
-                                    <div class="dato">
+                                    <div className="dato">
                                         <dt>Tamaño</dt>
                                         <dd id="dato-tamano">{imagen ? imagen.tamano_kb + " KB" : "…"}</dd>
                                     </div>
-                                    <div class="dato">
+                                    <div className="dato">
                                         <dt>Almacenamiento</dt>
                                         <dd>Amazon S3</dd>
                                     </div>
                                 </dl>
                             </div>
 
-                            <hr class="solo-escritorio" />
+                            <hr className="solo-escritorio" />
 
                             {imagen && (
-                                <div class="bloque">
-                                    <h2 class="bloque-titulo solo-escritorio">Autor</h2>
-                                    <div class="responsable">
+                                <div className="bloque">
+                                    <h2 className="bloque-titulo solo-escritorio">Autor</h2>
+                                    <div className="responsable">
                                         <Avatar usuario={imagen.usuario} />
-                                        <div class="responsable-datos">
-                                            <p class="responsable-nombre" id="responsable-nombre">
+                                        <div className="responsable-datos">
+                                            <p className="responsable-nombre" id="responsable-nombre">
                                                 {imagen.usuario.nombre}
                                             </p>
-                                            <p class="responsable-detalle">
-                                                <span class="solo-escritorio" id="responsable-correo">
+                                            <p className="responsable-detalle">
+                                                <span className="solo-escritorio" id="responsable-correo">
                                                     {imagen.usuario.correo}
                                                 </span>
-                                                <span class="solo-movil" id="responsable-fecha">
+                                                <span className="solo-movil" id="responsable-fecha">
                                                     {"Autor · " + fecha}
                                                 </span>
                                             </p>
                                         </div>
-                                        <span class="insignia insignia-verde">
-                                            <FaCircle class="solo-escritorio" size={6} color="#0A5A50" />
+                                        <span className="insignia insignia-verde">
+                                            <FaCircle className="solo-escritorio" size={6} color="var(--uide-vino)" />
                                             <span id="responsable-rol">{imagen.usuario.rol}</span>
                                         </span>
                                     </div>
                                 </div>
                             )}
 
-                            <div class="datos-movil solo-movil">
-                                <div class="dato-movil">
+                            <div className="datos-movil solo-movil">
+                                <div className="dato-movil">
                                     <p>Formato</p>
-                                    <p class="dato-movil-valor" id="movil-formato">
+                                    <p className="dato-movil-valor" id="movil-formato">
                                         {imagen ? imagen.formato : ""}
                                     </p>
                                 </div>
-                                <div class="dato-movil">
+                                <div className="dato-movil">
                                     <p>Tamaño</p>
-                                    <p class="dato-movil-valor" id="movil-tamano">
+                                    <p className="dato-movil-valor" id="movil-tamano">
                                         {imagen ? imagen.tamano_kb + " KB" : ""}
                                     </p>
                                 </div>
-                                <div class="dato-movil">
+                                <div className="dato-movil">
                                     <p>Visibilidad</p>
-                                    <p class="dato-movil-valor" id="movil-visibilidad">
+                                    <p className="dato-movil-valor" id="movil-visibilidad">
                                         {imagen ? imagen.visibilidad : ""}
                                     </p>
                                 </div>
                             </div>
 
-                            <hr class="solo-escritorio" />
+                            <hr className="solo-escritorio" />
 
-                            <div class="bloque solo-escritorio">
-                                <h2 class="bloque-titulo">Acciones disponibles</h2>
-                                <div class="fila-botones">
+                            <div className="bloque solo-escritorio">
+                                <h2 className="bloque-titulo">Acciones disponibles</h2>
+                                <div className="fila-botones">
                                     <a
                                         href="#"
-                                        class="boton boton-descargar descargar"
+                                        className="boton boton-descargar descargar"
                                         style={{ pointerEvents: descargando ? "none" : "" }}
                                         onClick={descargar}
                                     >
                                         <LuDownload size={18} />
                                         Descargar
                                     </a>
-                                    <a href="#compartir" class="boton boton-blanco">
-                                        <LuShare2 size={18} color="#013E37" />
+                                    <a href="#compartir" className="boton boton-blanco">
+                                        <LuShare2 size={18} color="var(--uide-vino-oscuro)" />
                                         Compartir
                                     </a>
                                     <button
                                         type="button"
-                                        class={"boton boton-blanco guardar" + claseGuardar}
+                                        className={"boton boton-blanco guardar" + claseGuardar}
                                         title={guardada ? "Quitar de guardadas" : "Guardar"}
                                         aria-pressed={guardada ? "true" : "false"}
                                         onClick={alternarGuardada}
                                     >
                                         <LuBookmark size={18} />
-                                        <span class="guardar-texto">{guardada ? "Guardada" : "Guardar"}</span>
+                                        <span className="guardar-texto">{guardada ? "Guardada" : "Guardar"}</span>
                                     </button>
                                 </div>
-                                <div class="fila-botones">
-                                    <a href={enlaceEditar} class="boton boton-crema editar solo-autor">
-                                        <LuPencil size={18} color="#013E37" />
+                                <div className="fila-botones">
+                                    <a href={enlaceEditar} className="boton boton-crema editar solo-autor">
+                                        <LuPencil size={18} color="var(--uide-vino-oscuro)" />
                                         Editar información
                                     </a>
-                                    <a href="#eliminar" class="boton boton-vino solo-autor">
+                                    <a href="#eliminar" className="boton boton-vino solo-autor">
                                         <LuTrash2 size={18} color="white" />
                                         Eliminar
                                     </a>
                                 </div>
                             </div>
 
-                            <div class="acciones-movil solo-movil">
-                                <a href="#" class="boton boton-descargar descargar" onClick={descargar}>
+                            <div className="acciones-movil solo-movil">
+                                <a href="#" className="boton boton-descargar descargar" onClick={descargar}>
                                     <LuDownload size={18} />
                                     Descargar
                                 </a>
-                                <a href={enlaceEditar} class="boton-icono boton-icono-grande editar solo-autor">
-                                    <LuPencil size={18} color="#013E37" title="Editar" />
+                                <a href={enlaceEditar} className="boton-icono boton-icono-grande editar solo-autor">
+                                    <LuPencil size={18} color="var(--uide-vino-oscuro)" title="Editar" />
                                 </a>
-                                <a href="#eliminar" class="boton-icono boton-icono-grande boton-icono-vino solo-autor">
-                                    <LuTrash2 size={18} color="#963F38" title="Eliminar" />
+                                <a href="#eliminar" className="boton-icono boton-icono-grande boton-icono-vino solo-autor">
+                                    <LuTrash2 size={18} color="var(--uide-azul)" title="Eliminar" />
                                 </a>
                             </div>
                         </section>
@@ -427,13 +427,13 @@ function DetalleImagen() {
                 <h2>Compartir imagen</h2>
                 <p>Copia este enlace para compartir la imagen.</p>
                 <input
-                    class="enlace"
+                    className="enlace"
                     type="text"
                     id="enlace-compartir"
                     readOnly
                     value={imagen ? location.origin + location.pathname + "?id=" + imagen.id : ""}
                 />
-                <button type="button" class="boton boton-verde" id="copiar-enlace" onClick={copiarEnlace}>
+                <button type="button" className="boton boton-verde" id="copiar-enlace" onClick={copiarEnlace}>
                     {copiado ? "¡Enlace copiado!" : "Copiar"}
                 </button>
             </Ventana>
@@ -441,14 +441,14 @@ function DetalleImagen() {
             <Ventana id="eliminar">
                 <h2>¿Eliminar imagen?</h2>
                 <p>La imagen se quitará de la galería y se borrará del servidor.</p>
-                <p class="mensaje-error" id="mensaje-eliminar">
+                <p className="mensaje-error" id="mensaje-eliminar">
                     {errorEliminar}
                 </p>
-                <div class="ventana-botones">
-                    <a href="#" class="boton boton-blanco">
+                <div className="ventana-botones">
+                    <a href="#" className="boton boton-blanco">
                         Cancelar
                     </a>
-                    <button type="button" class="boton boton-vino" id="confirmar-eliminar" onClick={eliminar}>
+                    <button type="button" className="boton boton-vino" id="confirmar-eliminar" onClick={eliminar}>
                         Eliminar
                     </button>
                 </div>

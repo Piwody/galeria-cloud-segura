@@ -3,9 +3,9 @@ function VisibilidadImagen({ visibilidad }) {
     return (
         <>
             {visibilidad === "Privada" ? (
-                <LuLock class="visibilidad" size={16} color="#5E6F6B" title={visibilidad} />
+                <LuLock className="visibilidad" size={16} color="var(--uide-gris)" title={visibilidad} />
             ) : (
-                <LuGlobe class="visibilidad" size={16} color="#5E6F6B" title={visibilidad} />
+                <LuGlobe className="visibilidad" size={16} color="var(--uide-gris)" title={visibilidad} />
             )}
         </>
     );

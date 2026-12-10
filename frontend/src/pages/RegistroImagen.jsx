@@ -256,103 +256,103 @@ function RegistroImagen() {
 
     return (
         <>
-            <div class="app">
+            <div className="app">
                 <BarraLateralRegistro />
-                <main class="principal">
-                    <nav class="migas" aria-label="Ruta de navegación">
+                <main className="principal">
+                    <nav className="migas" aria-label="Ruta de navegación">
                         <a href="../02-galeria-principal/index.html">Galería</a>
-                        <LuChevronRight class="icono" color="#5E6F6B" />
+                        <LuChevronRight className="icono" color="var(--uide-gris)" />
                         <strong>{idEditar ? "Editar imagen" : "Subir imagen"}</strong>
                     </nav>
-                    <header class="encabezado">
-                        <a href="../02-galeria-principal/index.html" class="volver" aria-label="Volver a la galería">
-                            <LuChevronLeft class="icono" color="#013E37" />
+                    <header className="encabezado">
+                        <a href="../02-galeria-principal/index.html" className="volver" aria-label="Volver a la galería">
+                            <LuChevronLeft className="icono" color="var(--uide-vino-oscuro)" />
                         </a>
                         <div>
                             {idEditar ? (
                                 <h1 id="titulo-pagina">Editar imagen</h1>
                             ) : (
                                 <h1 id="titulo-pagina">
-                                    <span class="solo-movil">Registrar imagen</span>
-                                    <span class="solo-grande">Registrar nueva imagen</span>
+                                    <span className="solo-movil">Registrar imagen</span>
+                                    <span className="solo-grande">Registrar nueva imagen</span>
                                 </h1>
                             )}
-                            <p class="descripcion">Completa la información para publicar tu imagen en la galería.</p>
+                            <p className="descripcion">Completa la información para publicar tu imagen en la galería.</p>
                         </div>
                     </header>
-                    <form class="formulario" id="formulario" onSubmit={enviar} noValidate>
-                        <section class="paso paso-archivo">
+                    <form className="formulario" id="formulario" onSubmit={enviar} noValidate>
+                        <section className="paso paso-archivo">
                             <h2>1. Selecciona tu imagen</h2>
                             <input
                                 type="file"
                                 id="archivo"
                                 name="archivo"
-                                class="oculto"
+                                className="oculto"
                                 accept="image/jpeg,image/png,image/webp"
                                 disabled={Boolean(idEditar)}
                                 onChange={elegirArchivo}
                             />
                             {!idEditar && (
-                                <label htmlFor="archivo" class="zona-carga">
-                                    <span class="icono-carga">
-                                        <LuUpload class="icono" color="#FFEFB3" />
+                                <label htmlFor="archivo" className="zona-carga">
+                                    <span className="icono-carga">
+                                        <LuUpload className="icono" color="var(--uide-dorado-claro)" />
                                     </span>
-                                    <span class="carga-titulo">
-                                        <span class="solo-movil">Toca para elegir una imagen</span>
-                                        <span class="solo-grande">Arrastra y suelta tu imagen aquí</span>
+                                    <span className="carga-titulo">
+                                        <span className="solo-movil">Toca para elegir una imagen</span>
+                                        <span className="solo-grande">Arrastra y suelta tu imagen aquí</span>
                                     </span>
-                                    <span class="carga-o solo-grande">o</span>
-                                    <span class="boton-archivo solo-grande">
-                                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                                    <span className="carga-o solo-grande">o</span>
+                                    <span className="boton-archivo solo-grande">
+                                        <svg className="icono" viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" />
                                             <path d="M14 3v5h5" />
                                         </svg>
                                         Seleccionar archivo
                                     </span>
-                                    <span class="carga-formatos">
-                                        <span class="solo-movil">Galería o cámara · JPG, PNG · máx. 10 MB</span>
-                                        <span class="solo-grande">
+                                    <span className="carga-formatos">
+                                        <span className="solo-movil">Galería o cámara · JPG, PNG · máx. 10 MB</span>
+                                        <span className="solo-grande">
                                             Formatos permitidos: JPG, PNG, WEBP · Tamaño máximo 10 MB
                                         </span>
                                     </span>
                                 </label>
                             )}
                             {hayArchivo && (
-                                <div class="archivo" id="archivo-elegido">
-                                    <div class="archivo-imagen">
+                                <div className="archivo" id="archivo-elegido">
+                                    <div className="archivo-imagen">
                                         <img id="archivo-vista" src={vista.url} alt="" />
                                     </div>
-                                    <div class="archivo-datos">
-                                        <p class="archivo-fila">
+                                    <div className="archivo-datos">
+                                        <p className="archivo-fila">
                                             <strong id="archivo-nombre">{vista.nombre}</strong>
                                             <span id="archivo-tamano">{vista.tamano}</span>
                                         </p>
-                                        <div class="progreso">
+                                        <div className="progreso">
                                             <span id="archivo-progreso" style={{ width: estado.avance }}></span>
                                         </div>
-                                        <p class="archivo-estado" id="archivo-estado">
+                                        <p className="archivo-estado" id="archivo-estado">
                                             {estado.texto}
                                         </p>
                                     </div>
                                     {!idEditar && (
                                         <button
                                             type="button"
-                                            class="archivo-cerrar"
+                                            className="archivo-cerrar"
                                             id="quitar-archivo"
                                             disabled={enviando}
                                             onClick={quitarArchivo}
                                         >
-                                            <LuX size={18} color="#5E6F6B" title="Quitar archivo" />
+                                            <LuX size={18} color="var(--uide-gris)" title="Quitar archivo" />
                                         </button>
                                     )}
                                 </div>
                             )}
                         </section>
-                        <section class="paso paso-info">
+                        <section className="paso paso-info">
                             <h2>2. Información de la imagen</h2>
-                            <div class="campo">
+                            <div className="campo">
                                 <label htmlFor="titulo">Título o nombre *</label>
-                                <div class="entrada">
+                                <div className="entrada">
                                     <input
                                         type="text"
                                         id="titulo"
@@ -364,10 +364,10 @@ function RegistroImagen() {
                                     />
                                 </div>
                             </div>
-                            <div class="campo">
+                            <div className="campo">
                                 <label htmlFor="categoria">Categoría *</label>
-                                <div class="entrada">
-                                    <LuTag class="icono" color="#5E6F6B" />
+                                <div className="entrada">
+                                    <LuTag className="icono" color="var(--uide-gris)" />
                                     <select
                                         id="categoria"
                                         name="categoria_id"
@@ -385,12 +385,12 @@ function RegistroImagen() {
                                     </select>
                                 </div>
                                 {esAdministrador() && (
-                                    <a href="#nueva-categoria" class="enlace-campo">
+                                    <a href="#nueva-categoria" className="enlace-campo">
                                         + Nueva categoría
                                     </a>
                                 )}
                             </div>
-                            <div class="campo">
+                            <div className="campo">
                                 <label htmlFor="descripcion">Descripción</label>
                                 <textarea
                                     id="descripcion"
@@ -400,15 +400,15 @@ function RegistroImagen() {
                                     value={datos.descripcion}
                                     onChange={(e) => cambiarDato("descripcion", e.target.value)}
                                 ></textarea>
-                                <p class="contador" id="contador">
+                                <p className="contador" id="contador">
                                     {datos.descripcion.length + " / 500 caracteres"}
                                 </p>
                             </div>
-                            <div class="campo">
-                                <span class="etiqueta-campo" id="etiqueta-visibilidad">
+                            <div className="campo">
+                                <span className="etiqueta-campo" id="etiqueta-visibilidad">
                                     Visibilidad
                                 </span>
-                                <div class="visibilidad" role="radiogroup" aria-labelledby="etiqueta-visibilidad">
+                                <div className="visibilidad" role="radiogroup" aria-labelledby="etiqueta-visibilidad">
                                     <input
                                         type="radio"
                                         id="publica"
@@ -418,7 +418,7 @@ function RegistroImagen() {
                                         onChange={(e) => cambiarDato("visibilidad", e.target.value)}
                                     />
                                     <label htmlFor="publica">
-                                        <LuGlobe class="icono" />
+                                        <LuGlobe className="icono" />
                                         Pública
                                     </label>
                                     <input
@@ -430,24 +430,24 @@ function RegistroImagen() {
                                         onChange={(e) => cambiarDato("visibilidad", e.target.value)}
                                     />
                                     <label htmlFor="privada">
-                                        <LuLock class="icono" />
+                                        <LuLock className="icono" />
                                         Privada
                                     </label>
                                 </div>
                             </div>
                             <p
-                                class={mensaje.exito ? "mensaje-form exito" : "mensaje-form"}
+                                className={mensaje.exito ? "mensaje-form exito" : "mensaje-form"}
                                 id="mensaje-form"
                                 role="alert"
                             >
                                 {mensaje.texto}
                             </p>
-                            <div class="acciones">
-                                <a class="boton-cancelar" href="../02-galeria-principal/index.html">
+                            <div className="acciones">
+                                <a className="boton-cancelar" href="../02-galeria-principal/index.html">
                                     Cancelar
                                 </a>
-                                <button type="submit" class="boton-registrar" id="boton-registrar" disabled={enviando}>
-                                    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                                <button type="submit" className="boton-registrar" id="boton-registrar" disabled={enviando}>
+                                    <svg className="icono" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M5 12.5l4.5 4.5L19 7" />
                                     </svg>
                                     {idEditar ? (
@@ -455,7 +455,7 @@ function RegistroImagen() {
                                     ) : (
                                         <span id="texto-boton">
                                             {enviando ? "Registrando…" : "Registrar"}
-                                            {!enviando && <span class="solo-grande"> imagen</span>}
+                                            {!enviando && <span className="solo-grande"> imagen</span>}
                                         </span>
                                     )}
                                 </button>
@@ -467,9 +467,9 @@ function RegistroImagen() {
 
             <Ventana id="nueva-categoria" onSubmit={guardarCategoria}>
                 <h2>Nueva categoría</h2>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="nombre-categoria">Nombre *</label>
-                    <div class="entrada">
+                    <div className="entrada">
                         <input
                             type="text"
                             id="nombre-categoria"
@@ -480,9 +480,9 @@ function RegistroImagen() {
                         />
                     </div>
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="descripcion-categoria">Descripción</label>
-                    <div class="entrada">
+                    <div className="entrada">
                         <input
                             type="text"
                             id="descripcion-categoria"
@@ -492,14 +492,14 @@ function RegistroImagen() {
                         />
                     </div>
                 </div>
-                <p class="mensaje-form" id="mensaje-categoria">
+                <p className="mensaje-form" id="mensaje-categoria">
                     {avisoCategoria}
                 </p>
-                <div class="ventana-botones">
-                    <a href="#" class="boton-cancelar">
+                <div className="ventana-botones">
+                    <a href="#" className="boton-cancelar">
                         Cancelar
                     </a>
-                    <button type="submit" class="boton-registrar">
+                    <button type="submit" className="boton-registrar">
                         Guardar
                     </button>
                 </div>

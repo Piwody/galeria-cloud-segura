@@ -13,8 +13,11 @@ Tecnología elegida: **React** (con Vite). El frontend del Avance 2/3 (HTML, CSS
 
 - Se mantienen los mismos `style.css` del Avance 2 (cada pantalla importa el suyo en `estilos.css`) y los mismos íconos (`frontend/public/`).
 - Los componentes siguen la organización vista en clase: `atoms`, `molecules` y `organism`.
-- Se usa `class` en el JSX, igual que en clase (React muestra un aviso en la consola, pero funciona).
-- La única regla de estilo nueva está al final de `comun.css`: la descripción en las tarjetas de la galería y los avisos de estado.
+- El JSX usa `className` (lo que pide React), así ya no sale el aviso de `class` en la consola.
+- **Paleta UIDE:** los colores están en `frontend/src/paleta.css` como variables `--uide-*` (vino, azul, dorado, papel, línea, gris, texto). Los `style.css`, `comun.css` y los íconos del JSX usan esas variables en lugar de colores sueltos. `public/error.css` tiene su propia copia porque `public/` no pasa por Vite. El foco con teclado se marca en dorado.
+- **Tailwind CSS v4** (`frontend/src/tailwind.css`): solo tema y utilidades, sin preflight, para no cambiar el diseño del Avance 2. Los colores UIDE están disponibles como clases (`bg-vino`, `text-azul`, `bg-linea`…). Cada `estilos.css` importa, en orden: `paleta.css`, `style.css`, `comun.css` y `tailwind.css`.
+- **Skeleton loaders:** `atoms/Skeleton.jsx` usa `animate-pulse rounded-lg bg-linea` de Tailwind. La galería muestra tarjetas skeleton y Usuarios muestra filas skeleton (`molecules/FilaSkeleton.jsx`) mientras llega la respuesta de la API.
+- Las reglas de estilo nuevas están al final de `comun.css`: la descripción en las tarjetas de la galería, los avisos de estado y el foco dorado.
 
 ## Qué pide el avance y dónde está
 
@@ -58,6 +61,8 @@ python -m pip install -r backend\requirements.txt
 ```
 
 ## 2. Probar el frontend en el computador (otra terminal)
+
+Después de actualizar el repositorio hay que correr `npm install` (se agregó Tailwind):
 
 ```powershell
 cd "D:\Respaldos\gabriel\UNIVERSIDAD\4TO SEMESTRE\PROGRAMACION WEB\galeria-cloud-segura\frontend"

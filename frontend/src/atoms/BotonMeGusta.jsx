@@ -46,7 +46,7 @@ function BotonMeGusta({ imagen, onCambio, conTexto, soloIcono, clase }) {
     return (
         <button
             type="button"
-            class={clases}
+            className={clases}
             aria-pressed={imagen.le_gusta ? "true" : "false"}
             title={imagen.le_gusta ? "Quitar me gusta" : "Me gusta"}
             onClick={cambiar}

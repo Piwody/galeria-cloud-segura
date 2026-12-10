@@ -1,0 +1,27 @@
+/* Paleta de colores UIDE: se usa en todas las pantallas */
+:root {
+    --uide-vino: #910048;
+    --uide-vino-oscuro: #6e0037;
+    --uide-azul: #002d72;
+    --uide-azul-claro: #e8eef8;
+    --uide-dorado: #eaaa00;
+    --uide-dorado-claro: #f5cc66;
+    --uide-papel: #f6f6f7;
+    --uide-linea: #dcdde1;
+    --uide-gris: #5f6368;
+    --uide-texto: #1a1a1a;
+    --uide-rojo: #d93b3b;
+
+    /* Los mismos colores en números, para usarlos con transparencia: rgba(var(--uide-vino-rgb), 0.5) */
+    --uide-vino-rgb: 145, 0, 72;
+    --uide-vino-oscuro-rgb: 110, 0, 55;
+    --uide-azul-rgb: 0, 45, 114;
+    --uide-azul-claro-rgb: 232, 238, 248;
+    --uide-dorado-rgb: 234, 170, 0;
+    --uide-dorado-claro-rgb: 245, 204, 102;
+    --uide-papel-rgb: 246, 246, 247;
+    --uide-linea-rgb: 220, 221, 225;
+    --uide-gris-rgb: 95, 99, 104;
+    --uide-texto-rgb: 26, 26, 26;
+    --uide-rojo-rgb: 217, 59, 59;
+}

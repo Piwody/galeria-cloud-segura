@@ -1,14 +1,3 @@
-:root {
-    --crema: #FFEFB3;
-    --verde-oscuro: #013E37;
-    --verde: #0A5A50;
-    --blanco: #FFFFFF;
-    --vino: #963F38;
-    --fondo: #FBF8EF;
-    --borde: #E6E0CF;
-    --gris: #5E6F6B;
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -16,11 +5,11 @@
 }
 
 body {
-    background: var(--fondo);
+    background: var(--uide-papel);
     font-family: "Arimo", sans-serif;
     font-size: 14px;
     line-height: 1.5;
-    color: var(--verde-oscuro);
+    color: var(--uide-texto);
 }
 
 a {
@@ -51,27 +40,27 @@ img {
     height: 40px;
     border-radius: 50%;
     font-weight: 700;
-    color: var(--crema);
+    color: var(--uide-dorado-claro);
 }
 
 .avatar-verde {
-    background: var(--verde);
+    background: var(--uide-vino);
 }
 
 .avatar-verde-oscuro {
-    background: var(--verde-oscuro);
+    background: var(--uide-vino-oscuro);
 }
 
 .avatar-vino {
-    background: var(--vino);
+    background: var(--uide-azul);
 }
 
 .avatar-vino-oscuro {
-    background: #64302F;
+    background: var(--uide-vino-oscuro);
 }
 
 .avatar-gris {
-    background: var(--gris);
+    background: var(--uide-gris);
 }
 
 .insignia {
@@ -86,22 +75,22 @@ img {
 }
 
 .insignia-verde {
-    background: rgba(10, 90, 80, 0.12);
-    color: var(--verde);
+    background: rgba(var(--uide-vino-rgb), 0.12);
+    color: var(--uide-vino);
 }
 
 .insignia-crema {
-    background: var(--crema);
+    background: var(--uide-dorado-claro);
 }
 
 .insignia-gris {
-    background: rgba(94, 111, 107, 0.12);
-    color: var(--gris);
+    background: rgba(var(--uide-gris-rgb), 0.12);
+    color: var(--uide-gris);
 }
 
 .insignia-vino {
-    background: rgba(150, 63, 56, 0.12);
-    color: var(--vino);
+    background: rgba(var(--uide-azul-rgb), 0.12);
+    color: var(--uide-azul);
 }
 
 .boton {
@@ -117,13 +106,13 @@ img {
 }
 
 .boton-verde {
-    background: var(--verde);
-    color: var(--blanco);
+    background: var(--uide-vino);
+    color: #FFFFFF;
 }
 
 .boton-blanco {
-    background: var(--blanco);
-    border: 1px solid var(--borde);
+    background: #FFFFFF;
+    border: 1px solid var(--uide-linea);
 }
 
 .boton-icono {
@@ -133,13 +122,13 @@ img {
     flex-shrink: 0;
     width: 36px;
     height: 36px;
-    background: var(--blanco);
-    border: 1px solid var(--borde);
+    background: #FFFFFF;
+    border: 1px solid var(--uide-linea);
     border-radius: 10px;
 }
 
 .boton-icono-vino {
-    border-color: rgba(150, 63, 56, 0.35);
+    border-color: rgba(var(--uide-azul-rgb), 0.35);
 }
 
 .boton:hover,
@@ -184,7 +173,7 @@ img {
         flex-shrink: 0;
         width: 256px;
         padding: 28px 20px 20px;
-        background: var(--verde-oscuro);
+        background: var(--uide-vino-oscuro);
     }
 
     .logo {
@@ -196,13 +185,13 @@ img {
     .logo-texto {
         font-family: "Bodoni Moda", serif;
         font-size: 26px;
-        color: var(--crema);
+        color: var(--uide-dorado-claro);
     }
 
     .logo-subtitulo,
     .usuario-actual-rol {
         font-size: 12px;
-        color: rgba(255, 239, 179, 0.7);
+        color: rgba(var(--uide-dorado-claro-rgb), 0.7);
     }
 
     .menu-titulo,
@@ -212,12 +201,12 @@ img {
         line-height: 1.3;
         letter-spacing: 1.3px;
         text-transform: uppercase;
-        color: var(--gris);
+        color: var(--uide-gris);
     }
 
     .menu-titulo {
         margin-top: 32px;
-        color: rgba(255, 239, 179, 0.55);
+        color: rgba(var(--uide-dorado-claro-rgb), 0.55);
     }
 
     .menu-titulo-admin {
@@ -241,9 +230,9 @@ img {
     }
 
     .activo {
-        background: var(--verde);
+        background: var(--uide-vino);
         font-weight: 700;
-        color: var(--crema);
+        color: var(--uide-dorado-claro);
     }
 
     .usuario-actual {
@@ -252,7 +241,7 @@ img {
         gap: 10px;
         margin-top: auto;
         padding-top: 14px;
-        border-top: 1px solid rgba(255, 239, 179, 0.15);
+        border-top: 1px solid rgba(var(--uide-dorado-claro-rgb), 0.15);
     }
 
     .usuario-actual-datos {
@@ -261,7 +250,7 @@ img {
 
     .usuario-actual-nombre {
         font-weight: 700;
-        color: var(--blanco);
+        color: #FFFFFF;
     }
 
     .contenido {
@@ -285,7 +274,7 @@ img {
     }
 
     .descripcion {
-        color: var(--gris);
+        color: var(--uide-gris);
     }
 
     .resumen {
@@ -299,8 +288,8 @@ img {
         gap: 14px;
         flex: 1;
         padding: 18px 20px;
-        background: var(--blanco);
-        border: 1px solid var(--borde);
+        background: #FFFFFF;
+        border: 1px solid var(--uide-linea);
         border-radius: 16px;
     }
 
@@ -310,12 +299,12 @@ img {
         justify-content: center;
         width: 44px;
         height: 44px;
-        background: var(--crema);
+        background: var(--uide-dorado-claro);
         border-radius: 12px;
     }
 
     .tarjeta-icono-vino {
-        background: rgba(150, 63, 56, 0.12);
+        background: rgba(var(--uide-azul-rgb), 0.12);
     }
 
     .tarjeta-numero {
@@ -326,12 +315,12 @@ img {
 
     .tarjeta-texto {
         font-size: 12px;
-        color: var(--gris);
+        color: var(--uide-gris);
     }
 
     .tabla {
-        background: var(--blanco);
-        border: 1px solid var(--borde);
+        background: #FFFFFF;
+        border: 1px solid var(--uide-linea);
         border-radius: 20px;
         overflow: hidden;
     }
@@ -344,7 +333,7 @@ img {
     th,
     td {
         padding: 12px 6px;
-        border-top: 1px solid var(--borde);
+        border-top: 1px solid var(--uide-linea);
         text-align: left;
     }
 
@@ -359,11 +348,11 @@ img {
     }
 
     th {
-        background: var(--fondo);
+        background: var(--uide-papel);
     }
 
     .acceso {
-        color: var(--gris);
+        color: var(--uide-gris);
     }
 
     .persona {
@@ -375,7 +364,7 @@ img {
     .persona-correo {
         margin-top: 2px;
         font-size: 12px;
-        color: var(--gris);
+        color: var(--uide-gris);
     }
 
 }
@@ -404,7 +393,7 @@ img {
         line-height: 1.3;
         letter-spacing: 1.3px;
         text-transform: uppercase;
-        color: var(--verde);
+        color: var(--uide-vino);
     }
 
     .lista {
@@ -418,8 +407,8 @@ img {
         align-items: center;
         gap: 12px;
         padding: 12px 14px;
-        background: var(--blanco);
-        border: 1px solid var(--borde);
+        background: #FFFFFF;
+        border: 1px solid var(--uide-linea);
         border-radius: 14px;
     }
 
@@ -430,7 +419,7 @@ img {
     .persona-correo {
         margin-top: 4px;
         font-size: 12px;
-        color: var(--gris);
+        color: var(--uide-gris);
     }
 
 
@@ -444,8 +433,8 @@ img {
         justify-content: space-between;
         height: 80px;
         padding: 0 22px 12px;
-        background: var(--blanco);
-        border-top: 1px solid var(--borde);
+        background: #FFFFFF;
+        border-top: 1px solid var(--uide-linea);
     }
 
     .tab {
@@ -455,12 +444,12 @@ img {
         gap: 4px;
         width: 60px;
         font-size: 12px;
-        color: var(--gris);
+        color: var(--uide-gris);
         cursor: pointer;
     }
 
     .tab.activa {
-        color: var(--verde-oscuro);
+        color: var(--uide-vino-oscuro);
     }
 
     .tab-subir {
@@ -469,7 +458,7 @@ img {
         justify-content: center;
         width: 52px;
         height: 52px;
-        background: var(--verde);
+        background: var(--uide-vino);
         border-radius: 50%;
     }
 }

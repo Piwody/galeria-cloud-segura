@@ -7,21 +7,21 @@ const RESUMEN = [
         numero: 3,
         texto: "Administradores",
         icono: LuShieldCheck,
-        color: "#013E37",
+        color: "var(--uide-vino-oscuro)",
         vino: false,
     },
     {
         numero: 41,
         texto: "Cuentas activas",
         icono: LuCheck,
-        color: "#0A5A50",
+        color: "var(--uide-vino)",
         vino: false,
     },
     {
         numero: 2,
         texto: "Cuentas suspendidas",
         icono: LuBan,
-        color: "#963F38",
+        color: "var(--uide-azul)",
         vino: true,
     },
 ];
@@ -82,36 +82,36 @@ function Seguridad() {
     const rolesMovil = ROLES.slice().reverse();
 
     return (
-        <div class="pagina">
+        <div className="pagina">
             <BarraLateral activo="seguridad" />
 
-            <main class="contenido">
-                <header class="encabezado">
+            <main className="contenido">
+                <header className="encabezado">
                     <div>
-                        <p class="sobretitulo solo-movil">Administración</p>
-                        <h1 class="titulo">Seguridad</h1>
-                        <p class="descripcion solo-escritorio">
+                        <p className="sobretitulo solo-movil">Administración</p>
+                        <h1 className="titulo">Seguridad</h1>
+                        <p className="descripcion solo-escritorio">
                             Revisa los roles de la plataforma y la actividad reciente.
                         </p>
                     </div>
                 </header>
 
-                <section class="resumen solo-escritorio">
+                <section className="resumen solo-escritorio">
                     {RESUMEN.map((dato) => (
-                        <div class="tarjeta" key={dato.texto}>
-                            <span class={dato.vino ? "tarjeta-icono tarjeta-icono-vino" : "tarjeta-icono"}>
+                        <div className="tarjeta" key={dato.texto}>
+                            <span className={dato.vino ? "tarjeta-icono tarjeta-icono-vino" : "tarjeta-icono"}>
                                 <dato.icono size={20} color={dato.color} />
                             </span>
                             <div>
-                                <p class="tarjeta-numero">{dato.numero}</p>
-                                <p class="tarjeta-texto">{dato.texto}</p>
+                                <p className="tarjeta-numero">{dato.numero}</p>
+                                <p className="tarjeta-texto">{dato.texto}</p>
                             </div>
                         </div>
                     ))}
                 </section>
 
-                <section class="tabla solo-escritorio">
-                    <h2 class="tabla-titulo">Roles y permisos</h2>
+                <section className="tabla solo-escritorio">
+                    <h2 className="tabla-titulo">Roles y permisos</h2>
                     <table>
                         <tbody>
                             <tr>
@@ -124,15 +124,15 @@ function Seguridad() {
                             {ROLES.map((fila) => (
                                 <tr key={fila.rol}>
                                     <td>
-                                        <span class={"insignia " + fila.insignia}>{fila.rol}</span>
+                                        <span className={"insignia " + fila.insignia}>{fila.rol}</span>
                                     </td>
                                     {fila.permisos.map((permitido, numero) =>
                                         permitido ? (
                                             <td key={numero}>
-                                                <LuCheck size={18} color="#013E37" title="Sí" />
+                                                <LuCheck size={18} color="var(--uide-vino-oscuro)" title="Sí" />
                                             </td>
                                         ) : (
-                                            <td key={numero} class="acceso">
+                                            <td key={numero} className="acceso">
                                                 —
                                             </td>
                                         ),
@@ -143,8 +143,8 @@ function Seguridad() {
                     </table>
                 </section>
 
-                <section class="tabla solo-escritorio">
-                    <h2 class="tabla-titulo">Actividad reciente</h2>
+                <section className="tabla solo-escritorio">
+                    <h2 className="tabla-titulo">Actividad reciente</h2>
                     <table>
                         <tbody>
                             <tr>
@@ -155,37 +155,37 @@ function Seguridad() {
                             {ACTIVIDAD.map((registro) => (
                                 <tr key={registro.nombre}>
                                     <td>
-                                        <div class="persona">
-                                            <span class={"avatar " + registro.color}>{registro.iniciales}</span>
-                                            <p class="persona-nombre">{registro.nombre}</p>
+                                        <div className="persona">
+                                            <span className={"avatar " + registro.color}>{registro.iniciales}</span>
+                                            <p className="persona-nombre">{registro.nombre}</p>
                                         </div>
                                     </td>
                                     <td>{registro.accion}</td>
-                                    <td class="acceso">{registro.fecha}</td>
+                                    <td className="acceso">{registro.fecha}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </section>
 
-                <section class="lista solo-movil">
-                    <h2 class="sobretitulo">Roles y permisos</h2>
+                <section className="lista solo-movil">
+                    <h2 className="sobretitulo">Roles y permisos</h2>
                     {rolesMovil.map((fila) => (
-                        <div class="usuario" key={fila.rol}>
-                            <div class="usuario-datos">
-                                <span class={"insignia " + fila.insignia}>{fila.rol}</span>
-                                <p class="persona-correo">{fila.resumen}</p>
+                        <div className="usuario" key={fila.rol}>
+                            <div className="usuario-datos">
+                                <span className={"insignia " + fila.insignia}>{fila.rol}</span>
+                                <p className="persona-correo">{fila.resumen}</p>
                             </div>
                         </div>
                     ))}
 
-                    <h2 class="sobretitulo">Actividad reciente</h2>
+                    <h2 className="sobretitulo">Actividad reciente</h2>
                     {ACTIVIDAD.map((registro) => (
-                        <div class="usuario" key={registro.nombre}>
-                            <span class={"avatar " + registro.color}>{registro.iniciales}</span>
-                            <div class="usuario-datos">
-                                <p class="persona-nombre">{registro.nombre}</p>
-                                <p class="persona-correo">{registro.accion + " · " + registro.fecha}</p>
+                        <div className="usuario" key={registro.nombre}>
+                            <span className={"avatar " + registro.color}>{registro.iniciales}</span>
+                            <div className="usuario-datos">
+                                <p className="persona-nombre">{registro.nombre}</p>
+                                <p className="persona-correo">{registro.accion + " · " + registro.fecha}</p>
                             </div>
                         </div>
                     ))}

@@ -191,45 +191,45 @@ function GaleriaPrincipal() {
     }
 
     return (
-        <div class="pagina">
+        <div className="pagina">
             <BarraLateral activo="galeria" />
 
-            <main class="contenido">
-                <header class="encabezado solo-escritorio">
+            <main className="contenido">
+                <header className="encabezado solo-escritorio">
                     <div>
-                        <p class="sobretitulo">Explorar</p>
-                        <h1 class="titulo">Galería</h1>
+                        <p className="sobretitulo">Explorar</p>
+                        <h1 className="titulo">Galería</h1>
                     </div>
-                    <div class="encabezado-botones">
+                    <div className="encabezado-botones">
                         <Campana href="#notificaciones" clase="boton-redondo" cantidad={nuevas.length} />
-                        <a href="../03-registro-imagen/index.html" class="boton boton-verde">
+                        <a href="../03-registro-imagen/index.html" className="boton boton-verde">
                             <LuUpload size={18} color="white" />
                             Subir imagen
                         </a>
                     </div>
                 </header>
 
-                <header class="encabezado-movil solo-movil">
-                    <div class="logo">
-                        <LogoFlor size={26} color="#013E37" />
-                        <span class="logo-texto">Muralia</span>
+                <header className="encabezado-movil solo-movil">
+                    <div className="logo">
+                        <LogoFlor size={26} color="var(--uide-vino-oscuro)" />
+                        <span className="logo-texto">Muralia</span>
                     </div>
-                    <div class="encabezado-botones">
+                    <div className="encabezado-botones">
                         <Campana href="#notificaciones" clase="boton-transparente" cantidad={nuevas.length} />
-                        <a href="#cuenta" class={"avatar " + colorAvatar(usuario.id) + " avatar-pequeno"}>
+                        <a href="#cuenta" className={"avatar " + colorAvatar(usuario.id) + " avatar-pequeno"}>
                             {iniciales(usuario.nombre)}
                         </a>
                     </div>
                 </header>
 
-                <section class="herramientas" ref={herramientas}>
-                    <label class="buscador">
-                        <LuSearch size={18} color="#5E6F6B" />
+                <section className="herramientas" ref={herramientas}>
+                    <label className="buscador">
+                        <LuSearch size={18} color="var(--uide-gris)" />
                         <input
                             type="text"
                             id="buscar-escritorio"
                             placeholder="Buscar por título, descripción, autor o categoría…"
-                            class="solo-escritorio"
+                            className="solo-escritorio"
                             value={busqueda}
                             onChange={(e) => setBusqueda(e.target.value)}
                         />
@@ -237,20 +237,20 @@ function GaleriaPrincipal() {
                             type="text"
                             id="buscar-movil"
                             placeholder="Buscar imágenes…"
-                            class="solo-movil"
+                            className="solo-movil"
                             value={busqueda}
                             onChange={(e) => setBusqueda(e.target.value)}
                         />
                     </label>
-                    <div class="desplegable">
+                    <div className="desplegable">
                         <button
                             type="button"
-                            class="boton boton-blanco solo-escritorio"
+                            className="boton boton-blanco solo-escritorio"
                             onClick={() => alternarPanel("filtros")}
                         >
-                            <LuSlidersHorizontal size={18} color="#013E37" />
+                            <LuSlidersHorizontal size={18} color="var(--uide-vino-oscuro)" />
                             Filtros
-                            {cantidad > 0 && <span class="cuenta-filtros">{cantidad}</span>}
+                            {cantidad > 0 && <span className="cuenta-filtros">{cantidad}</span>}
                         </button>
                         {panelAbierto === "filtros" && (
                             <PanelFiltros
@@ -264,22 +264,22 @@ function GaleriaPrincipal() {
                             />
                         )}
                     </div>
-                    <div class="desplegable">
+                    <div className="desplegable">
                         <button
                             type="button"
-                            class="boton boton-blanco solo-escritorio"
+                            className="boton boton-blanco solo-escritorio"
                             onClick={() => alternarPanel("orden")}
                         >
-                            <LuChevronDown size={18} color="#013E37" />
+                            <LuChevronDown size={18} color="var(--uide-vino-oscuro)" />
                             {textoOrden}
                         </button>
                         {panelAbierto === "orden" && (
-                            <div class="panel-desplegable panel-orden">
+                            <div className="panel-desplegable panel-orden">
                                 {ORDENES.map((opcion) => (
                                     <button
                                         key={opcion.clave}
                                         type="button"
-                                        class={opcion.clave === orden ? "opcion-orden activa" : "opcion-orden"}
+                                        className={opcion.clave === orden ? "opcion-orden activa" : "opcion-orden"}
                                         onClick={() => {
                                             setOrden(opcion.clave);
                                             setPanelAbierto(null);
@@ -291,16 +291,16 @@ function GaleriaPrincipal() {
                             </div>
                         )}
                     </div>
-                    <button type="button" class="boton-icono solo-movil" onClick={() => alternarPanel("filtros")}>
-                        <LuSlidersHorizontal size={18} color="#013E37" title="Filtros" />
+                    <button type="button" className="boton-icono solo-movil" onClick={() => alternarPanel("filtros")}>
+                        <LuSlidersHorizontal size={18} color="var(--uide-vino-oscuro)" title="Filtros" />
                     </button>
                 </section>
 
-                <section class="categorias">
-                    <nav class="chips" id="chips">
+                <section className="categorias">
+                    <nav className="chips" id="chips">
                         <button
                             type="button"
-                            class={categoriaActiva === null ? "chip activa" : "chip"}
+                            className={categoriaActiva === null ? "chip activa" : "chip"}
                             onClick={() => setCategoriaActiva(null)}
                         >
                             Todas
@@ -309,22 +309,22 @@ function GaleriaPrincipal() {
                             <button
                                 key={categoria.id}
                                 type="button"
-                                class={categoriaActiva === categoria.id ? "chip activa" : "chip"}
+                                className={categoriaActiva === categoria.id ? "chip activa" : "chip"}
                                 onClick={() => setCategoriaActiva(categoria.id)}
                             >
                                 {categoria.nombre}
                             </button>
                         ))}
                     </nav>
-                    <p class="contador solo-escritorio" id="contador">
+                    <p className="contador solo-escritorio" id="contador">
                         {seReduce && !cargando
                             ? visibles.length + (visibles.length === 1 ? " imagen" : " imágenes")
                             : ""}
                     </p>
                 </section>
 
-                {aviso && <p class="aviso-exito">{aviso}</p>}
-                <p class={error ? "mensaje mensaje-problema" : "mensaje"} id="mensaje">
+                {aviso && <p className="aviso-exito">{aviso}</p>}
+                <p className={error ? "mensaje mensaje-problema" : "mensaje"} id="mensaje">
                     {mensaje}
                 </p>
                 <Mosaico imagenes={visibles} cargando={cargando} onCambio={actualizarImagen} />

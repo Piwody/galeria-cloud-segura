@@ -17,6 +17,7 @@ import Avatar from "../atoms/Avatar";
 import Ventana from "../molecules/Ventana";
 import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
+import FilaSkeleton from "../molecules/FilaSkeleton";
 import { cerrarVentana, llamarApi } from "../servicios/api";
 
 const NUEVO_VACIO = {
@@ -42,16 +43,16 @@ function claseEstado(estado) {
 }
 
 function colorEstado(estado) {
-    if (estado === "Activo") return "#0A5A50";
-    if (estado === "Suspendido") return "#963F38";
-    return "#5E6F6B";
+    if (estado === "Activo") return "var(--uide-vino)";
+    if (estado === "Suspendido") return "var(--uide-azul)";
+    return "var(--uide-gris)";
 }
 
 function InsigniaEstado({ estado }) {
     return (
-        <span class={"insignia estado " + claseEstado(estado)}>
+        <span className={"insignia estado " + claseEstado(estado)}>
             <FaCircle size={6} color={colorEstado(estado)} />
-            <span class="estado-texto">{estado}</span>
+            <span className="estado-texto">{estado}</span>
         </span>
     );
 }
@@ -199,83 +200,83 @@ function GestionUsuarios() {
 
     return (
         <>
-            <div class="pagina">
+            <div className="pagina">
                 <BarraLateral activo="usuarios" />
 
-                <main class="contenido">
-                    <header class="encabezado">
+                <main className="contenido">
+                    <header className="encabezado">
                         <div>
-                            <p class="sobretitulo solo-movil">Administración</p>
-                            <h1 class="titulo">
-                                <span class="solo-escritorio">Gestión de usuarios</span>
-                                <span class="solo-movil">Usuarios</span>
+                            <p className="sobretitulo solo-movil">Administración</p>
+                            <h1 className="titulo">
+                                <span className="solo-escritorio">Gestión de usuarios</span>
+                                <span className="solo-movil">Usuarios</span>
                             </h1>
-                            <p class="descripcion solo-escritorio">
+                            <p className="descripcion solo-escritorio">
                                 Administra cuentas, roles y estados de acceso a la plataforma.
                             </p>
                         </div>
-                        <div class="encabezado-botones">
+                        <div className="encabezado-botones">
                             <button
                                 type="button"
-                                class="boton boton-blanco solo-escritorio"
+                                className="boton boton-blanco solo-escritorio"
                                 id="exportar"
                                 onClick={exportar}
                             >
-                                <LuDownload size={18} color="#013E37" />
+                                <LuDownload size={18} color="var(--uide-vino-oscuro)" />
                                 Exportar
                             </button>
-                            <a href="#nuevo" class="boton boton-verde">
+                            <a href="#nuevo" className="boton boton-verde">
                                 <LuPlus size={18} color="white" />
                                 <span>
-                                    Nuevo<span class="solo-escritorio"> usuario</span>
+                                    Nuevo<span className="solo-escritorio"> usuario</span>
                                 </span>
                             </a>
                         </div>
                     </header>
 
-                    <section class="resumen solo-escritorio">
-                        <div class="tarjeta">
-                            <span class="tarjeta-icono">
-                                <LuUsers size={20} color="#0A5A50" />
+                    <section className="resumen solo-escritorio">
+                        <div className="tarjeta">
+                            <span className="tarjeta-icono">
+                                <LuUsers size={20} color="var(--uide-vino)" />
                             </span>
                             <div>
-                                <p class="tarjeta-numero">{usuarios.length}</p>
-                                <p class="tarjeta-texto">Total de usuarios</p>
+                                <p className="tarjeta-numero">{usuarios.length}</p>
+                                <p className="tarjeta-texto">Total de usuarios</p>
                             </div>
                         </div>
-                        <div class="tarjeta">
-                            <span class="tarjeta-icono">
-                                <LuCheck size={20} color="#0A5A50" />
+                        <div className="tarjeta">
+                            <span className="tarjeta-icono">
+                                <LuCheck size={20} color="var(--uide-vino)" />
                             </span>
                             <div>
-                                <p class="tarjeta-numero">{activos}</p>
-                                <p class="tarjeta-texto">Activos</p>
+                                <p className="tarjeta-numero">{activos}</p>
+                                <p className="tarjeta-texto">Activos</p>
                             </div>
                         </div>
-                        <div class="tarjeta">
-                            <span class="tarjeta-icono">
-                                <LuShieldCheck size={20} color="#013E37" />
+                        <div className="tarjeta">
+                            <span className="tarjeta-icono">
+                                <LuShieldCheck size={20} color="var(--uide-vino-oscuro)" />
                             </span>
                             <div>
-                                <p class="tarjeta-numero">{administradores}</p>
-                                <p class="tarjeta-texto">Administradores</p>
+                                <p className="tarjeta-numero">{administradores}</p>
+                                <p className="tarjeta-texto">Administradores</p>
                             </div>
                         </div>
-                        <div class="tarjeta">
-                            <span class="tarjeta-icono tarjeta-icono-vino">
-                                <LuBan size={20} color="#963F38" />
+                        <div className="tarjeta">
+                            <span className="tarjeta-icono tarjeta-icono-vino">
+                                <LuBan size={20} color="var(--uide-azul)" />
                             </span>
                             <div>
-                                <p class="tarjeta-numero">{suspendidos}</p>
-                                <p class="tarjeta-texto">Suspendidos</p>
+                                <p className="tarjeta-numero">{suspendidos}</p>
+                                <p className="tarjeta-texto">Suspendidos</p>
                             </div>
                         </div>
                     </section>
 
-                    <section class="tabla solo-escritorio">
-                        <div class="herramientas">
-                            <label class="buscador">
-                                <LuSearch size={18} color="#5E6F6B" />
+                    <section className="tabla solo-escritorio">
+                        <div className="herramientas">
+                            <label className="buscador">
+                                <LuSearch size={18} color="var(--uide-gris)" />
                                 <input
                                     type="text"
                                     id="buscar-escritorio"
@@ -285,7 +286,7 @@ function GestionUsuarios() {
                                 />
                             </label>
                             <select
-                                class="boton boton-blanco"
+                                className="boton boton-blanco"
                                 id="filtro-rol"
                                 value={filtroRol}
                                 onChange={(e) => setFiltroRol(e.target.value)}
@@ -296,7 +297,7 @@ function GestionUsuarios() {
                                 <option>Usuario</option>
                             </select>
                             <select
-                                class="boton boton-blanco"
+                                className="boton boton-blanco"
                                 id="filtro-estado"
                                 value={filtroEstado}
                                 onChange={(e) => setFiltroEstado(e.target.value)}
@@ -312,57 +313,58 @@ function GestionUsuarios() {
                             <thead>
                                 <tr>
                                     <th>Usuario</th>
-                                    <th class="col-rol">Rol</th>
-                                    <th class="col-estado">Estado</th>
-                                    <th class="col-imagenes">Imágenes</th>
-                                    <th class="col-acciones">Acciones</th>
+                                    <th className="col-rol">Rol</th>
+                                    <th className="col-estado">Estado</th>
+                                    <th className="col-imagenes">Imágenes</th>
+                                    <th className="col-acciones">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody id="filas">
-                                {visibles.map((usuario) => (
+                                {cargando && [1, 2, 3, 4, 5].map((n) => <FilaSkeleton key={n} />)}
+                                {!cargando && visibles.map((usuario) => (
                                     <tr key={usuario.id}>
                                         <td>
-                                            <div class="persona">
+                                            <div className="persona">
                                                 <Avatar usuario={usuario} />
                                                 <div>
-                                                    <p class="persona-nombre">{usuario.nombre}</p>
-                                                    <p class="persona-correo">{usuario.correo}</p>
+                                                    <p className="persona-nombre">{usuario.nombre}</p>
+                                                    <p className="persona-correo">{usuario.correo}</p>
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
-                                            <span class={"insignia rol " + claseRol(usuario.rol)}>{usuario.rol}</span>
+                                            <span className={"insignia rol " + claseRol(usuario.rol)}>{usuario.rol}</span>
                                         </td>
                                         <td>
                                             <InsigniaEstado estado={usuario.estado} />
                                         </td>
-                                        <td class="total-imagenes">{usuario.total_imagenes}</td>
+                                        <td className="total-imagenes">{usuario.total_imagenes}</td>
                                         <td>
-                                            <div class="acciones">
+                                            <div className="acciones">
                                                 <a
                                                     href="#editar"
-                                                    class="boton-icono editar"
+                                                    className="boton-icono editar"
                                                     onClick={() => elegir(usuario)}
                                                 >
-                                                    <LuPencil size={18} color="#013E37" title="Editar" />
+                                                    <LuPencil size={18} color="var(--uide-vino-oscuro)" title="Editar" />
                                                 </a>
                                                 <a
                                                     href="#estado"
-                                                    class="boton-icono cambiar-estado"
+                                                    className="boton-icono cambiar-estado"
                                                     onClick={() => elegir(usuario)}
                                                 >
                                                     {usuario.estado === "Suspendido" ? (
-                                                        <LuCheck size={18} color="#013E37" title="Reactivar" />
+                                                        <LuCheck size={18} color="var(--uide-vino-oscuro)" title="Reactivar" />
                                                     ) : (
-                                                        <LuBan size={18} color="#013E37" title="Suspender" />
+                                                        <LuBan size={18} color="var(--uide-vino-oscuro)" title="Suspender" />
                                                     )}
                                                 </a>
                                                 <a
                                                     href="#eliminar"
-                                                    class="boton-icono boton-icono-vino eliminar"
+                                                    className="boton-icono boton-icono-vino eliminar"
                                                     onClick={() => elegir(usuario)}
                                                 >
-                                                    <LuTrash2 size={18} color="#963F38" title="Eliminar" />
+                                                    <LuTrash2 size={18} color="var(--uide-azul)" title="Eliminar" />
                                                 </a>
                                             </div>
                                         </td>
@@ -371,15 +373,15 @@ function GestionUsuarios() {
                             </tbody>
                         </table>
 
-                        <div class="paginacion">
+                        <div className="paginacion">
                             <p id="mostrando">{mostrando}</p>
                         </div>
                     </section>
 
-                    <section class="lista solo-movil">
-                        <div class="busqueda-movil">
-                            <label class="buscador">
-                                <LuSearch size={18} color="#5E6F6B" />
+                    <section className="lista solo-movil">
+                        <div className="busqueda-movil">
+                            <label className="buscador">
+                                <LuSearch size={18} color="var(--uide-gris)" />
                                 <input
                                     type="text"
                                     id="buscar-movil"
@@ -388,43 +390,43 @@ function GestionUsuarios() {
                                     onChange={(e) => setBusqueda(e.target.value)}
                                 />
                             </label>
-                            <a href="#filtros" class="boton-icono boton-icono-grande">
-                                <LuSlidersHorizontal size={18} color="#013E37" title="Filtros" />
+                            <a href="#filtros" className="boton-icono boton-icono-grande">
+                                <LuSlidersHorizontal size={18} color="var(--uide-vino-oscuro)" title="Filtros" />
                             </a>
                         </div>
 
-                        <input type="radio" name="estado" id="ver-todos" class="filtro" defaultChecked />
-                        <input type="radio" name="estado" id="ver-activos" class="filtro" />
-                        <input type="radio" name="estado" id="ver-suspendidos" class="filtro" />
+                        <input type="radio" name="estado" id="ver-todos" className="filtro" defaultChecked />
+                        <input type="radio" name="estado" id="ver-activos" className="filtro" />
+                        <input type="radio" name="estado" id="ver-suspendidos" className="filtro" />
 
-                        <div class="pestanas">
-                            <label htmlFor="ver-todos" class="pestana">
+                        <div className="pestanas">
+                            <label htmlFor="ver-todos" className="pestana">
                                 Todos (<span id="cuenta-todos">{usuarios.length}</span>)
                             </label>
-                            <label htmlFor="ver-activos" class="pestana">
+                            <label htmlFor="ver-activos" className="pestana">
                                 Activos
                             </label>
-                            <label htmlFor="ver-suspendidos" class="pestana">
+                            <label htmlFor="ver-suspendidos" className="pestana">
                                 Suspendidos
                             </label>
                         </div>
 
-                        <p class="aviso" id="aviso-movil">
+                        <p className="aviso" id="aviso-movil">
                             {avisoMovil}
                         </p>
-                        <div class="tarjetas" id="tarjetas">
+                        <div className="tarjetas" id="tarjetas">
                             {visibles.map((usuario) => (
-                                <div class={"usuario estado-" + usuario.estado.toLowerCase()} key={usuario.id}>
+                                <div className={"usuario estado-" + usuario.estado.toLowerCase()} key={usuario.id}>
                                     <Avatar usuario={usuario} />
-                                    <div class="usuario-datos">
-                                        <p class="persona-nombre">{usuario.nombre}</p>
-                                        <div class="insignias">
-                                            <span class={"insignia rol " + claseRol(usuario.rol)}>{usuario.rol}</span>
+                                    <div className="usuario-datos">
+                                        <p className="persona-nombre">{usuario.nombre}</p>
+                                        <div className="insignias">
+                                            <span className={"insignia rol " + claseRol(usuario.rol)}>{usuario.rol}</span>
                                             <InsigniaEstado estado={usuario.estado} />
                                         </div>
                                     </div>
-                                    <a href="#opciones" class="mas-opciones" onClick={() => elegir(usuario)}>
-                                        <LuEllipsis size={22} color="#5E6F6B" title="Más opciones" />
+                                    <a href="#opciones" className="mas-opciones" onClick={() => elegir(usuario)}>
+                                        <LuEllipsis size={22} color="var(--uide-gris)" title="Más opciones" />
                                     </a>
                                 </div>
                             ))}
@@ -437,7 +439,7 @@ function GestionUsuarios() {
 
             <Ventana id="nuevo" onSubmit={crearUsuario}>
                 <h2>Nuevo usuario</h2>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="nuevo-nombre">Nombre completo *</label>
                     <input
                         type="text"
@@ -449,7 +451,7 @@ function GestionUsuarios() {
                         onChange={(e) => setNuevo({ ...nuevo, nombre: e.target.value })}
                     />
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="nuevo-usuario">Usuario *</label>
                     <input
                         type="text"
@@ -462,7 +464,7 @@ function GestionUsuarios() {
                         onChange={(e) => setNuevo({ ...nuevo, usuario: e.target.value })}
                     />
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="nuevo-correo">Correo *</label>
                     <input
                         type="email"
@@ -473,7 +475,7 @@ function GestionUsuarios() {
                         onChange={(e) => setNuevo({ ...nuevo, correo: e.target.value })}
                     />
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="nuevo-contrasena">Contraseña *</label>
                     <input
                         type="password"
@@ -488,7 +490,7 @@ function GestionUsuarios() {
                         onChange={(e) => setNuevo({ ...nuevo, contrasena: e.target.value })}
                     />
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="nuevo-rol">Rol</label>
                     <select
                         id="nuevo-rol"
@@ -501,12 +503,12 @@ function GestionUsuarios() {
                         <option>Administrador</option>
                     </select>
                 </div>
-                <p class="mensaje-error">{avisos.nuevo}</p>
-                <div class="ventana-botones">
-                    <a href="#" class="boton boton-blanco">
+                <p className="mensaje-error">{avisos.nuevo}</p>
+                <div className="ventana-botones">
+                    <a href="#" className="boton boton-blanco">
                         Cancelar
                     </a>
-                    <button type="submit" class="boton boton-verde">
+                    <button type="submit" className="boton boton-verde">
                         Crear
                     </button>
                 </div>
@@ -514,7 +516,7 @@ function GestionUsuarios() {
 
             <Ventana id="editar" onSubmit={guardarCambios}>
                 <h2>Editar usuario</h2>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="editar-nombre">Nombre completo *</label>
                     <input
                         type="text"
@@ -526,7 +528,7 @@ function GestionUsuarios() {
                         onChange={(e) => setEditar({ ...editar, nombre: e.target.value })}
                     />
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="editar-correo">Correo *</label>
                     <input
                         type="email"
@@ -537,7 +539,7 @@ function GestionUsuarios() {
                         onChange={(e) => setEditar({ ...editar, correo: e.target.value })}
                     />
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="editar-contrasena">Contraseña (déjala vacía para no cambiarla)</label>
                     <input
                         type="password"
@@ -550,7 +552,7 @@ function GestionUsuarios() {
                         onChange={(e) => setEditar({ ...editar, contrasena: e.target.value })}
                     />
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="editar-rol">Rol</label>
                     <select
                         id="editar-rol"
@@ -563,7 +565,7 @@ function GestionUsuarios() {
                         <option>Administrador</option>
                     </select>
                 </div>
-                <div class="campo">
+                <div className="campo">
                     <label htmlFor="editar-estado">Estado</label>
                     <select
                         id="editar-estado"
@@ -576,12 +578,12 @@ function GestionUsuarios() {
                         <option>Suspendido</option>
                     </select>
                 </div>
-                <p class="mensaje-error">{avisos.editar}</p>
-                <div class="ventana-botones">
-                    <a href="#" class="boton boton-blanco">
+                <p className="mensaje-error">{avisos.editar}</p>
+                <div className="ventana-botones">
+                    <a href="#" className="boton boton-blanco">
                         Cancelar
                     </a>
-                    <button type="submit" class="boton boton-verde">
+                    <button type="submit" className="boton boton-verde">
                         Guardar
                     </button>
                 </div>
@@ -596,12 +598,12 @@ function GestionUsuarios() {
                           ? elegido.nombre + " podrá volver a entrar a la plataforma."
                           : elegido.nombre + " no podrá entrar hasta que lo reactives."}
                 </p>
-                <p class="mensaje-error">{avisos.estado}</p>
-                <div class="ventana-botones">
-                    <a href="#" class="boton boton-blanco">
+                <p className="mensaje-error">{avisos.estado}</p>
+                <div className="ventana-botones">
+                    <a href="#" className="boton boton-blanco">
                         Cancelar
                     </a>
-                    <button type="button" class="boton boton-verde" id="confirmar-estado" onClick={cambiarEstado}>
+                    <button type="button" className="boton boton-verde" id="confirmar-estado" onClick={cambiarEstado}>
                         Confirmar
                     </button>
                 </div>
@@ -612,12 +614,12 @@ function GestionUsuarios() {
                 <p id="eliminar-texto">
                     {elegido ? "La cuenta de " + elegido.nombre + " se borrará de la base de datos." : ""}
                 </p>
-                <p class="mensaje-error">{avisos.eliminar}</p>
-                <div class="ventana-botones">
-                    <a href="#" class="boton boton-blanco">
+                <p className="mensaje-error">{avisos.eliminar}</p>
+                <div className="ventana-botones">
+                    <a href="#" className="boton boton-blanco">
                         Cancelar
                     </a>
-                    <button type="button" class="boton boton-vino" id="confirmar-eliminar" onClick={eliminarUsuario}>
+                    <button type="button" className="boton boton-vino" id="confirmar-eliminar" onClick={eliminarUsuario}>
                         Eliminar
                     </button>
                 </div>
@@ -625,16 +627,16 @@ function GestionUsuarios() {
 
             <Ventana id="opciones">
                 <h2 id="opciones-titulo">{elegido ? elegido.nombre : "Opciones"}</h2>
-                <a href="#editar" class="boton boton-blanco">
+                <a href="#editar" className="boton boton-blanco">
                     Editar
                 </a>
-                <a href="#estado" class="boton boton-blanco" id="opciones-estado">
+                <a href="#estado" className="boton boton-blanco" id="opciones-estado">
                     {suspendido ? "Reactivar" : "Suspender"}
                 </a>
-                <a href="#eliminar" class="boton boton-vino">
+                <a href="#eliminar" className="boton boton-vino">
                     Eliminar
                 </a>
-                <a href="#" class="boton boton-blanco">
+                <a href="#" className="boton boton-blanco">
                     Cerrar
                 </a>
             </Ventana>
@@ -642,7 +644,7 @@ function GestionUsuarios() {
             <Ventana id="filtros">
                 <h2>Filtrar por rol</h2>
                 <select
-                    class="boton boton-blanco"
+                    className="boton boton-blanco"
                     id="filtro-rol-movil"
                     value={filtroRol}
                     onChange={(e) => setFiltroRol(e.target.value)}
@@ -652,7 +654,7 @@ function GestionUsuarios() {
                     <option>Editor</option>
                     <option>Usuario</option>
                 </select>
-                <a href="#" class="boton boton-verde">
+                <a href="#" className="boton boton-verde">
                     Listo
                 </a>
             </Ventana>

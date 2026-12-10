@@ -7,52 +7,52 @@ function BarraLateralRegistro() {
     const esAdmin = esAdministrador();
 
     return (
-        <aside class="lateral">
-            <header class="logo">
-                <LogoFlor size={30} color="#FFEFB3" />
+        <aside className="lateral">
+            <header className="logo">
+                <LogoFlor size={30} color="var(--uide-dorado-claro)" />
                 <span>Muralia</span>
             </header>
-            <small class="logo-subtitulo">Galería Cloud Segura</small>
-            <nav class="menu">
-                <p class="menu-titulo">Menú</p>
-                <a href="../02-galeria-principal/index.html" class="menu-enlace">
-                    <LuLayoutGrid class="icono" color="white" />
+            <small className="logo-subtitulo">Galería Cloud Segura</small>
+            <nav className="menu">
+                <p className="menu-titulo">Menú</p>
+                <a href="../02-galeria-principal/index.html" className="menu-enlace">
+                    <LuLayoutGrid className="icono" color="white" />
                     Galería
                 </a>
-                <a href="../06-mis-imagenes/index.html" class="menu-enlace">
-                    <LuImage class="icono" color="white" />
+                <a href="../06-mis-imagenes/index.html" className="menu-enlace">
+                    <LuImage className="icono" color="white" />
                     Mis imágenes
                 </a>
-                <a href="../07-favoritos/index.html" class="menu-enlace">
-                    <LuHeart class="icono" color="white" />
+                <a href="../07-favoritos/index.html" className="menu-enlace">
+                    <LuHeart className="icono" color="white" />
                     Favoritos
                 </a>
-                <a href="../09-guardados/index.html" class="menu-enlace">
-                    <LuBookmark class="icono" color="white" />
+                <a href="../09-guardados/index.html" className="menu-enlace">
+                    <LuBookmark className="icono" color="white" />
                     Guardados
                 </a>
-                {esAdmin && <p class="menu-titulo">Administración</p>}
+                {esAdmin && <p className="menu-titulo">Administración</p>}
                 {esAdmin && (
-                    <a href="../05-gestion-usuarios/index.html" class="menu-enlace">
-                        <LuUsers class="icono" color="white" />
+                    <a href="../05-gestion-usuarios/index.html" className="menu-enlace">
+                        <LuUsers className="icono" color="white" />
                         Usuarios
                     </a>
                 )}
                 {esAdmin && (
-                    <a href="../08-seguridad/index.html" class="menu-enlace">
-                        <LuShieldCheck class="icono" color="white" />
+                    <a href="../08-seguridad/index.html" className="menu-enlace">
+                        <LuShieldCheck className="icono" color="white" />
                         Seguridad
                     </a>
                 )}
             </nav>
-            <footer class="usuario">
-                <span class="avatar">{iniciales(usuario.nombre)}</span>
-                <div class="usuario-datos">
+            <footer className="usuario">
+                <span className="avatar">{iniciales(usuario.nombre)}</span>
+                <div className="usuario-datos">
                     <strong>{usuario.nombre}</strong>
                     {esAdmin && <small>{usuario.rol}</small>}
                 </div>
-                <a href="../01-inicio-sesion/index.html" class="salir" aria-label="Cerrar sesión">
-                    <LuLogOut class="icono" color="white" />
+                <a href="../01-inicio-sesion/index.html" className="salir" aria-label="Cerrar sesión">
+                    <LuLogOut className="icono" color="white" />
                 </a>
             </footer>
         </aside>

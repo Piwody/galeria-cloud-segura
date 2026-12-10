@@ -6,7 +6,7 @@ function Avatar({ usuario, clase }) {
         clases = clases + " " + clase;
     }
 
-    return <span class={clases}>{iniciales(usuario.nombre)}</span>;
+    return <span className={clases}>{iniciales(usuario.nombre)}</span>;
 }
 
 export default Avatar;

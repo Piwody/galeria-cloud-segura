@@ -8,19 +8,19 @@ import VisibilidadImagen from "../atoms/VisibilidadImagen";
 
 function TarjetaImagen({ imagen, altura, onCambio }) {
     return (
-        <a class="tarjeta" href={"../04-detalle-imagen/index.html?id=" + imagen.id}>
+        <a className="tarjeta" href={"../04-detalle-imagen/index.html?id=" + imagen.id}>
             <FotoImagen url={imagen.url} titulo={imagen.titulo} altura={altura} />
-            <div class="tarjeta-info">
+            <div className="tarjeta-info">
                 <TituloImagen titulo={imagen.titulo} />
                 {imagen.descripcion && <DescripcionImagen descripcion={imagen.descripcion} />}
-                <div class="tarjeta-fila">
+                <div className="tarjeta-fila">
                     <CategoriaImagen categoria={imagen.categoria.nombre} />
                     <VisibilidadImagen visibilidad={imagen.visibilidad} />
                 </div>
-                <div class="tarjeta-fila">
-                    <span class="autor">
+                <div className="tarjeta-fila">
+                    <span className="autor">
                         <Avatar usuario={imagen.usuario} />
-                        <span class="nombre">{imagen.usuario.nombre}</span>
+                        <span className="nombre">{imagen.usuario.nombre}</span>
                     </span>
                     <BotonMeGusta imagen={imagen} onCambio={onCambio} />
                 </div>

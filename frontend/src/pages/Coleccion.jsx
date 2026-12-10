@@ -76,34 +76,34 @@ function Coleccion({ tipo }) {
     }
 
     return (
-        <div class="pagina">
+        <div className="pagina">
             <BarraLateral activo={tipo} />
 
-            <main class="contenido">
-                <header class="encabezado solo-escritorio">
+            <main className="contenido">
+                <header className="encabezado solo-escritorio">
                     <div>
-                        <p class="sobretitulo">{coleccion.sobretitulo}</p>
-                        <h1 class="titulo">{coleccion.titulo}</h1>
+                        <p className="sobretitulo">{coleccion.sobretitulo}</p>
+                        <h1 className="titulo">{coleccion.titulo}</h1>
                     </div>
-                    <div class="encabezado-botones">
+                    <div className="encabezado-botones">
                         <Campana
                             href="../02-galeria-principal/index.html#notificaciones"
                             clase="boton-redondo"
                             cantidad={nuevas.length}
                         />
-                        <a href="../03-registro-imagen/index.html" class="boton boton-verde">
+                        <a href="../03-registro-imagen/index.html" className="boton boton-verde">
                             <LuUpload size={18} color="white" />
                             Subir imagen
                         </a>
                     </div>
                 </header>
 
-                <header class="encabezado-movil solo-movil">
-                    <div class="logo">
-                        <LogoFlor size={26} color="#013E37" />
-                        <span class="logo-texto">Muralia</span>
+                <header className="encabezado-movil solo-movil">
+                    <div className="logo">
+                        <LogoFlor size={26} color="var(--uide-vino-oscuro)" />
+                        <span className="logo-texto">Muralia</span>
                     </div>
-                    <div class="encabezado-botones">
+                    <div className="encabezado-botones">
                         <Campana
                             href="../02-galeria-principal/index.html#notificaciones"
                             clase="boton-transparente"
@@ -111,23 +111,23 @@ function Coleccion({ tipo }) {
                         />
                         <a
                             href="../02-galeria-principal/index.html#cuenta"
-                            class={"avatar " + colorAvatar(usuario.id) + " avatar-pequeno"}
+                            className={"avatar " + colorAvatar(usuario.id) + " avatar-pequeno"}
                         >
                             {iniciales(usuario.nombre)}
                         </a>
                     </div>
                 </header>
 
-                <div class="solo-movil">
-                    <p class="sobretitulo">{coleccion.sobretitulo}</p>
-                    <h1 class="titulo">{coleccion.titulo}</h1>
+                <div className="solo-movil">
+                    <p className="sobretitulo">{coleccion.sobretitulo}</p>
+                    <h1 className="titulo">{coleccion.titulo}</h1>
                 </div>
 
-                <p class="contador" id="contador">
+                <p className="contador" id="contador">
                     {contador}
                 </p>
 
-                <section class="galeria" id="galeria">
+                <section className="galeria" id="galeria">
                     {cargando && ALTURAS.map((altura, index) => <TarjetaSkeleton key={index} altura={altura} />)}
                     {imagenes.map((imagen, posicion) => (
                         <TarjetaImagen
@@ -138,7 +138,7 @@ function Coleccion({ tipo }) {
                         />
                     ))}
                 </section>
-                <p class="mensaje-coleccion" id="mensaje">
+                <p className="mensaje-coleccion" id="mensaje">
                     {mensaje}
                 </p>
             </main>

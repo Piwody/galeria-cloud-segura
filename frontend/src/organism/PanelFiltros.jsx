@@ -16,13 +16,13 @@ function PanelFiltros({ filtros, autores, resultados, cantidad, onCambiar, onLim
     function grupoDeOpciones(titulo, clave, valores) {
         return (
             <div>
-                <p class="panel-titulo">{titulo}</p>
-                <div class="panel-opciones">
+                <p className="panel-titulo">{titulo}</p>
+                <div className="panel-opciones">
                     {valores.map((valor) => (
                         <button
                             key={valor[0]}
                             type="button"
-                            class={filtros[clave] === valor[0] ? "opcion activa" : "opcion"}
+                            className={filtros[clave] === valor[0] ? "opcion activa" : "opcion"}
                             onClick={() => onCambiar(clave, valor[0])}
                         >
                             {valor[1]}
@@ -34,11 +34,11 @@ function PanelFiltros({ filtros, autores, resultados, cantidad, onCambiar, onLim
     }
 
     return (
-        <div class="panel-desplegable">
+        <div className="panel-desplegable">
             {grupoDeOpciones("Visibilidad", "visibilidad", VISIBILIDADES)}
             {grupoDeOpciones("Formato", "formato", FORMATOS)}
             <div>
-                <p class="panel-titulo">Autor</p>
+                <p className="panel-titulo">Autor</p>
                 <select value={filtros.autor} onChange={(e) => onCambiar("autor", e.target.value)}>
                     <option value="">Todos los autores</option>
                     {autores.map((autor) => (
@@ -49,8 +49,8 @@ function PanelFiltros({ filtros, autores, resultados, cantidad, onCambiar, onLim
                 </select>
             </div>
             <div>
-                <p class="panel-titulo">Mostrar solo</p>
-                <label class="casilla">
+                <p className="panel-titulo">Mostrar solo</p>
+                <label className="casilla">
                     <input
                         type="checkbox"
                         checked={filtros.meGusta}
@@ -58,7 +58,7 @@ function PanelFiltros({ filtros, autores, resultados, cantidad, onCambiar, onLim
                     />
                     Las que me gustan
                 </label>
-                <label class="casilla">
+                <label className="casilla">
                     <input
                         type="checkbox"
                         checked={filtros.guardadas}
@@ -67,16 +67,16 @@ function PanelFiltros({ filtros, autores, resultados, cantidad, onCambiar, onLim
                     Las que guardé
                 </label>
             </div>
-            <div class="panel-pie">
+            <div className="panel-pie">
                 <button
                     type="button"
-                    class="enlace-limpiar"
+                    className="enlace-limpiar"
                     style={{ visibility: cantidad === 0 ? "hidden" : "visible" }}
                     onClick={onLimpiar}
                 >
                     Limpiar filtros
                 </button>
-                <button type="button" class="boton boton-verde" onClick={onCerrar}>
+                <button type="button" className="boton boton-verde" onClick={onCerrar}>
                     {"Ver " + resultados + (resultados === 1 ? " imagen" : " imágenes")}
                 </button>
             </div>

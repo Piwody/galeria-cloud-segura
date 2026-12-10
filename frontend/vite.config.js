@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 // CSP solo en la versión de producción (npm run build)
 function politicaDeSeguridad(apiUrl) {
@@ -38,7 +39,7 @@ export default defineConfig(({ mode }) => {
     const apiUrl = env.VITE_API_URL || "http://localhost:8000";
 
     return {
-        plugins: [react(), politicaDeSeguridad(apiUrl)],
+        plugins: [react(), tailwindcss(), politicaDeSeguridad(apiUrl)],
         build: {
             rollupOptions: {
                 input: {

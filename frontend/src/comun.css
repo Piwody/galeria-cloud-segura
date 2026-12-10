@@ -1,15 +1,4 @@
 /* Componentes compartidos por las pantallas de Muralia (se carga después del style.css de cada pantalla) */
-:root {
-    --m-verde-oscuro: #013E37;
-    --m-verde: #0A5A50;
-    --m-crema: #FFEFB3;
-    --m-vino: #963F38;
-    --m-rojo: #D93B3B;
-    --m-borde: #E6E0CF;
-    --m-fondo: #FBF8EF;
-    --m-gris: #5E6F6B;
-}
-
 /* ---------- Ventanas: X para cerrar ---------- */
 .ventana-caja {
     position: relative;
@@ -31,7 +20,7 @@
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: var(--m-gris);
+    color: var(--uide-gris);
     font-family: inherit;
     font-size: 24px;
     line-height: 1;
@@ -39,8 +28,8 @@
 }
 
 .ventana-x:hover {
-    background: var(--m-fondo);
-    color: var(--m-verde-oscuro);
+    background: var(--uide-papel);
+    color: var(--uide-vino-oscuro);
 }
 
 /* ---------- Me gusta ---------- */
@@ -52,7 +41,7 @@
     border: none;
     border-radius: 999px;
     background: transparent;
-    color: var(--m-gris);
+    color: var(--uide-gris);
     font-family: inherit;
     font-size: 12px;
     font-weight: 700;
@@ -61,7 +50,7 @@
 
 .boton-me-gusta:hover {
     background: #F8ECEA;
-    color: var(--m-rojo);
+    color: var(--uide-rojo);
 }
 
 .boton-me-gusta svg {
@@ -74,11 +63,11 @@
 }
 
 .boton-me-gusta.activo {
-    color: var(--m-rojo);
+    color: var(--uide-rojo);
 }
 
 .boton-me-gusta.activo svg {
-    fill: var(--m-rojo);
+    fill: var(--uide-rojo);
 }
 
 .boton-me-gusta.latido svg {
@@ -103,8 +92,8 @@
 
 /* ---------- Detalle: descargar y guardada ---------- */
 .boton-descargar {
-    background: var(--m-verde-oscuro);
-    color: var(--m-crema);
+    background: var(--uide-vino-oscuro);
+    color: var(--uide-dorado-claro);
 }
 
 button.boton-icono {
@@ -114,8 +103,8 @@ button.boton-icono {
 
 .boton-guardada,
 .boton-icono.boton-guardada {
-    background: var(--m-verde) !important;
-    border-color: var(--m-verde) !important;
+    background: var(--uide-vino) !important;
+    border-color: var(--uide-vino) !important;
     color: white !important;
 }
 
@@ -139,9 +128,9 @@ button.boton-icono {
     min-width: 20px;
     height: 20px;
     padding: 0 5px;
-    border: 2px solid var(--m-fondo);
+    border: 2px solid var(--uide-papel);
     border-radius: 999px;
-    background: var(--m-vino);
+    background: var(--uide-azul);
     color: white;
     font-size: 10px;
     font-weight: 700;
@@ -164,11 +153,11 @@ button.boton-icono {
     gap: 10px;
     padding: 8px;
     border-radius: 12px;
-    color: var(--m-verde-oscuro);
+    color: var(--uide-vino-oscuro);
 }
 
 .notificacion:hover {
-    background: var(--m-fondo);
+    background: var(--uide-papel);
 }
 
 .notificacion .avatar {
@@ -186,12 +175,12 @@ button.boton-icono {
 .notificacion-fecha {
     display: block;
     font-size: 11px;
-    color: var(--m-gris);
+    color: var(--uide-gris);
 }
 
 .notificaciones-vacio {
     padding: 12px 0;
-    color: var(--m-gris);
+    color: var(--uide-gris);
 }
 
 .boton[disabled] {
@@ -215,9 +204,9 @@ button.boton-icono {
     width: 320px;
     padding: 18px;
     background: white;
-    border: 1px solid var(--m-borde);
+    border: 1px solid var(--uide-linea);
     border-radius: 16px;
-    box-shadow: 0 14px 34px rgba(1, 62, 55, 0.16);
+    box-shadow: 0 14px 34px rgba(var(--uide-vino-oscuro-rgb), 0.16);
 }
 
 .panel-desplegable[hidden] {
@@ -236,7 +225,7 @@ button.boton-icono {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--m-gris);
+    color: var(--uide-gris);
 }
 
 .panel-opciones {
@@ -247,33 +236,33 @@ button.boton-icono {
 
 .opcion {
     padding: 6px 12px;
-    border: 1px solid var(--m-borde);
+    border: 1px solid var(--uide-linea);
     border-radius: 999px;
     background: white;
-    color: var(--m-verde-oscuro);
+    color: var(--uide-vino-oscuro);
     font-family: inherit;
     font-size: 12px;
     cursor: pointer;
 }
 
 .opcion:hover {
-    border-color: var(--m-verde);
+    border-color: var(--uide-vino);
 }
 
 .opcion.activa {
-    background: var(--m-verde-oscuro);
-    border-color: var(--m-verde-oscuro);
-    color: var(--m-crema);
+    background: var(--uide-vino-oscuro);
+    border-color: var(--uide-vino-oscuro);
+    color: var(--uide-dorado-claro);
 }
 
 .panel-desplegable select {
     width: 100%;
     height: 38px;
     padding: 0 10px;
-    border: 1px solid var(--m-borde);
+    border: 1px solid var(--uide-linea);
     border-radius: 10px;
-    background: var(--m-fondo);
-    color: var(--m-verde-oscuro);
+    background: var(--uide-papel);
+    color: var(--uide-vino-oscuro);
     font-family: inherit;
     font-size: 13px;
 }
@@ -288,7 +277,7 @@ button.boton-icono {
 }
 
 .casilla input {
-    accent-color: var(--m-verde);
+    accent-color: var(--uide-vino);
 }
 
 .panel-pie {
@@ -297,13 +286,13 @@ button.boton-icono {
     justify-content: space-between;
     gap: 10px;
     padding-top: 14px;
-    border-top: 1px solid var(--m-borde);
+    border-top: 1px solid var(--uide-linea);
 }
 
 .enlace-limpiar {
     border: none;
     background: none;
-    color: var(--m-vino);
+    color: var(--uide-azul);
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
@@ -315,7 +304,7 @@ button.boton-icono {
     border: none;
     border-radius: 10px;
     background: none;
-    color: var(--m-verde-oscuro);
+    color: var(--uide-vino-oscuro);
     font-family: inherit;
     font-size: 13px;
     text-align: left;
@@ -323,11 +312,11 @@ button.boton-icono {
 }
 
 .opcion-orden:hover {
-    background: var(--m-fondo);
+    background: var(--uide-papel);
 }
 
 .opcion-orden.activa {
-    background: var(--m-crema);
+    background: var(--uide-dorado-claro);
     font-weight: 700;
 }
 
@@ -336,8 +325,8 @@ button.boton-icono {
     height: 18px;
     padding: 0 5px;
     border-radius: 999px;
-    background: var(--m-verde-oscuro);
-    color: var(--m-crema);
+    background: var(--uide-vino-oscuro);
+    color: var(--uide-dorado-claro);
     font-size: 10px;
     font-weight: 700;
     line-height: 18px;
@@ -346,7 +335,7 @@ button.boton-icono {
 
 .mensaje-coleccion {
     margin-top: 16px;
-    color: var(--m-gris);
+    color: var(--uide-gris);
 }
 
 @media (max-width: 768px) {
@@ -390,12 +379,6 @@ svg {
     flex-shrink: 0;
 }
 
-.skeleton {
-    background-color: gainsboro;
-    border-radius: 8px;
-    animation: parpadeo 1.2s ease-in-out infinite;
-}
-
 .skeleton-titulo {
     width: 70%;
     height: 14px;
@@ -437,14 +420,12 @@ svg {
     border-radius: 0;
 }
 
-@keyframes parpadeo {
-    0% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.4;
-    }
-    100% {
-        opacity: 1;
-    }
+/* Foco visible con el teclado (dorado UIDE) */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--uide-dorado);
+    outline-offset: 2px;
 }

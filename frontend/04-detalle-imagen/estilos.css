@@ -1,2 +1,4 @@
+@import "../src/paleta.css";
 @import "./style.css";
 @import "../src/comun.css";
+@import "../src/tailwind.css";

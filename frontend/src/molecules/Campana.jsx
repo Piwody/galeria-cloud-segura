@@ -8,9 +8,9 @@ function Campana({ href, clase, cantidad }) {
     }
 
     return (
-        <a href={href} class={clase + " con-insignia"} title={titulo}>
-            <LuBell size={20} color="#013E37" title="Notificaciones" />
-            {cantidad > 0 && <span class="insignia-notificaciones">{cantidad > 9 ? "9+" : cantidad}</span>}
+        <a href={href} className={clase + " con-insignia"} title={titulo}>
+            <LuBell size={20} color="var(--uide-vino-oscuro)" title="Notificaciones" />
+            {cantidad > 0 && <span className="insignia-notificaciones">{cantidad > 9 ? "9+" : cantidad}</span>}
         </a>
     );
 }

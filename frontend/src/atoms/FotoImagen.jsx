@@ -1,6 +1,6 @@
 function FotoImagen({ url, titulo, altura }) {
     return (
-        <div class={"tarjeta-imagen " + altura}>
+        <div className={"tarjeta-imagen " + altura}>
             <img src={url} alt={titulo} />
         </div>
     );

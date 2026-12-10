@@ -19,20 +19,20 @@ function Ventana({ id, onSubmit, children }) {
     }
 
     const botonCerrar = (
-        <button type="button" class="ventana-x" aria-label="Cerrar" onClick={cerrarVentana}>
+        <button type="button" className="ventana-x" aria-label="Cerrar" onClick={cerrarVentana}>
             &times;
         </button>
     );
 
     return (
-        <section id={id} class="ventana" onClick={clicEnElFondo}>
+        <section id={id} className="ventana" onClick={clicEnElFondo}>
             {onSubmit ? (
-                <form class="ventana-caja" onSubmit={onSubmit}>
+                <form className="ventana-caja" onSubmit={onSubmit}>
                     {botonCerrar}
                     {children}
                 </form>
             ) : (
-                <div class="ventana-caja">
+                <div className="ventana-caja">
                     {botonCerrar}
                     {children}
                 </div>

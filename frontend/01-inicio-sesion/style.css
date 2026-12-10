@@ -8,8 +8,8 @@ body {
     font-family: "Arimo", sans-serif;
     font-size: 14px;
     line-height: 1.5;
-    background-color: #013e37;
-    color: #013e37;
+    background-color: var(--uide-vino-oscuro);
+    color: var(--uide-texto);
 }
 
 .solo-grande {
@@ -24,8 +24,8 @@ body {
 }
 
 .presentacion {
-    background-color: #013e37;
-    color: #ffefb3;
+    background-color: var(--uide-vino-oscuro);
+    color: var(--uide-dorado-claro);
     padding: 28px 28px 56px;
     display: flex;
     flex-direction: column;
@@ -76,7 +76,7 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: #ffefb3;
+    color: var(--uide-dorado-claro);
 }
 
 .caracteristicas svg {
@@ -86,7 +86,7 @@ body {
 
 .zona-login {
     flex: 1;
-    background-color: #fbf8ef;
+    background-color: var(--uide-papel);
     border-radius: 28px 28px 0 0;
     margin-top: -28px;
     padding: 32px 24px;
@@ -133,12 +133,12 @@ body {
     height: 48px;
     padding: 0 14px;
     background-color: #ffffff;
-    border: 1px solid #e6e0cf;
+    border: 1px solid var(--uide-linea);
     border-radius: 10px;
 }
 
 .entrada:focus-within {
-    border: 2px solid #0a5a50;
+    border: 2px solid var(--uide-dorado);
 }
 
 .entrada svg {
@@ -155,11 +155,11 @@ body {
     background-color: transparent;
     font-family: inherit;
     font-size: 14px;
-    color: #013e37;
+    color: var(--uide-vino-oscuro);
 }
 
 .entrada input::placeholder {
-    color: #5e6f6b;
+    color: var(--uide-gris);
 }
 
 .opciones {
@@ -181,13 +181,13 @@ body {
 .recordar input {
     width: 18px;
     height: 18px;
-    accent-color: #0a5a50;
+    accent-color: var(--uide-vino);
     cursor: pointer;
 }
 
 .opciones a,
 .solicitud a {
-    color: #0a5a50;
+    color: var(--uide-vino);
     font-weight: bold;
     text-decoration: none;
 }
@@ -210,7 +210,7 @@ body {
 }
 
 .boton-ingresar {
-    background-color: #0a5a50;
+    background-color: var(--uide-vino);
     color: #ffffff;
 }
 
@@ -234,11 +234,11 @@ button.boton-ingresar:disabled {
     min-height: 18px;
     margin-bottom: 10px;
     font-size: 13px;
-    color: #963f38;
+    color: var(--uide-azul);
 }
 
 .mensaje-form.exito {
-    color: #0a5a50;
+    color: var(--uide-vino);
 }
 
 .ventana-caja {
@@ -247,13 +247,13 @@ button.boton-ingresar:disabled {
 }
 
 .boton-ingresar:hover {
-    background-color: #013e37;
+    background-color: var(--uide-vino-oscuro);
 }
 
 .boton-secundario {
     background-color: #ffffff;
-    border: 1px solid #e6e0cf;
-    color: #013e37;
+    border: 1px solid var(--uide-linea);
+    color: var(--uide-vino-oscuro);
 }
 
 .separador,
@@ -265,20 +265,20 @@ button.boton-ingresar:disabled {
     align-items: center;
     gap: 12px;
     margin: 20px 0;
-    color: #5e6f6b;
+    color: var(--uide-gris);
     font-size: 12px;
 }
 
 .separador span {
     flex: 1;
     height: 1px;
-    background-color: #e6e0cf;
+    background-color: var(--uide-linea);
 }
 
 .solicitud {
     text-align: center;
     font-size: 12px;
-    color: #5e6f6b;
+    color: var(--uide-gris);
 }
 
 .ventana {
@@ -289,7 +289,7 @@ button.boton-ingresar:disabled {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background-color: rgba(1, 62, 55, 0.55);
+    background-color: rgba(var(--uide-vino-oscuro-rgb), 0.55);
 }
 
 .ventana:target {
@@ -314,7 +314,7 @@ button.boton-ingresar:disabled {
 
 .ventana-caja > p {
     margin-bottom: 18px;
-    color: #5e6f6b;
+    color: var(--uide-gris);
 }
 
 .ventana-botones {
@@ -367,7 +367,7 @@ button.boton-ingresar:disabled {
         max-width: 468px;
         background-color: #ffffff;
         padding: 44px;
-        border: 1px solid #e6e0cf;
+        border: 1px solid var(--uide-linea);
         border-radius: 24px;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
     }
@@ -380,7 +380,7 @@ button.boton-ingresar:disabled {
 
     .subtitulo {
         display: block;
-        color: #5e6f6b;
+        color: var(--uide-gris);
         margin-bottom: 20px;
     }
 
@@ -459,7 +459,7 @@ button.boton-ingresar:disabled {
     padding: 0;
     list-style: none;
     font-size: 12px;
-    color: #5e6f6b;
+    color: var(--uide-gris);
 }
 
 .requisitos li {
@@ -474,19 +474,19 @@ button.boton-ingresar:disabled {
     flex-shrink: 0;
     width: 14px;
     height: 14px;
-    border: 1.5px solid #c9c2ad;
+    border: 1.5px solid var(--uide-gris);
     border-radius: 50%;
     transition: all 0.2s;
 }
 
 .requisitos li.cumple {
-    color: #0a5a50;
+    color: var(--uide-vino);
     font-weight: bold;
 }
 
 .requisitos li.cumple::before {
-    border-color: #0a5a50;
-    background: #0a5a50 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+    border-color: var(--uide-vino);
+    background: var(--uide-vino) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
 }
 
 @media (max-width: 480px) {
