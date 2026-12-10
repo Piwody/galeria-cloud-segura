@@ -1,3 +1,4 @@
+import { LuChevronDown, LuSearch, LuSlidersHorizontal, LuUpload } from "react-icons/lu";
 import { useEffect, useRef, useState } from "react";
 import Campana from "../molecules/Campana";
 import BarraLateral from "../organism/BarraLateral";
@@ -8,6 +9,7 @@ import VentanaCuenta from "../organism/VentanaCuenta";
 import VentanaNotificaciones from "../organism/VentanaNotificaciones";
 import useNotificaciones from "../servicios/useNotificaciones";
 import { colorAvatar, iniciales, llamarApi, usuarioActual } from "../servicios/api";
+import LogoFlor from "../atoms/LogoFlor";
 
 const FILTROS_VACIOS = {
     visibilidad: "Todas",
@@ -203,7 +205,7 @@ function GaleriaPrincipal() {
                     <div class="encabezado-botones">
                         <Campana href="#notificaciones" clase="boton-redondo" cantidad={nuevas.length} />
                         <a href="../03-registro-imagen/index.html" class="boton boton-verde">
-                            <img src="img/subir-blanco.svg" alt="" width="18" height="18" />
+                            <LuUpload size={18} color="white" />
                             Subir imagen
                         </a>
                     </div>
@@ -211,7 +213,7 @@ function GaleriaPrincipal() {
 
                 <header class="encabezado-movil solo-movil">
                     <div class="logo">
-                        <img src="img/flor-oscura.svg" alt="" width="26" height="26" />
+                        <LogoFlor size={26} color="#013E37" />
                         <span class="logo-texto">Muralia</span>
                     </div>
                     <div class="encabezado-botones">
@@ -224,7 +226,7 @@ function GaleriaPrincipal() {
 
                 <section class="herramientas" ref={herramientas}>
                     <label class="buscador">
-                        <img src="img/buscar.svg" alt="" width="18" height="18" />
+                        <LuSearch size={18} color="#5E6F6B" />
                         <input
                             type="text"
                             id="buscar-escritorio"
@@ -248,7 +250,7 @@ function GaleriaPrincipal() {
                             class="boton boton-blanco solo-escritorio"
                             onClick={() => alternarPanel("filtros")}
                         >
-                            <img src="img/filtros.svg" alt="" width="18" height="18" />
+                            <LuSlidersHorizontal size={18} color="#013E37" />
                             Filtros
                             {cantidad > 0 && <span class="cuenta-filtros">{cantidad}</span>}
                         </button>
@@ -270,7 +272,7 @@ function GaleriaPrincipal() {
                             class="boton boton-blanco solo-escritorio"
                             onClick={() => alternarPanel("orden")}
                         >
-                            <img src="img/abajo.svg" alt="" width="18" height="18" />
+                            <LuChevronDown size={18} color="#013E37" />
                             {textoOrden}
                         </button>
                         {panelAbierto === "orden" && (
@@ -292,7 +294,7 @@ function GaleriaPrincipal() {
                         )}
                     </div>
                     <button type="button" class="boton-icono solo-movil" onClick={() => alternarPanel("filtros")}>
-                        <img src="img/filtros.svg" alt="Filtros" width="18" height="18" />
+                        <LuSlidersHorizontal size={18} color="#013E37" title="Filtros" />
                     </button>
                 </section>
 

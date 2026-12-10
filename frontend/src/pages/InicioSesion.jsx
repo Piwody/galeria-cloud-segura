@@ -1,6 +1,8 @@
+import { LuCloud, LuLock, LuShield, LuUser } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import Ventana from "../molecules/Ventana";
 import { cerrarSesion, cerrarVentana, guardarSesion, llamarApi } from "../servicios/api";
+import LogoFlor from "../atoms/LogoFlor";
 
 const REGLAS_CONTRASENA = [
     {
@@ -137,7 +139,7 @@ function InicioSesion() {
             <main class="contenedor">
                 <section class="presentacion">
                     <header class="logo">
-                        <img src="assets/flor.svg" alt="Flor de Muralia" />
+                        <LogoFlor size={30} color="#FFEFB3" />
                         <span>Muralia</span>
                     </header>
                     <div class="mensaje">
@@ -155,15 +157,15 @@ function InicioSesion() {
                     </div>
                     <footer class="caracteristicas">
                         <p>
-                            <img src="assets/shield-crema.png" alt="" />
+                            <LuShield size={18} color="#FFEFB3" />
                             Acceso por roles (Administrador · Editor · Usuario)
                         </p>
                         <p>
-                            <img src="assets/cloud-crema.png" alt="" />
+                            <LuCloud size={18} color="#FFEFB3" />
                             Imágenes almacenadas en AWS S3
                         </p>
                         <p>
-                            <img src="assets/lock-crema.png" alt="" />
+                            <LuLock size={18} color="#FFEFB3" />
                             Conexión cifrada (HTTPS)
                         </p>
                     </footer>
@@ -176,7 +178,7 @@ function InicioSesion() {
                             <div class="campo">
                                 <label htmlFor="correo">Correo o usuario</label>
                                 <div class="entrada">
-                                    <img src="assets/usuario.svg" alt="" />
+                                    <LuUser size={18} color="#5E6F6B" />
                                     <input
                                         type="text"
                                         id="correo"
@@ -191,7 +193,7 @@ function InicioSesion() {
                             <div class="campo">
                                 <label htmlFor="contrasena">Contraseña</label>
                                 <div class="entrada">
-                                    <img src="assets/candado.svg" alt="" />
+                                    <LuLock size={18} color="#5E6F6B" />
                                     <input
                                         type="password"
                                         id="contrasena"
@@ -249,7 +251,7 @@ function InicioSesion() {
                     <div class="campo">
                         <label htmlFor="registro-nombre">Nombre *</label>
                         <div class="entrada">
-                            <img src="assets/usuario.svg" alt="" />
+                            <LuUser size={18} color="#5E6F6B" />
                             <input
                                 type="text"
                                 id="registro-nombre"
@@ -265,7 +267,7 @@ function InicioSesion() {
                     <div class="campo">
                         <label htmlFor="registro-apellido">Apellido *</label>
                         <div class="entrada">
-                            <img src="assets/usuario.svg" alt="" />
+                            <LuUser size={18} color="#5E6F6B" />
                             <input
                                 type="text"
                                 id="registro-apellido"
@@ -282,7 +284,7 @@ function InicioSesion() {
                 <div class="campo">
                     <label htmlFor="registro-usuario">Usuario *</label>
                     <div class="entrada">
-                        <img src="assets/usuario.svg" alt="" />
+                        <LuUser size={18} color="#5E6F6B" />
                         <input
                             type="text"
                             id="registro-usuario"
@@ -298,7 +300,7 @@ function InicioSesion() {
                 <div class="campo">
                     <label htmlFor="registro-correo">Correo *</label>
                     <div class="entrada">
-                        <img src="assets/usuario.svg" alt="" />
+                        <LuUser size={18} color="#5E6F6B" />
                         <input
                             type="email"
                             id="registro-correo"
@@ -313,7 +315,7 @@ function InicioSesion() {
                 <div class="campo">
                     <label htmlFor="registro-contrasena">Contraseña *</label>
                     <div class="entrada">
-                        <img src="assets/candado.svg" alt="" />
+                        <LuLock size={18} color="#5E6F6B" />
                         <input
                             type="password"
                             id="registro-contrasena"
@@ -352,7 +354,7 @@ function InicioSesion() {
                 <div class="campo">
                     <label htmlFor="correo-recuperar">Correo</label>
                     <div class="entrada">
-                        <img src="assets/usuario.svg" alt="" />
+                        <LuUser size={18} color="#5E6F6B" />
                         <input type="email" id="correo-recuperar" placeholder="tu.correo@muralia.com" />
                     </div>
                 </div>
@@ -372,14 +374,14 @@ function InicioSesion() {
                 <div class="campo">
                     <label htmlFor="nombre-solicitud">Nombre completo</label>
                     <div class="entrada">
-                        <img src="assets/usuario.svg" alt="" />
+                        <LuUser size={18} color="#5E6F6B" />
                         <input type="text" id="nombre-solicitud" placeholder="Tu nombre" />
                     </div>
                 </div>
                 <div class="campo">
                     <label htmlFor="correo-solicitud">Correo</label>
                     <div class="entrada">
-                        <img src="assets/usuario.svg" alt="" />
+                        <LuUser size={18} color="#5E6F6B" />
                         <input type="email" id="correo-solicitud" placeholder="tu.correo@muralia.com" />
                     </div>
                 </div>

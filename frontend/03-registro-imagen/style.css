@@ -535,7 +535,7 @@ textarea {
         color: #5E6F6B;
     }
 
-    .archivo-cerrar img {
+    .archivo-cerrar svg {
         display: block;
         width: 18px;
         height: 18px;
@@ -593,7 +593,7 @@ textarea {
         margin-bottom: 4px;
     }
 
-    .logo img {
+    .logo svg {
         width: 30px;
         height: 30px;
     }

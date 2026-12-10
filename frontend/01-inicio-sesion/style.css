@@ -40,7 +40,7 @@ body {
     gap: 10px;
 }
 
-.logo img {
+.logo svg {
     width: 30px;
     height: 30px;
 }
@@ -79,7 +79,7 @@ body {
     color: #ffefb3;
 }
 
-.caracteristicas img {
+.caracteristicas svg {
     width: 20px;
     height: 20px;
 }
@@ -141,7 +141,7 @@ body {
     border: 2px solid #0a5a50;
 }
 
-.entrada img {
+.entrada svg {
     width: 18px;
     height: 18px;
 }

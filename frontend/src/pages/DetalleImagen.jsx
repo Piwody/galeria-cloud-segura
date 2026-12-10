@@ -1,3 +1,5 @@
+import { FaCircle } from "react-icons/fa";
+import { LuBookmark, LuChevronLeft, LuDownload, LuEye, LuPencil, LuShare2, LuTrash2 } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import Avatar from "../atoms/Avatar";
 import BotonMeGusta from "../atoms/BotonMeGusta";
@@ -173,7 +175,7 @@ function DetalleImagen() {
                 <main class="contenido">
                     <header class="barra-superior solo-escritorio">
                         <a href="../02-galeria-principal/index.html" class="boton boton-blanco">
-                            <img src="img/izquierda.svg" alt="" width="18" height="18" />
+                            <LuChevronLeft size={18} color="#013E37" />
                             Volver
                         </a>
                         <p class="vista-como">{"Vista como: " + usuario.rol}</p>
@@ -182,16 +184,18 @@ function DetalleImagen() {
                     <div class="cuerpo">
                         <section class="visor">
                             <div class="imagen-principal">
-                                <img
-                                    class="imagen-principal-img"
-                                    id="imagen"
-                                    src={imagen ? imagen.url : "img/imagen.svg"}
-                                    alt={imagen ? imagen.titulo : ""}
-                                />
+                                {imagen && (
+                                    <img
+                                        class="imagen-principal-img"
+                                        id="imagen"
+                                        src={imagen.url}
+                                        alt={imagen.titulo}
+                                    />
+                                )}
 
                                 <div class="acciones-flotantes solo-movil">
                                     <a href="../02-galeria-principal/index.html" class="boton-icono">
-                                        <img src="img/izquierda.svg" alt="Volver" width="18" height="18" />
+                                        <LuChevronLeft size={18} color="#013E37" title="Volver" />
                                     </a>
                                     <div class="acciones-flotantes-derecha">
                                         {imagen && (
@@ -203,7 +207,7 @@ function DetalleImagen() {
                                             />
                                         )}
                                         <a href="#compartir" class="boton-icono">
-                                            <img src="img/compartir.svg" alt="Compartir" width="18" height="18" />
+                                            <LuShare2 size={18} color="#013E37" title="Compartir" />
                                         </a>
                                         <button
                                             type="button"
@@ -212,7 +216,7 @@ function DetalleImagen() {
                                             aria-pressed={guardada ? "true" : "false"}
                                             onClick={alternarGuardada}
                                         >
-                                            <img src="img/guardar.svg" alt="Guardar" width="18" height="18" />
+                                            <LuBookmark size={18} title="Guardar" />
                                         </button>
                                     </div>
                                 </div>
@@ -239,11 +243,11 @@ function DetalleImagen() {
                             <div class="cabecera">
                                 <div class="insignias">
                                     <span class="insignia insignia-crema">
-                                        <img src="img/punto-oscuro.svg" alt="" width="6" height="6" />
+                                        <FaCircle size={6} color="#013E37" />
                                         <span id="insignia-categoria">{imagen ? imagen.categoria.nombre : "…"}</span>
                                     </span>
                                     <span class="insignia insignia-verde">
-                                        <img src="img/punto-verde.svg" alt="" width="6" height="6" />
+                                        <FaCircle size={6} color="#0A5A50" />
                                         <span id="insignia-visibilidad">{imagen ? imagen.visibilidad : "…"}</span>
                                     </span>
                                 </div>
@@ -260,7 +264,7 @@ function DetalleImagen() {
                                         )}
                                     </span>
                                     <span class="estadistica">
-                                        <img src="img/vistas.svg" alt="" width="16" height="16" />
+                                        <LuEye size={16} color="#5E6F6B" />
                                         <span>
                                             <span id="dato-vistas">{imagen ? formatoNumero(imagen.vistas) : "0"}</span>{" "}
                                             vistas
@@ -320,13 +324,7 @@ function DetalleImagen() {
                                             </p>
                                         </div>
                                         <span class="insignia insignia-verde">
-                                            <img
-                                                class="solo-escritorio"
-                                                src="img/punto-verde.svg"
-                                                alt=""
-                                                width="6"
-                                                height="6"
-                                            />
+                                            <FaCircle class="solo-escritorio" size={6} color="#0A5A50" />
                                             <span id="responsable-rol">{imagen.usuario.rol}</span>
                                         </span>
                                     </div>
@@ -365,11 +363,11 @@ function DetalleImagen() {
                                         style={{ pointerEvents: descargando ? "none" : "" }}
                                         onClick={descargar}
                                     >
-                                        <img src="img/descargar.svg" alt="" width="18" height="18" />
+                                        <LuDownload size={18} />
                                         Descargar
                                     </a>
                                     <a href="#compartir" class="boton boton-blanco">
-                                        <img src="img/compartir.svg" alt="" width="18" height="18" />
+                                        <LuShare2 size={18} color="#013E37" />
                                         Compartir
                                     </a>
                                     <button
@@ -379,17 +377,17 @@ function DetalleImagen() {
                                         aria-pressed={guardada ? "true" : "false"}
                                         onClick={alternarGuardada}
                                     >
-                                        <img src="img/guardar.svg" alt="" width="18" height="18" />
+                                        <LuBookmark size={18} />
                                         <span class="guardar-texto">{guardada ? "Guardada" : "Guardar"}</span>
                                     </button>
                                 </div>
                                 <div class="fila-botones">
                                     <a href={enlaceEditar} class="boton boton-crema editar solo-autor">
-                                        <img src="img/editar.svg" alt="" width="18" height="18" />
+                                        <LuPencil size={18} color="#013E37" />
                                         Editar información
                                     </a>
                                     <a href="#eliminar" class="boton boton-vino solo-autor">
-                                        <img src="img/eliminar.svg" alt="" width="18" height="18" />
+                                        <LuTrash2 size={18} color="white" />
                                         Eliminar
                                     </a>
                                 </div>
@@ -397,14 +395,14 @@ function DetalleImagen() {
 
                             <div class="acciones-movil solo-movil">
                                 <a href="#" class="boton boton-descargar descargar" onClick={descargar}>
-                                    <img src="img/descargar.svg" alt="" width="18" height="18" />
+                                    <LuDownload size={18} />
                                     Descargar
                                 </a>
                                 <a href={enlaceEditar} class="boton-icono boton-icono-grande editar solo-autor">
-                                    <img src="img/editar.svg" alt="Editar" width="18" height="18" />
+                                    <LuPencil size={18} color="#013E37" title="Editar" />
                                 </a>
                                 <a href="#eliminar" class="boton-icono boton-icono-grande boton-icono-vino solo-autor">
-                                    <img src="img/eliminar-vino.svg" alt="Eliminar" width="18" height="18" />
+                                    <LuTrash2 size={18} color="#963F38" title="Eliminar" />
                                 </a>
                             </div>
                         </section>

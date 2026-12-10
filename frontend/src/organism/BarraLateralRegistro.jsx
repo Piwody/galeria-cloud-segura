@@ -1,4 +1,6 @@
+import { LuBookmark, LuHeart, LuImage, LuLayoutGrid, LuLogOut, LuShieldCheck, LuUsers } from "react-icons/lu";
 import { esAdministrador, iniciales, usuarioActual } from "../servicios/api";
+import LogoFlor from "../atoms/LogoFlor";
 
 function BarraLateralRegistro() {
     const usuario = usuarioActual();
@@ -7,38 +9,38 @@ function BarraLateralRegistro() {
     return (
         <aside class="lateral">
             <header class="logo">
-                <img src="assets/flor.svg" alt="Flor de Muralia" />
+                <LogoFlor size={30} color="#FFEFB3" />
                 <span>Muralia</span>
             </header>
             <small class="logo-subtitulo">Galería Cloud Segura</small>
             <nav class="menu">
                 <p class="menu-titulo">Menú</p>
                 <a href="../02-galeria-principal/index.html" class="menu-enlace">
-                    <img class="icono" src="assets/galeria.svg" alt="" />
+                    <LuLayoutGrid class="icono" color="white" />
                     Galería
                 </a>
                 <a href="../06-mis-imagenes/index.html" class="menu-enlace">
-                    <img class="icono" src="assets/mis-imagenes.svg" alt="" />
+                    <LuImage class="icono" color="white" />
                     Mis imágenes
                 </a>
                 <a href="../07-favoritos/index.html" class="menu-enlace">
-                    <img class="icono" src="assets/favoritos.svg" alt="" />
+                    <LuHeart class="icono" color="white" />
                     Favoritos
                 </a>
                 <a href="../09-guardados/index.html" class="menu-enlace">
-                    <img class="icono" src="assets/guardados.svg" alt="" />
+                    <LuBookmark class="icono" color="white" />
                     Guardados
                 </a>
                 {esAdmin && <p class="menu-titulo">Administración</p>}
                 {esAdmin && (
                     <a href="../05-gestion-usuarios/index.html" class="menu-enlace">
-                        <img class="icono" src="assets/usuarios.svg" alt="" />
+                        <LuUsers class="icono" color="white" />
                         Usuarios
                     </a>
                 )}
                 {esAdmin && (
                     <a href="../08-seguridad/index.html" class="menu-enlace">
-                        <img class="icono" src="assets/seguridad.svg" alt="" />
+                        <LuShieldCheck class="icono" color="white" />
                         Seguridad
                     </a>
                 )}
@@ -50,7 +52,7 @@ function BarraLateralRegistro() {
                     {esAdmin && <small>{usuario.rol}</small>}
                 </div>
                 <a href="../01-inicio-sesion/index.html" class="salir" aria-label="Cerrar sesión">
-                    <img class="icono" src="assets/salir.svg" alt="" />
+                    <LuLogOut class="icono" color="white" />
                 </a>
             </footer>
         </aside>

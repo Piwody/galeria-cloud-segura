@@ -1,29 +1,31 @@
+import { LuBookmark, LuHeart, LuImage, LuLayoutGrid, LuLogOut, LuShieldCheck, LuUsers } from "react-icons/lu";
 import Avatar from "../atoms/Avatar";
 import { esAdministrador, usuarioActual } from "../servicios/api";
+import LogoFlor from "../atoms/LogoFlor";
 
 const MENU = [
     {
         clave: "galeria",
         texto: "Galería",
-        icono: "img/galeria.svg",
+        icono: LuLayoutGrid,
         enlace: "../02-galeria-principal/index.html",
     },
     {
         clave: "mis-imagenes",
         texto: "Mis imágenes",
-        icono: "img/mis-imagenes.svg",
+        icono: LuImage,
         enlace: "../06-mis-imagenes/index.html",
     },
     {
         clave: "favoritos",
         texto: "Favoritos",
-        icono: "img/favoritos.svg",
+        icono: LuHeart,
         enlace: "../07-favoritos/index.html",
     },
     {
         clave: "guardados",
         texto: "Guardados",
-        icono: "img/guardados.svg",
+        icono: LuBookmark,
         enlace: "../09-guardados/index.html",
     },
 ];
@@ -32,13 +34,13 @@ const ADMINISTRACION = [
     {
         clave: "usuarios",
         texto: "Usuarios",
-        icono: "img/usuarios.svg",
+        icono: LuUsers,
         enlace: "../05-gestion-usuarios/index.html",
     },
     {
         clave: "seguridad",
         texto: "Seguridad",
-        icono: "img/seguridad.svg",
+        icono: LuShieldCheck,
         enlace: "../08-seguridad/index.html",
     },
 ];
@@ -46,7 +48,7 @@ const ADMINISTRACION = [
 function enlaces(lista, activo) {
     return lista.map((opcion) => (
         <a key={opcion.clave} href={opcion.enlace} class={opcion.clave === activo ? "menu-item activo" : "menu-item"}>
-            <img src={opcion.icono} alt="" width="20" height="20" />
+            <opcion.icono size={20} color={opcion.clave === activo ? "#FFEFB3" : "white"} />
             {opcion.texto}
         </a>
     ));
@@ -59,7 +61,7 @@ function BarraLateral({ activo }) {
     return (
         <aside class="barra-lateral solo-escritorio">
             <div class="logo">
-                <img src="img/flor.svg" alt="" width="30" height="30" />
+                <LogoFlor size={30} color="#FFEFB3" />
                 <span class="logo-texto">Muralia</span>
             </div>
             <p class="logo-subtitulo">Galería Cloud Segura</p>
@@ -77,7 +79,7 @@ function BarraLateral({ activo }) {
                     {esAdmin && <p class="usuario-actual-rol">{usuario.rol}</p>}
                 </div>
                 <a href="../01-inicio-sesion/index.html" class="salir">
-                    <img src="img/salir.svg" alt="Cerrar sesión" width="20" height="20" />
+                    <LuLogOut size={20} color="white" title="Cerrar sesión" />
                 </a>
             </div>
         </aside>

@@ -1,3 +1,4 @@
+import { LuChevronLeft, LuChevronRight, LuGlobe, LuLock, LuTag, LuUpload, LuX } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import Ventana from "../molecules/Ventana";
 import BarraLateralRegistro from "../organism/BarraLateralRegistro";
@@ -40,7 +41,7 @@ function RegistroImagen() {
     });
     const [archivo, setArchivo] = useState(null);
     const [vista, setVista] = useState({
-        url: "assets/imagen.svg",
+        url: "",
         nombre: "",
         tamano: "",
     });
@@ -260,12 +261,12 @@ function RegistroImagen() {
                 <main class="principal">
                     <nav class="migas" aria-label="Ruta de navegación">
                         <a href="../02-galeria-principal/index.html">Galería</a>
-                        <img class="icono" src="assets/derecha.svg" alt="" />
+                        <LuChevronRight class="icono" color="#5E6F6B" />
                         <strong>{idEditar ? "Editar imagen" : "Subir imagen"}</strong>
                     </nav>
                     <header class="encabezado">
                         <a href="../02-galeria-principal/index.html" class="volver" aria-label="Volver a la galería">
-                            <img class="icono" src="assets/izquierda.svg" alt="" />
+                            <LuChevronLeft class="icono" color="#013E37" />
                         </a>
                         <div>
                             {idEditar ? (
@@ -294,7 +295,7 @@ function RegistroImagen() {
                             {!idEditar && (
                                 <label htmlFor="archivo" class="zona-carga">
                                     <span class="icono-carga">
-                                        <img class="icono" src="assets/subir-zona.svg" alt="" />
+                                        <LuUpload class="icono" color="#FFEFB3" />
                                     </span>
                                     <span class="carga-titulo">
                                         <span class="solo-movil">Toca para elegir una imagen</span>
@@ -341,7 +342,7 @@ function RegistroImagen() {
                                             disabled={enviando}
                                             onClick={quitarArchivo}
                                         >
-                                            <img src="assets/cerrar.svg" alt="Quitar archivo" />
+                                            <LuX size={18} color="#5E6F6B" title="Quitar archivo" />
                                         </button>
                                     )}
                                 </div>
@@ -366,7 +367,7 @@ function RegistroImagen() {
                             <div class="campo">
                                 <label htmlFor="categoria">Categoría *</label>
                                 <div class="entrada">
-                                    <img class="icono" src="assets/etiqueta.svg" alt="" />
+                                    <LuTag class="icono" color="#5E6F6B" />
                                     <select
                                         id="categoria"
                                         name="categoria_id"
@@ -417,7 +418,7 @@ function RegistroImagen() {
                                         onChange={(e) => cambiarDato("visibilidad", e.target.value)}
                                     />
                                     <label htmlFor="publica">
-                                        <img class="icono" src="assets/world.png" alt="" />
+                                        <LuGlobe class="icono" />
                                         Pública
                                     </label>
                                     <input
@@ -429,7 +430,7 @@ function RegistroImagen() {
                                         onChange={(e) => cambiarDato("visibilidad", e.target.value)}
                                     />
                                     <label htmlFor="privada">
-                                        <img class="icono" src="assets/lock.png" alt="" />
+                                        <LuLock class="icono" />
                                         Privada
                                     </label>
                                 </div>

@@ -107,10 +107,6 @@
     color: var(--m-crema);
 }
 
-.boton-descargar img {
-    filter: brightness(0) saturate(100%) invert(93%) sepia(25%) saturate(704%) hue-rotate(337deg);
-}
-
 button.boton-icono {
     cursor: pointer;
     font: inherit;
@@ -121,10 +117,6 @@ button.boton-icono {
     background: var(--m-verde) !important;
     border-color: var(--m-verde) !important;
     color: white !important;
-}
-
-.boton-guardada img {
-    filter: brightness(0) invert(1);
 }
 
 .solo-autor {
@@ -391,4 +383,9 @@ button.boton-icono {
     background-color: honeydew;
     color: darkgreen;
     font-size: 14px;
+}
+
+svg {
+    display: block;
+    flex-shrink: 0;
 }

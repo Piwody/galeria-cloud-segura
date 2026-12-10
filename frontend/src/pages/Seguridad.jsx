@@ -1,3 +1,4 @@
+import { LuBan, LuCheck, LuShieldCheck } from "react-icons/lu";
 import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
 
@@ -5,19 +6,22 @@ const RESUMEN = [
     {
         numero: 3,
         texto: "Administradores",
-        icono: "img/escudo.svg",
+        icono: LuShieldCheck,
+        color: "#013E37",
         vino: false,
     },
     {
         numero: 41,
         texto: "Cuentas activas",
-        icono: "img/check.svg",
+        icono: LuCheck,
+        color: "#0A5A50",
         vino: false,
     },
     {
         numero: 2,
         texto: "Cuentas suspendidas",
-        icono: "img/bloquear-vino.svg",
+        icono: LuBan,
+        color: "#963F38",
         vino: true,
     },
 ];
@@ -96,7 +100,7 @@ function Seguridad() {
                     {RESUMEN.map((dato) => (
                         <div class="tarjeta" key={dato.texto}>
                             <span class={dato.vino ? "tarjeta-icono tarjeta-icono-vino" : "tarjeta-icono"}>
-                                <img src={dato.icono} alt="" width="20" height="20" />
+                                <dato.icono size={20} color={dato.color} />
                             </span>
                             <div>
                                 <p class="tarjeta-numero">{dato.numero}</p>
@@ -125,7 +129,7 @@ function Seguridad() {
                                     {fila.permisos.map((permitido, numero) =>
                                         permitido ? (
                                             <td key={numero}>
-                                                <img src="img/check-fila.svg" alt="Sí" width="18" height="18" />
+                                                <LuCheck size={18} color="#013E37" title="Sí" />
                                             </td>
                                         ) : (
                                             <td key={numero} class="acceso">

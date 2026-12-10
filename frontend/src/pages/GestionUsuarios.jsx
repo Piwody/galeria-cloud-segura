@@ -1,3 +1,17 @@
+import { FaCircle } from "react-icons/fa";
+import {
+    LuBan,
+    LuCheck,
+    LuDownload,
+    LuEllipsis,
+    LuPencil,
+    LuPlus,
+    LuSearch,
+    LuShieldCheck,
+    LuSlidersHorizontal,
+    LuTrash2,
+    LuUsers,
+} from "react-icons/lu";
 import { useEffect, useState } from "react";
 import Avatar from "../atoms/Avatar";
 import Ventana from "../molecules/Ventana";
@@ -27,16 +41,16 @@ function claseEstado(estado) {
     return "insignia-gris";
 }
 
-function puntoEstado(estado) {
-    if (estado === "Activo") return "img/punto-verde.svg";
-    if (estado === "Suspendido") return "img/punto-vino.svg";
-    return "img/punto-gris.svg";
+function colorEstado(estado) {
+    if (estado === "Activo") return "#0A5A50";
+    if (estado === "Suspendido") return "#963F38";
+    return "#5E6F6B";
 }
 
 function InsigniaEstado({ estado }) {
     return (
         <span class={"insignia estado " + claseEstado(estado)}>
-            <img src={puntoEstado(estado)} alt="" width="6" height="6" />
+            <FaCircle size={6} color={colorEstado(estado)} />
             <span class="estado-texto">{estado}</span>
         </span>
     );
@@ -207,11 +221,11 @@ function GestionUsuarios() {
                                 id="exportar"
                                 onClick={exportar}
                             >
-                                <img src="img/descargar.svg" alt="" width="18" height="18" />
+                                <LuDownload size={18} color="#013E37" />
                                 Exportar
                             </button>
                             <a href="#nuevo" class="boton boton-verde">
-                                <img src="img/mas.svg" alt="" width="18" height="18" />
+                                <LuPlus size={18} color="white" />
                                 <span>
                                     Nuevo<span class="solo-escritorio"> usuario</span>
                                 </span>
@@ -222,7 +236,7 @@ function GestionUsuarios() {
                     <section class="resumen solo-escritorio">
                         <div class="tarjeta">
                             <span class="tarjeta-icono">
-                                <img src="img/usuarios-tarjeta.svg" alt="" width="20" height="20" />
+                                <LuUsers size={20} color="#0A5A50" />
                             </span>
                             <div>
                                 <p class="tarjeta-numero">{usuarios.length}</p>
@@ -231,7 +245,7 @@ function GestionUsuarios() {
                         </div>
                         <div class="tarjeta">
                             <span class="tarjeta-icono">
-                                <img src="img/check.svg" alt="" width="20" height="20" />
+                                <LuCheck size={20} color="#0A5A50" />
                             </span>
                             <div>
                                 <p class="tarjeta-numero">{activos}</p>
@@ -240,7 +254,7 @@ function GestionUsuarios() {
                         </div>
                         <div class="tarjeta">
                             <span class="tarjeta-icono">
-                                <img src="img/escudo.svg" alt="" width="20" height="20" />
+                                <LuShieldCheck size={20} color="#013E37" />
                             </span>
                             <div>
                                 <p class="tarjeta-numero">{administradores}</p>
@@ -249,7 +263,7 @@ function GestionUsuarios() {
                         </div>
                         <div class="tarjeta">
                             <span class="tarjeta-icono tarjeta-icono-vino">
-                                <img src="img/bloquear-vino.svg" alt="" width="20" height="20" />
+                                <LuBan size={20} color="#963F38" />
                             </span>
                             <div>
                                 <p class="tarjeta-numero">{suspendidos}</p>
@@ -261,7 +275,7 @@ function GestionUsuarios() {
                     <section class="tabla solo-escritorio">
                         <div class="herramientas">
                             <label class="buscador">
-                                <img src="img/buscar.svg" alt="" width="18" height="18" />
+                                <LuSearch size={18} color="#5E6F6B" />
                                 <input
                                     type="text"
                                     id="buscar-escritorio"
@@ -330,7 +344,7 @@ function GestionUsuarios() {
                                                     class="boton-icono editar"
                                                     onClick={() => elegir(usuario)}
                                                 >
-                                                    <img src="img/editar.svg" alt="Editar" width="18" height="18" />
+                                                    <LuPencil size={18} color="#013E37" title="Editar" />
                                                 </a>
                                                 <a
                                                     href="#estado"
@@ -338,19 +352,9 @@ function GestionUsuarios() {
                                                     onClick={() => elegir(usuario)}
                                                 >
                                                     {usuario.estado === "Suspendido" ? (
-                                                        <img
-                                                            src="img/check-fila.svg"
-                                                            alt="Reactivar"
-                                                            width="18"
-                                                            height="18"
-                                                        />
+                                                        <LuCheck size={18} color="#013E37" title="Reactivar" />
                                                     ) : (
-                                                        <img
-                                                            src="img/bloquear.svg"
-                                                            alt="Suspender"
-                                                            width="18"
-                                                            height="18"
-                                                        />
+                                                        <LuBan size={18} color="#013E37" title="Suspender" />
                                                     )}
                                                 </a>
                                                 <a
@@ -358,7 +362,7 @@ function GestionUsuarios() {
                                                     class="boton-icono boton-icono-vino eliminar"
                                                     onClick={() => elegir(usuario)}
                                                 >
-                                                    <img src="img/eliminar.svg" alt="Eliminar" width="18" height="18" />
+                                                    <LuTrash2 size={18} color="#963F38" title="Eliminar" />
                                                 </a>
                                             </div>
                                         </td>
@@ -375,7 +379,7 @@ function GestionUsuarios() {
                     <section class="lista solo-movil">
                         <div class="busqueda-movil">
                             <label class="buscador">
-                                <img src="img/buscar.svg" alt="" width="18" height="18" />
+                                <LuSearch size={18} color="#5E6F6B" />
                                 <input
                                     type="text"
                                     id="buscar-movil"
@@ -385,7 +389,7 @@ function GestionUsuarios() {
                                 />
                             </label>
                             <a href="#filtros" class="boton-icono boton-icono-grande">
-                                <img src="img/filtros.svg" alt="Filtros" width="18" height="18" />
+                                <LuSlidersHorizontal size={18} color="#013E37" title="Filtros" />
                             </a>
                         </div>
 
@@ -420,7 +424,7 @@ function GestionUsuarios() {
                                         </div>
                                     </div>
                                     <a href="#opciones" class="mas-opciones" onClick={() => elegir(usuario)}>
-                                        <img src="img/mas-opciones.svg" alt="Más opciones" width="22" height="22" />
+                                        <LuEllipsis size={22} color="#5E6F6B" title="Más opciones" />
                                     </a>
                                 </div>
                             ))}

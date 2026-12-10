@@ -1,4 +1,9 @@
+import { LuBookmark, LuHeart, LuLayoutGrid, LuPlus, LuSearch } from "react-icons/lu";
 function BarraPestanas({ activa, buscarEnEstaPagina }) {
+    function colorTab(clave) {
+        return clave === activa ? "#013E37" : "#5E6F6B";
+    }
+
     function claseTab(clave) {
         return clave === activa ? "tab activa" : "tab";
     }
@@ -6,29 +11,29 @@ function BarraPestanas({ activa, buscarEnEstaPagina }) {
     return (
         <nav class="barra-pestanas solo-movil">
             <a href="../02-galeria-principal/index.html" class={claseTab("galeria")}>
-                <img src="img/tab-galeria.svg" alt="" width="22" height="22" />
+                <LuLayoutGrid size={22} color={colorTab("galeria")} />
                 Galería
             </a>
             {buscarEnEstaPagina ? (
                 <label htmlFor="buscar-movil" class="tab">
-                    <img src="img/tab-buscar.svg" alt="" width="22" height="22" />
+                    <LuSearch size={22} color="#5E6F6B" />
                     Buscar
                 </label>
             ) : (
                 <a href="../02-galeria-principal/index.html" class="tab">
-                    <img src="img/tab-buscar.svg" alt="" width="22" height="22" />
+                    <LuSearch size={22} color="#5E6F6B" />
                     Buscar
                 </a>
             )}
             <a href="../03-registro-imagen/index.html" class="tab-subir">
-                <img src="img/tab-mas.svg" alt="Subir imagen" width="24" height="24" />
+                <LuPlus size={24} color="#FFEFB3" title="Subir imagen" />
             </a>
             <a href="../07-favoritos/index.html" class={claseTab("favoritos")}>
-                <img src="img/tab-favoritos.svg" alt="" width="22" height="22" />
+                <LuHeart size={22} color={colorTab("favoritos")} />
                 Favoritos
             </a>
             <a href="../09-guardados/index.html" class={claseTab("guardados")}>
-                <img src="img/tab-guardados.svg" alt="" width="22" height="22" />
+                <LuBookmark size={22} color={colorTab("guardados")} />
                 Guardados
             </a>
         </nav>

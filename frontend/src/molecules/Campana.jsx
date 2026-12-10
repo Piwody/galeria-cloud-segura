@@ -1,3 +1,4 @@
+import { LuBell } from "react-icons/lu";
 function Campana({ href, clase, cantidad }) {
     let titulo = "Notificaciones";
     if (cantidad === 1) {
@@ -8,7 +9,7 @@ function Campana({ href, clase, cantidad }) {
 
     return (
         <a href={href} class={clase + " con-insignia"} title={titulo}>
-            <img src="img/campana.svg" alt="Notificaciones" width="20" height="20" />
+            <LuBell size={20} color="#013E37" title="Notificaciones" />
             {cantidad > 0 && <span class="insignia-notificaciones">{cantidad > 9 ? "9+" : cantidad}</span>}
         </a>
     );

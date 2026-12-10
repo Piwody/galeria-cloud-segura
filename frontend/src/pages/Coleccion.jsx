@@ -1,3 +1,4 @@
+import { LuUpload } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import Campana from "../molecules/Campana";
 import TarjetaImagen from "../molecules/TarjetaImagen";
@@ -5,6 +6,7 @@ import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
 import useNotificaciones from "../servicios/useNotificaciones";
 import { USUARIO_ACTUAL, colorAvatar, iniciales, llamarApi, usuarioActual } from "../servicios/api";
+import LogoFlor from "../atoms/LogoFlor";
 
 const ALTURAS = ["media", "alta", "baja", "media"];
 
@@ -91,7 +93,7 @@ function Coleccion({ tipo }) {
                             cantidad={nuevas.length}
                         />
                         <a href="../03-registro-imagen/index.html" class="boton boton-verde">
-                            <img src="img/subir-blanco.svg" alt="" width="18" height="18" />
+                            <LuUpload size={18} color="white" />
                             Subir imagen
                         </a>
                     </div>
@@ -99,7 +101,7 @@ function Coleccion({ tipo }) {
 
                 <header class="encabezado-movil solo-movil">
                     <div class="logo">
-                        <img src="img/flor-oscura.svg" alt="" width="26" height="26" />
+                        <LogoFlor size={26} color="#013E37" />
                         <span class="logo-texto">Muralia</span>
                     </div>
                     <div class="encabezado-botones">

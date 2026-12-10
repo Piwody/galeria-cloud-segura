@@ -1,13 +1,13 @@
+import { LuGlobe, LuLock } from "react-icons/lu";
 function VisibilidadImagen({ visibilidad }) {
     return (
-        <img
-            class="visibilidad"
-            src={visibilidad === "Privada" ? "img/candado.svg" : "img/mundo.svg"}
-            alt={visibilidad}
-            title={visibilidad}
-            width="16"
-            height="16"
-        />
+        <>
+            {visibilidad === "Privada" ? (
+                <LuLock class="visibilidad" size={16} color="#5E6F6B" title={visibilidad} />
+            ) : (
+                <LuGlobe class="visibilidad" size={16} color="#5E6F6B" title={visibilidad} />
+            )}
+        </>
     );
 }
 
