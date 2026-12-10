@@ -1,4 +1,3 @@
-// Botón de notificaciones con el número de imágenes nuevas
 function Campana({ href, clase, cantidad }) {
     let titulo = "Notificaciones";
     if (cantidad === 1) {

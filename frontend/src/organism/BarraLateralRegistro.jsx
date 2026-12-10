@@ -1,6 +1,5 @@
 import { esAdministrador, iniciales, usuarioActual } from "../servicios/api";
 
-// Menú lateral de la pantalla de registro (tiene su propio diseño desde el Avance 2)
 function BarraLateralRegistro() {
     const usuario = usuarioActual();
     const esAdmin = esAdministrador();

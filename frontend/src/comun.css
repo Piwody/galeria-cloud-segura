@@ -370,7 +370,6 @@ button.boton-icono {
     }
 }
 
-/* ---------- Avance 4 (React): descripción en las tarjetas y mensajes de estado ---------- */
 .tarjeta-descripcion {
     display: -webkit-box;
     overflow: hidden;

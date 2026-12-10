@@ -1,7 +1,6 @@
 import Ventana from "../molecules/Ventana";
 import { esAdministrador, usuarioActual } from "../servicios/api";
 
-// Menú de la cuenta en el celular (se abre desde el avatar del encabezado)
 function VentanaCuenta() {
     const usuario = usuarioActual();
     const esAdmin = esAdministrador();

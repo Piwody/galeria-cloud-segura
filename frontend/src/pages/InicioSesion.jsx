@@ -30,7 +30,6 @@ const REGISTRO_VACIO = {
 
 const PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Revisa el registro antes de enviarlo. Devuelve el primer problema o "" si todo está bien.
 function validarRegistro(datos) {
     if (datos.nombre.length < 2) return "El nombre debe tener al menos 2 letras.";
     if (datos.apellido.length < 2) return "El apellido debe tener al menos 2 letras.";
@@ -57,7 +56,6 @@ function InicioSesion() {
     const [mensajeRegistro, setMensajeRegistro] = useState("");
     const [registrando, setRegistrando] = useState(false);
 
-    // Entrar a esta pantalla cierra la sesión anterior
     useEffect(() => {
         cerrarSesion();
     }, []);
@@ -89,7 +87,6 @@ function InicioSesion() {
         );
     }
 
-    // Nombre y apellido: solo letras. Usuario: sin espacios ni @
     function cambiarRegistro(campo, valor) {
         let limpio = valor;
         if (campo === "nombre" || campo === "apellido") {

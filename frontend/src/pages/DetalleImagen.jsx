@@ -13,7 +13,6 @@ import {
     usuarioActual,
 } from "../servicios/api";
 
-// Cuenta una sola vista por imagen en cada sesión del navegador (recargar no suma vistas)
 function debeContarVista(imagenId) {
     try {
         const vistas = JSON.parse(sessionStorage.getItem("muralia_vistas") || "[]");
@@ -48,7 +47,6 @@ function DetalleImagen() {
 
     useEffect(() => {
         if (!id) {
-            // Sin ?id= se abre la imagen más reciente
             llamarApi(
                 "GET",
                 "/imagenes",
@@ -71,7 +69,6 @@ function DetalleImagen() {
             (datos) => {
                 setImagen(datos);
                 document.title = datos.titulo + " · Muralia";
-                // Información relacionada: otras imágenes del mismo autor
                 llamarApi(
                     "GET",
                     "/imagenes?usuario_id=" + datos.usuario.id,
@@ -99,7 +96,6 @@ function DetalleImagen() {
         );
     }
 
-    // Descarga directa, sin salir de la página
     function descargar(evento) {
         evento.preventDefault();
         if (imagen === null || descargando) {

@@ -8,8 +8,6 @@ import { USUARIO_ACTUAL, colorAvatar, iniciales, llamarApi, usuarioActual } from
 
 const ALTURAS = ["media", "alta", "baja", "media"];
 
-// Mis imágenes (06), Favoritos (07, las que le dio me gusta) y Guardados (09):
-// muestran solo lo del usuario que inició sesión
 const COLECCIONES = {
     "mis-imagenes": {
         sobretitulo: "Tu colección",
@@ -56,7 +54,6 @@ function Coleccion({ tipo }) {
     }, []);
 
     function actualizarImagen(cambiada) {
-        // En Favoritos, si se quita el me gusta la imagen sale de la lista
         if (tipo === "favoritos" && !cambiada.le_gusta) {
             setImagenes(imagenes.filter((imagen) => imagen.id !== cambiada.id));
             return;

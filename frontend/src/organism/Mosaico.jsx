@@ -3,15 +3,12 @@ import TarjetaImagen from "../molecules/TarjetaImagen";
 
 const ALTURAS = ["alta", "media", "baja"];
 
-// Columnas según el ancho de pantalla (igual que los cortes del CSS)
 function numeroDeColumnas() {
     if (window.matchMedia("(max-width: 768px)").matches) return 2;
     if (window.matchMedia("(max-width: 1100px)").matches) return 3;
     return 4;
 }
 
-// Mosaico tipo Pinterest: reparte las tarjetas de izquierda a derecha.
-// La 1.ª imagen va a la columna 1, la 2.ª a la 2… y vuelve a empezar.
 function Mosaico({ imagenes, onCambio }) {
     const [columnas, setColumnas] = useState(numeroDeColumnas());
 

@@ -1,9 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Política de seguridad de contenido (CSP) en cada página de la versión de producción.
-// Solo deja cargar scripts propios, las fuentes de Google, imágenes de S3 y llamar a la API.
-// En "npm run dev" no se agrega, porque Vite inyecta estilos en línea para recargar en vivo.
+// CSP solo en la versión de producción (npm run build)
 function politicaDeSeguridad(apiUrl) {
     const csp = [
         "default-src 'self'",
@@ -35,8 +33,6 @@ function politicaDeSeguridad(apiUrl) {
     };
 }
 
-// Muralia tiene una página HTML por pantalla (igual que en los avances anteriores).
-// Cada página monta su propio componente de React.
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), "");
     const apiUrl = env.VITE_API_URL || "http://localhost:8000";

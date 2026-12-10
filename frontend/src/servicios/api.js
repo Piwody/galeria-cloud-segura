@@ -1,10 +1,7 @@
-// Conexión del frontend (React) con la API de Muralia.
-// La API corre en el computador del desarrollador; la dirección se toma del archivo .env
 export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const CLAVE_SESION = "muralia_usuario";
 
-// ---------- Sesión ----------
 export function usuarioActual() {
     try {
         const guardado = localStorage.getItem(CLAVE_SESION) || sessionStorage.getItem(CLAVE_SESION);
@@ -37,10 +34,7 @@ export function esAdministrador() {
     return usuario !== null && usuario.rol === "Administrador";
 }
 
-// Si no hay sesión manda al login. Las pantallas de administración solo las ve un Administrador.
-// Devuelve true si la página se puede mostrar.
 export function protegerPagina(soloAdmin) {
-    // Una sesión guardada antes de la Fase 4 no tiene token: se pide iniciar sesión de nuevo
     if (usuarioActual() === null || !usuarioActual().token) {
         location.replace("../01-inicio-sesion/index.html");
         return false;
@@ -52,16 +46,11 @@ export function protegerPagina(soloAdmin) {
     return true;
 }
 
-// ---------- Llamadas a la API ----------
-// El backend sabe quién hace cada petición por el token firmado que entrega /auth/login
-// (no por un usuario_id que mande el navegador)
 function tokenActual() {
     const usuario = usuarioActual();
     return usuario && usuario.token ? usuario.token : null;
 }
 
-// metodo: GET, POST, PUT o DELETE. datos: lo que se envía en el cuerpo (JSON).
-// siTodoBien recibe la respuesta de la API y siHayError el texto del error.
 export function llamarApi(metodo, ruta, datos, siTodoBien, siHayError) {
     const opciones = { method: metodo, headers: {} };
     const token = tokenActual();
@@ -76,7 +65,6 @@ export function llamarApi(metodo, ruta, datos, siTodoBien, siHayError) {
 
     fetch(API_URL + ruta, opciones)
         .then((respuesta) => {
-            // Token vencido o cuenta suspendida: se cierra la sesión y se vuelve al login
             if (respuesta.status === 401 && token && !ruta.startsWith("/auth/")) {
                 cerrarSesion();
                 location.replace("../01-inicio-sesion/index.html");
@@ -117,7 +105,6 @@ function textoDelError(resultado) {
     return "Revisa los datos del formulario.";
 }
 
-// ---------- Ayudas para mostrar datos ----------
 export function iniciales(nombre) {
     const partes = nombre.split(" ");
     let resultado = partes[0].charAt(0);
@@ -148,8 +135,6 @@ export function idDeLaDireccion() {
     return new URLSearchParams(location.search).get("id");
 }
 
-// ---------- Ventanas (compartir, eliminar, notificaciones…) ----------
-// Se abren con un enlace a "#nombre" y se cierran quitando el # de la dirección
 export function cerrarVentana() {
     const posicion = window.scrollY;
     location.hash = "";

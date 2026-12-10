@@ -1,9 +1,6 @@
 import { useEffect } from "react";
 import { cerrarVentana } from "../servicios/api";
 
-// Ventana emergente. Se abre con un enlace a "#id" (el CSS usa :target)
-// y se cierra con la X, con Escape o con un clic en el fondo oscuro.
-// Si recibe onSubmit, la caja es un formulario.
 function Ventana({ id, onSubmit, children }) {
     useEffect(() => {
         function conEscape(evento) {

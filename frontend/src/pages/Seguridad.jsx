@@ -22,7 +22,6 @@ const RESUMEN = [
     },
 ];
 
-// true = el rol puede hacerlo
 const ROLES = [
     {
         rol: "Administrador",
@@ -76,7 +75,6 @@ const ACTIVIDAD = [
 ];
 
 function Seguridad() {
-    // En el celular los roles se muestran del más básico al más completo
     const rolesMovil = ROLES.slice().reverse();
 
     return (

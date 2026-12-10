@@ -6,7 +6,6 @@ import FotoImagen from "../atoms/FotoImagen";
 import TituloImagen from "../atoms/TituloImagen";
 import VisibilidadImagen from "../atoms/VisibilidadImagen";
 
-// Tarjeta de una imagen en la galería. Al hacer clic abre el detalle.
 function TarjetaImagen({ imagen, altura, onCambio }) {
     return (
         <a class="tarjeta" href={"../04-detalle-imagen/index.html?id=" + imagen.id}>

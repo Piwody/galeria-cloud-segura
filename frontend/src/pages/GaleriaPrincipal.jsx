@@ -81,7 +81,6 @@ function ordenar(lista, orden) {
     return copia;
 }
 
-// Autores que aparecen en la lista, sin repetir y ordenados por nombre
 function listaDeAutores(imagenes) {
     const autores = [];
     imagenes.forEach((imagen) => {
@@ -107,12 +106,10 @@ function GaleriaPrincipal() {
     const { nuevas, limpiar } = useNotificaciones();
     const herramientas = useRef(null);
 
-    // Categorías para los chips (se piden una sola vez)
     useEffect(() => {
         llamarApi("GET", "/categorias", null, setCategorias, () => {});
     }, []);
 
-    // Imágenes: se vuelven a pedir a la API cada vez que cambia la categoría elegida
     useEffect(() => {
         let ruta = "/imagenes";
         if (categoriaActiva !== null) {
@@ -136,7 +133,6 @@ function GaleriaPrincipal() {
         );
     }, [categoriaActiva]);
 
-    // Si se llega desde el registro, se avisa que la imagen nueva ya está en la galería
     useEffect(() => {
         const nueva = new URLSearchParams(location.search).get("nueva");
         if (nueva) {
@@ -145,7 +141,6 @@ function GaleriaPrincipal() {
         }
     }, []);
 
-    // Cierra los paneles con un clic fuera de ellos o con Escape
     useEffect(() => {
         function clicFuera(evento) {
             if (herramientas.current && !herramientas.current.contains(evento.target)) {
@@ -173,7 +168,6 @@ function GaleriaPrincipal() {
         setFiltros({ ...filtros, [clave]: valor });
     }
 
-    // Cuando una tarjeta cambia (por ejemplo, un me gusta) se actualiza en la lista
     function actualizarImagen(cambiada) {
         setImagenes(imagenes.map((imagen) => (imagen.id === cambiada.id ? cambiada : imagen)));
     }

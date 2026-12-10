@@ -1,4 +1,3 @@
-// Panel desplegable de filtros: visibilidad, formato, autor y "mostrar solo"
 const VISIBILIDADES = [
     ["Todas", "Todas"],
     ["Pública", "Públicas"],

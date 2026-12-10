@@ -52,7 +52,6 @@ function enlaces(lista, activo) {
     ));
 }
 
-// Menú lateral de escritorio. La sección de Administración solo la ve un Administrador.
 function BarraLateral({ activo }) {
     const usuario = usuarioActual();
     const esAdmin = esAdministrador();

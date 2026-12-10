@@ -13,7 +13,6 @@ function tamanoLegible(bytes) {
     return Math.round(bytes / 1024) + " KB";
 }
 
-// Revisa el formulario antes de enviarlo. Devuelve el primer problema encontrado o "" si todo está bien.
 function validar(datos, archivo, editando) {
     if (!editando) {
         if (!archivo) return "Elige una imagen antes de registrar.";
@@ -85,14 +84,12 @@ function RegistroImagen() {
             cargarCategorias(null);
             return;
         }
-        // Modo edición: se llena el formulario con los datos de la imagen
         llamarApi(
             "GET",
             "/imagenes/" + idEditar,
             null,
             (imagen) => {
                 if (imagen.usuario.id !== USUARIO_ACTUAL) {
-                    // Solo el autor puede editar: si no lo es, vuelve al detalle
                     location.replace("../04-detalle-imagen/index.html?id=" + imagen.id);
                     return;
                 }
@@ -175,7 +172,7 @@ function RegistroImagen() {
         pedirPermisoDeSubida();
     }
 
-    // Paso 1: la API firma un permiso temporal para subir el archivo a S3
+    // Subida en 3 pasos: la API firma el permiso, el navegador sube a S3 y la API guarda los datos
     function pedirPermisoDeSubida() {
         setEstado({ texto: "Preparando la subida a AWS S3", avance: "20%" });
         const solicitud = {
@@ -186,7 +183,6 @@ function RegistroImagen() {
         llamarApi("POST", "/imagenes/subida", solicitud, subirAS3, mostrarError);
     }
 
-    // Paso 2: el navegador sube el archivo directo al bucket de imágenes
     function subirAS3(firma) {
         setEstado({ texto: "Subiendo imagen a AWS S3", avance: "50%" });
         const formulario = new FormData();
@@ -208,7 +204,6 @@ function RegistroImagen() {
             });
     }
 
-    // Paso 3: la API guarda los datos de la imagen y la galería se actualiza
     function registrarEnLaApi(urlImagen) {
         setEstado({ texto: "Guardando en la base de datos", avance: "85%" });
         const imagen = {

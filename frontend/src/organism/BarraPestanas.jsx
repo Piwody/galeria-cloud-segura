@@ -1,4 +1,3 @@
-// Barra de pestañas de abajo en el celular
 function BarraPestanas({ activa, buscarEnEstaPagina }) {
     function claseTab(clave) {
         return clave === activa ? "tab activa" : "tab";
