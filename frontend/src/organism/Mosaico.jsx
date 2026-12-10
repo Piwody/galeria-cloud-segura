@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import TarjetaImagen from "../molecules/TarjetaImagen";
+import TarjetaSkeleton from "../molecules/TarjetaSkeleton";
 
 const ALTURAS = ["alta", "media", "baja"];
 
@@ -9,7 +10,7 @@ function numeroDeColumnas() {
     return 4;
 }
 
-function Mosaico({ imagenes, onCambio }) {
+function Mosaico({ imagenes, cargando, onCambio }) {
     const [columnas, setColumnas] = useState(numeroDeColumnas());
 
     useEffect(() => {
@@ -24,7 +25,8 @@ function Mosaico({ imagenes, onCambio }) {
     for (let c = 0; c < columnas; c++) {
         grupos.push([]);
     }
-    imagenes.forEach((imagen, posicion) => {
+    const lista = cargando ? [1, 2, 3, 4, 5, 6, 7, 8] : imagenes;
+    lista.forEach((imagen, posicion) => {
         const columna = posicion % columnas;
         const fila = Math.floor(posicion / columnas);
         grupos[columna].push({
@@ -37,14 +39,18 @@ function Mosaico({ imagenes, onCambio }) {
         <section class="galeria" id="galeria">
             {grupos.map((grupo, numero) => (
                 <div class="galeria-columna" key={numero}>
-                    {grupo.map((item) => (
-                        <TarjetaImagen
-                            key={item.imagen.id}
-                            imagen={item.imagen}
-                            altura={item.altura}
-                            onCambio={onCambio}
-                        />
-                    ))}
+                    {grupo.map((item, index) =>
+                        cargando ? (
+                            <TarjetaSkeleton key={index} altura={item.altura} />
+                        ) : (
+                            <TarjetaImagen
+                                key={item.imagen.id}
+                                imagen={item.imagen}
+                                altura={item.altura}
+                                onCambio={onCambio}
+                            />
+                        ),
+                    )}
                 </div>
             ))}
         </section>

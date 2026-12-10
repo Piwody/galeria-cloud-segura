@@ -184,11 +184,9 @@ function GaleriaPrincipal() {
     const textoOrden = ORDENES.find((opcion) => opcion.clave === orden).texto;
 
     let mensaje = "";
-    if (cargando) {
-        mensaje = "Cargando imágenes…";
-    } else if (error) {
+    if (error) {
         mensaje = error;
-    } else if (visibles.length === 0) {
+    } else if (!cargando && visibles.length === 0) {
         mensaje = seReduce ? "No hay imágenes con esos filtros." : "No hay imágenes para mostrar.";
     }
 
@@ -329,7 +327,7 @@ function GaleriaPrincipal() {
                 <p class={error ? "mensaje mensaje-problema" : "mensaje"} id="mensaje">
                     {mensaje}
                 </p>
-                {!cargando && <Mosaico imagenes={visibles} onCambio={actualizarImagen} />}
+                <Mosaico imagenes={visibles} cargando={cargando} onCambio={actualizarImagen} />
             </main>
 
             <BarraPestanas activa="galeria" buscarEnEstaPagina={true} />

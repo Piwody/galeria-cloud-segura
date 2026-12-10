@@ -2,6 +2,7 @@ import { LuUpload } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import Campana from "../molecules/Campana";
 import TarjetaImagen from "../molecules/TarjetaImagen";
+import TarjetaSkeleton from "../molecules/TarjetaSkeleton";
 import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
 import useNotificaciones from "../servicios/useNotificaciones";
@@ -65,11 +66,9 @@ function Coleccion({ tipo }) {
 
     let contador = "";
     let mensaje = "";
-    if (cargando) {
-        contador = "Cargando…";
-    } else if (error) {
+    if (error) {
         mensaje = error;
-    } else {
+    } else if (!cargando) {
         contador = imagenes.length + (imagenes.length === 1 ? " imagen" : " imágenes");
         if (imagenes.length === 0) {
             mensaje = coleccion.vacio;
@@ -129,6 +128,7 @@ function Coleccion({ tipo }) {
                 </p>
 
                 <section class="galeria" id="galeria">
+                    {cargando && ALTURAS.map((altura, index) => <TarjetaSkeleton key={index} altura={altura} />)}
                     {imagenes.map((imagen, posicion) => (
                         <TarjetaImagen
                             key={imagen.id}

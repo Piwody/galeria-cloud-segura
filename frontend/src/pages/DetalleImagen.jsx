@@ -2,6 +2,7 @@ import { FaCircle } from "react-icons/fa";
 import { LuBookmark, LuChevronLeft, LuDownload, LuEye, LuPencil, LuShare2, LuTrash2 } from "react-icons/lu";
 import { useEffect, useState } from "react";
 import Avatar from "../atoms/Avatar";
+import Skeleton from "../atoms/Skeleton";
 import BotonMeGusta from "../atoms/BotonMeGusta";
 import Ventana from "../molecules/Ventana";
 import BarraLateral from "../organism/BarraLateral";
@@ -160,7 +161,8 @@ function DetalleImagen() {
     const enlaceEditar = imagen ? "../03-registro-imagen/index.html?id=" + imagen.id : "#";
     const claseGuardar = guardada ? " boton-guardada" : "";
 
-    let titulo = "Cargando…";
+    const cargando = imagen === null && error === "";
+    let titulo = "";
     if (error) {
         titulo = "No se pudo cargar la imagen";
     } else if (imagen) {
@@ -184,6 +186,7 @@ function DetalleImagen() {
                     <div class="cuerpo">
                         <section class="visor">
                             <div class="imagen-principal">
+                                {cargando && <Skeleton clase="skeleton-visor" />}
                                 {imagen && (
                                     <img
                                         class="imagen-principal-img"
@@ -251,12 +254,22 @@ function DetalleImagen() {
                                         <span id="insignia-visibilidad">{imagen ? imagen.visibilidad : "…"}</span>
                                     </span>
                                 </div>
-                                <h1 class="titulo" id="titulo">
-                                    {titulo}
-                                </h1>
-                                <p class="descripcion" id="descripcion">
-                                    {error ? error : imagen ? imagen.descripcion : ""}
-                                </p>
+                                {cargando ? (
+                                    <>
+                                        <Skeleton clase="skeleton-titulo grande" />
+                                        <Skeleton clase="skeleton-linea" />
+                                        <Skeleton clase="skeleton-linea corta" />
+                                    </>
+                                ) : (
+                                    <>
+                                        <h1 class="titulo" id="titulo">
+                                            {titulo}
+                                        </h1>
+                                        <p class="descripcion" id="descripcion">
+                                            {error ? error : imagen.descripcion}
+                                        </p>
+                                    </>
+                                )}
                                 <div class="estadisticas solo-escritorio">
                                     <span class="estadistica" id="estadistica-me-gusta">
                                         {imagen && (
