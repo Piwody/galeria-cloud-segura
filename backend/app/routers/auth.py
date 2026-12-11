@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, Request
-from sqlalchemy.orm import Session
+from sqlmodel import Session
 
 from app.autenticacion import usuario_actual
 from app.database import obtener_sesion

@@ -1,8 +1,7 @@
 import logging
 
 from fastapi import Request
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlmodel import Session, select
 
 from app.models import RegistroAuditoria
 
@@ -26,4 +25,4 @@ def registrar(sesion: Session, accion: str, usuario_id: int | None, request: Req
         registro.warning("ALERTA %s · usuario=%s · %s · ip=%s", accion, usuario_id, detalle, entrada.ip)
 
 def listar(sesion: Session, limite: int = 200) -> list[RegistroAuditoria]:
-    return list(sesion.scalars(select(RegistroAuditoria).order_by(RegistroAuditoria.id.desc()).limit(limite)))
+    return sesion.exec(select(RegistroAuditoria).order_by(RegistroAuditoria.id.desc()).limit(limite)).all()

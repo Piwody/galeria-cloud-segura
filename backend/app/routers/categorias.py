@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
+from sqlmodel import Session
 
 from app.autenticacion import solo_administrador
 from app.database import obtener_sesion

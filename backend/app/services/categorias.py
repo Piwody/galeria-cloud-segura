@@ -1,6 +1,5 @@
 from fastapi import HTTPException
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlmodel import Session, select
 
 from app.models import Categoria
 from app.schemas import CategoriaActualizar, CategoriaCrear, CategoriaRespuesta
@@ -20,12 +19,12 @@ def buscar(sesion: Session, categoria_id: int) -> Categoria:
     return categoria
 
 def revisar_nombre(sesion: Session, nombre: str, id_actual: int | None = None):
-    otra = sesion.scalar(select(Categoria).where(Categoria.nombre == nombre))
+    otra = sesion.exec(select(Categoria).where(Categoria.nombre == nombre)).first()
     if otra is not None and otra.id != id_actual:
         raise HTTPException(409, "Ya existe una categoría con ese nombre")
 
 def listar(sesion: Session) -> list[Categoria]:
-    return list(sesion.scalars(select(Categoria).order_by(Categoria.nombre)))
+    return sesion.exec(select(Categoria).order_by(Categoria.nombre)).all()
 
 def crear(sesion: Session, datos: CategoriaCrear) -> Categoria:
     revisar_nombre(sesion, datos.nombre)

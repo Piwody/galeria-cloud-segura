@@ -1,6 +1,5 @@
 from fastapi import HTTPException, Request
-from sqlalchemy import or_, select
-from sqlalchemy.orm import Session
+from sqlmodel import Session, or_, select
 
 from app.models import Usuario
 from app.schemas import InicioSesion, UsuarioActualizar, UsuarioCrear, UsuarioRespuesta
@@ -26,17 +25,17 @@ def buscar(sesion: Session, usuario_id: int) -> Usuario:
     return usuario
 
 def revisar_correo(sesion: Session, correo: str, id_actual: int | None = None):
-    otro = sesion.scalar(select(Usuario).where(Usuario.correo == correo))
+    otro = sesion.exec(select(Usuario).where(Usuario.correo == correo)).first()
     if otro is not None and otro.id != id_actual:
         raise HTTPException(409, "Ya existe una cuenta registrada con ese correo")
 
 def revisar_usuario(sesion: Session, nombre_usuario: str, id_actual: int | None = None):
-    otro = sesion.scalar(select(Usuario).where(Usuario.usuario == nombre_usuario))
+    otro = sesion.exec(select(Usuario).where(Usuario.usuario == nombre_usuario)).first()
     if otro is not None and otro.id != id_actual:
         raise HTTPException(409, "Ese nombre de usuario ya está en uso")
 
 def listar(sesion: Session) -> list[Usuario]:
-    return list(sesion.scalars(select(Usuario).order_by(Usuario.id)))
+    return sesion.exec(select(Usuario).order_by(Usuario.id)).all()
 
 def crear(sesion: Session, datos: UsuarioCrear) -> Usuario:
     correo = datos.correo.lower()
@@ -93,9 +92,9 @@ def iniciar_sesion(sesion: Session, datos: InicioSesion, request: Request | None
         auditoria.registrar(sesion, "login_bloqueado", None, request, identificador, resultado="denegado")
         raise HTTPException(429, f"Demasiados intentos fallidos. Intenta de nuevo en {(espera + 59) // 60} minutos",
                             headers={"Retry-After": str(espera)})
-    usuario = sesion.scalar(select(Usuario).where(
+    usuario = sesion.exec(select(Usuario).where(
         or_(Usuario.correo == identificador, Usuario.usuario == identificador)
-    ))
+    )).first()
     if usuario is None or not verificar_contrasena(datos.contrasena, usuario.contrasena):
         bloqueada = registrar_fallo(identificador, ip)
         auditoria.registrar(sesion, "login_fallido", usuario.id if usuario else None, request,

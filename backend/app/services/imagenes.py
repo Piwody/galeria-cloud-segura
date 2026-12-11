@@ -1,6 +1,5 @@
 from fastapi import HTTPException
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlmodel import Session, select
 
 from app import s3
 from app.config import S3_CARPETA, TAMANO_MAXIMO, TIPOS_PERMITIDOS
@@ -56,17 +55,17 @@ def listar(sesion: Session, categoria_id: int | None, usuario_id: int | None,
         consulta = consulta.where(Imagen.categoria_id == categoria_id)
     if usuario_id is not None:
         consulta = consulta.where(Imagen.usuario_id == usuario_id)
-    return list(sesion.scalars(consulta))
+    return sesion.exec(consulta).all()
 
 def listar_guardadas(sesion: Session, visitante: Usuario) -> list[Imagen]:
     consulta = (select(Imagen).join(Favorito, Favorito.imagen_id == Imagen.id)
                 .where(Favorito.usuario_id == visitante.id).order_by(Favorito.fecha.desc()))
-    return [i for i in sesion.scalars(consulta) if puede_ver(i, visitante)]
+    return [i for i in sesion.exec(consulta).all() if puede_ver(i, visitante)]
 
 def listar_con_me_gusta(sesion: Session, visitante: Usuario) -> list[Imagen]:
     consulta = (select(Imagen).join(MeGusta, MeGusta.imagen_id == Imagen.id)
                 .where(MeGusta.usuario_id == visitante.id).order_by(MeGusta.fecha.desc()))
-    return [i for i in sesion.scalars(consulta) if puede_ver(i, visitante)]
+    return [i for i in sesion.exec(consulta).all() if puede_ver(i, visitante)]
 
 def sumar_vista(sesion: Session, imagen: Imagen):
     imagen.vistas = (imagen.vistas or 0) + 1
@@ -114,7 +113,7 @@ def crear(sesion: Session, datos: ImagenCrear, autor: Usuario) -> Imagen:
     clave = s3.clave_de(datos.url)
     if clave is None:
         raise HTTPException(400, "La URL no pertenece al bucket de imágenes de Muralia")
-    if sesion.scalar(select(Imagen).where(Imagen.url == datos.url)) is not None:
+    if sesion.exec(select(Imagen).where(Imagen.url == datos.url)).first() is not None:
         raise HTTPException(409, "Esa imagen ya está registrada")
 
     try:

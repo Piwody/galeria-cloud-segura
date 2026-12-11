@@ -4,14 +4,6 @@ from pathlib import Path
 CARPETA_BACKEND = Path(__file__).resolve().parent.parent
 URL_BASE_DATOS = f"sqlite:///{CARPETA_BACKEND / 'galeria.db'}"
 
-DB_MODO = os.getenv("MURALIA_DB", "sqlite")
-RDS_INSTANCIA = os.getenv("MURALIA_RDS_INSTANCIA", "muralia-db")
-RDS_HOST = os.getenv("MURALIA_RDS_HOST", "")
-RDS_PUERTO = int(os.getenv("MURALIA_RDS_PUERTO", "5432"))
-RDS_USUARIO = os.getenv("MURALIA_RDS_USUARIO", "muralia_app")
-RDS_BASE = os.getenv("MURALIA_RDS_BASE", "muralia")
-RDS_REGION = os.getenv("MURALIA_RDS_REGION", "us-east-1")
-
 ORIGENES_PERMITIDOS = r"https?://(([a-z0-9.-]+\.)?s3-website[.-][a-z0-9-]+\.amazonaws\.com|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)"
 
 S3_BUCKET = os.getenv("MURALIA_S3_BUCKET", "muralia-media-913051689392")
