@@ -12,7 +12,7 @@ import VentanaEstadoUsuario from "../organism/VentanaEstadoUsuario";
 import VentanaFiltroRol from "../organism/VentanaFiltroRol";
 import VentanaNuevoUsuario from "../organism/VentanaNuevoUsuario";
 import VentanaOpcionesUsuario from "../organism/VentanaOpcionesUsuario";
-import { cerrarVentana, llamarApi } from "../servicios/api";
+import { API_URL, SIN_CONEXION, cerrarVentana, revisarRespuesta, textoDelError, token } from "../servicios/api";
 
 const NUEVO_VACIO = {
     nombre: "",
@@ -42,20 +42,18 @@ function GestionUsuarios() {
     const [avisos, setAvisos] = useState(AVISOS_VACIOS);
 
     function cargarUsuarios() {
-        llamarApi(
-            "GET",
-            "/usuarios",
-            null,
-            (lista) => {
-                setUsuarios(lista);
+        fetch(API_URL + "/usuarios", { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    setError(textoDelError(data));
+                    return;
+                }
+                setUsuarios(data);
                 setError("");
-                setCargando(false);
-            },
-            (texto) => {
-                setError(texto);
-                setCargando(false);
-            },
-        );
+            })
+            .catch(() => setError(SIN_CONEXION))
+            .finally(() => setCargando(false));
     }
 
     useEffect(() => {
@@ -66,9 +64,25 @@ function GestionUsuarios() {
         setAvisos({ ...avisos, [ventana]: texto });
     }
 
-    function cerrarYRecargar() {
-        cerrarVentana();
-        cargarUsuarios();
+    // Manda un cambio a la API; si sale bien cierra la ventana y recarga la tabla
+    function enviarCambio(metodo, ruta, datos, ventana) {
+        fetch(API_URL + ruta, {
+            method: metodo,
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
+            body: JSON.stringify(datos),
+        })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    avisar(ventana, textoDelError(data));
+                    return;
+                }
+                setNuevo(NUEVO_VACIO);
+                setAvisos(AVISOS_VACIOS);
+                cerrarVentana();
+                cargarUsuarios();
+            })
+            .catch(() => avisar(ventana, SIN_CONEXION));
     }
 
     function elegir(usuario) {
@@ -83,17 +97,7 @@ function GestionUsuarios() {
             evento.target.reportValidity();
             return;
         }
-        llamarApi(
-            "POST",
-            "/usuarios",
-            nuevo,
-            () => {
-                setNuevo(NUEVO_VACIO);
-                avisar("nuevo", "");
-                cerrarYRecargar();
-            },
-            (texto) => avisar("nuevo", texto),
-        );
+        enviarCambio("POST", "/usuarios", nuevo, "nuevo");
     }
 
     function guardarCambios(evento) {
@@ -111,18 +115,16 @@ function GestionUsuarios() {
         if (editar.contrasena !== "") {
             cambios.contrasena = editar.contrasena;
         }
-        llamarApi("PUT", "/usuarios/" + elegido.id, cambios, cerrarYRecargar, (texto) => avisar("editar", texto));
+        enviarCambio("PUT", "/usuarios/" + elegido.id, cambios, "editar");
     }
 
     function cambiarEstado() {
         const nuevoEstado = elegido.estado === "Suspendido" ? "Activo" : "Suspendido";
-        llamarApi("PUT", "/usuarios/" + elegido.id, { estado: nuevoEstado }, cerrarYRecargar, (texto) =>
-            avisar("estado", texto),
-        );
+        enviarCambio("PUT", "/usuarios/" + elegido.id, { estado: nuevoEstado }, "estado");
     }
 
     function eliminarUsuario() {
-        llamarApi("DELETE", "/usuarios/" + elegido.id, null, cerrarYRecargar, (texto) => avisar("eliminar", texto));
+        enviarCambio("DELETE", "/usuarios/" + elegido.id, {}, "eliminar");
     }
 
     const texto = busqueda.toLowerCase();

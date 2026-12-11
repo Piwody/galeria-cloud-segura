@@ -4,7 +4,16 @@ import EncabezadoRegistro from "../organism/EncabezadoRegistro";
 import FormularioImagen from "../organism/FormularioImagen";
 import VentanaNuevaCategoria from "../organism/VentanaNuevaCategoria";
 import ZonaSubida from "../organism/ZonaSubida";
-import { USUARIO_ACTUAL, cerrarVentana, idDeLaDireccion, llamarApi } from "../servicios/api";
+import {
+    API_URL,
+    SIN_CONEXION,
+    USUARIO_ACTUAL,
+    cerrarVentana,
+    idDeLaDireccion,
+    revisarRespuesta,
+    textoDelError,
+    token,
+} from "../servicios/api";
 import { tamanoLegible, validarImagen } from "../servicios/validaciones";
 
 function RegistroImagen() {
@@ -23,22 +32,20 @@ function RegistroImagen() {
 
     function cargarCategorias(seleccionada) {
         setCargandoCategorias(true);
-        llamarApi(
-            "GET",
-            "/categorias",
-            null,
-            (lista) => {
-                setCategorias(lista);
-                setCargandoCategorias(false);
+        fetch(API_URL + "/categorias", { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    setMensaje({ texto: textoDelError(data), exito: false });
+                    return;
+                }
+                setCategorias(data);
                 if (seleccionada) {
                     setDatos((anteriores) => ({ ...anteriores, categoria_id: String(seleccionada) }));
                 }
-            },
-            (texto) => {
-                setCargandoCategorias(false);
-                setMensaje({ texto: texto, exito: false });
-            },
-        );
+            })
+            .catch(() => setMensaje({ texto: SIN_CONEXION, exito: false }))
+            .finally(() => setCargandoCategorias(false));
     }
 
     useEffect(() => {
@@ -46,11 +53,13 @@ function RegistroImagen() {
             cargarCategorias(null);
             return;
         }
-        llamarApi(
-            "GET",
-            "/imagenes/" + idEditar,
-            null,
-            (imagen) => {
+        fetch(API_URL + "/imagenes/" + idEditar, { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((imagen) => {
+                if (imagen.detail) {
+                    setMensaje({ texto: textoDelError(imagen), exito: false });
+                    return;
+                }
                 if (imagen.usuario.id !== USUARIO_ACTUAL) {
                     location.replace("../04-detalle-imagen/index.html?id=" + imagen.id);
                     return;
@@ -65,9 +74,8 @@ function RegistroImagen() {
                 setVista({ url: imagen.url, nombre: imagen.archivo, tamano: imagen.tamano_kb + " KB" });
                 setEstado({ texto: "Imagen guardada en el servidor", avance: "100%" });
                 cargarCategorias(imagen.categoria.id);
-            },
-            (texto) => setMensaje({ texto: texto, exito: false }),
-        );
+            })
+            .catch(() => setMensaje({ texto: SIN_CONEXION, exito: false }));
     }, []);
 
     function cambiarDato(campo, valor) {
@@ -95,6 +103,24 @@ function RegistroImagen() {
         setEnviando(false);
     }
 
+    // Manda los datos del formulario a la API; si sale bien llama a siSaleBien con la respuesta
+    function enviarALaApi(metodo, ruta, datosApi, siSaleBien) {
+        fetch(API_URL + ruta, {
+            method: metodo,
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
+            body: JSON.stringify(datosApi),
+        })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    mostrarError(textoDelError(data));
+                    return;
+                }
+                siSaleBien(data);
+            })
+            .catch(() => mostrarError(SIN_CONEXION));
+    }
+
     function enviar(evento) {
         evento.preventDefault();
         const problema = validarImagen(datos, archivo, editando);
@@ -112,15 +138,9 @@ function RegistroImagen() {
                 visibilidad: datos.visibilidad,
                 categoria_id: Number(datos.categoria_id),
             };
-            llamarApi(
-                "PUT",
-                "/imagenes/" + idEditar,
-                cambios,
-                (imagen) => {
-                    location.href = "../04-detalle-imagen/index.html?id=" + imagen.id;
-                },
-                mostrarError,
-            );
+            enviarALaApi("PUT", "/imagenes/" + idEditar, cambios, (imagen) => {
+                location.href = "../04-detalle-imagen/index.html?id=" + imagen.id;
+            });
             return;
         }
         pedirPermisoDeSubida();
@@ -134,7 +154,7 @@ function RegistroImagen() {
             tamano: archivo.size,
             categoria_id: Number(datos.categoria_id),
         };
-        llamarApi("POST", "/imagenes/subida", solicitud, subirAS3, mostrarError);
+        enviarALaApi("POST", "/imagenes/subida", solicitud, subirAS3);
     }
 
     function subirAS3(firma) {
@@ -168,16 +188,10 @@ function RegistroImagen() {
             url: urlImagen,
             nombre_archivo: archivo.name,
         };
-        llamarApi(
-            "POST",
-            "/imagenes",
-            imagen,
-            (registrada) => {
-                setEstado({ texto: "Imagen registrada", avance: "100%" });
-                location.href = "../02-galeria-principal/index.html?nueva=" + registrada.id;
-            },
-            mostrarError,
-        );
+        enviarALaApi("POST", "/imagenes", imagen, (registrada) => {
+            setEstado({ texto: "Imagen registrada", avance: "100%" });
+            location.href = "../02-galeria-principal/index.html?nueva=" + registrada.id;
+        });
     }
 
     function guardarCategoria(evento) {
@@ -187,19 +201,24 @@ function RegistroImagen() {
             setAvisoCategoria("El nombre debe tener al menos 2 caracteres.");
             return;
         }
-        llamarApi(
-            "POST",
-            "/categorias",
-            { nombre: nombre, descripcion: nuevaCategoria.descripcion.trim() },
-            (categoria) => {
+        fetch(API_URL + "/categorias", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + token() },
+            body: JSON.stringify({ nombre: nombre, descripcion: nuevaCategoria.descripcion.trim() }),
+        })
+            .then((res) => revisarRespuesta(res))
+            .then((categoria) => {
+                if (categoria.detail) {
+                    setAvisoCategoria(textoDelError(categoria));
+                    return;
+                }
                 cargarCategorias(categoria.id);
                 setNuevaCategoria({ nombre: "", descripcion: "" });
                 setAvisoCategoria("");
                 cerrarVentana();
                 setMensaje({ texto: "Categoría «" + categoria.nombre + "» registrada.", exito: true });
-            },
-            setAvisoCategoria,
-        );
+            })
+            .catch(() => setAvisoCategoria(SIN_CONEXION));
     }
 
     return (

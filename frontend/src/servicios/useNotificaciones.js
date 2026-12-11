@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { USUARIO_ACTUAL, llamarApi } from "./api";
+import { API_URL, USUARIO_ACTUAL, revisarRespuesta, token } from "./api";
 
 function claveNotificaciones() {
     return "muralia_notificaciones_" + USUARIO_ACTUAL;
@@ -20,19 +20,17 @@ function useNotificaciones() {
         if (USUARIO_ACTUAL === null) {
             return;
         }
-        llamarApi(
-            "GET",
-            "/imagenes",
-            null,
-            (imagenes) => {
+        fetch(API_URL + "/imagenes", { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) return;
                 const marca = leerMarca();
-                const lista = imagenes
+                const lista = data
                     .filter((imagen) => imagen.usuario.id !== USUARIO_ACTUAL && imagen.fecha_registro > marca)
                     .sort((a, b) => b.fecha_registro.localeCompare(a.fecha_registro));
                 setNuevas(lista);
-            },
-            () => {},
-        );
+            })
+            .catch(() => {});
     }, []);
 
     function limpiar() {

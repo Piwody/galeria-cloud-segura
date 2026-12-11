@@ -6,7 +6,16 @@ import InfoImagen from "../organism/InfoImagen";
 import VentanaCompartir from "../organism/VentanaCompartir";
 import VentanaEliminarImagen from "../organism/VentanaEliminarImagen";
 import VisorImagen from "../organism/VisorImagen";
-import { USUARIO_ACTUAL, idDeLaDireccion, llamarApi, usuarioActual } from "../servicios/api";
+import {
+    API_URL,
+    SIN_CONEXION,
+    USUARIO_ACTUAL,
+    idDeLaDireccion,
+    revisarRespuesta,
+    textoDelError,
+    token,
+    usuarioActual,
+} from "../servicios/api";
 
 function debeContarVista(imagenId) {
     try {
@@ -41,40 +50,46 @@ function DetalleImagen() {
     const [errorEliminar, setErrorEliminar] = useState("");
 
     useEffect(() => {
+        // Sin id en la dirección se abre la imagen más reciente
         if (!id) {
-            llamarApi(
-                "GET",
-                "/imagenes",
-                null,
-                (imagenes) => {
-                    if (imagenes.length === 0) {
+            fetch(API_URL + "/imagenes", { headers: { Authorization: "Bearer " + token() } })
+                .then((res) => revisarRespuesta(res))
+                .then((data) => {
+                    if (data.detail) {
+                        setError(textoDelError(data));
+                    } else if (data.length === 0) {
                         setError("Todavía no hay imágenes.");
                     } else {
-                        location.replace("index.html?id=" + imagenes[0].id);
+                        location.replace("index.html?id=" + data[0].id);
                     }
-                },
-                setError,
-            );
+                })
+                .catch(() => setError(SIN_CONEXION));
             return;
         }
-        llamarApi(
-            "GET",
-            "/imagenes/" + id + "?contar_vista=" + debeContarVista(id),
-            null,
-            (datos) => {
-                setImagen(datos);
-                document.title = datos.titulo + " · Muralia";
-                llamarApi(
-                    "GET",
-                    "/imagenes?usuario_id=" + datos.usuario.id,
-                    null,
-                    (lista) => setDelAutor(lista.filter((otra) => otra.id !== datos.id).slice(0, 4)),
-                    () => {},
-                );
-            },
-            setError,
-        );
+        fetch(API_URL + "/imagenes/" + id + "?contar_vista=" + debeContarVista(id), {
+            headers: { Authorization: "Bearer " + token() },
+        })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    setError(textoDelError(data));
+                    return;
+                }
+                setImagen(data);
+                document.title = data.titulo + " · Muralia";
+                cargarDelAutor(data);
+            })
+            .catch(() => setError(SIN_CONEXION));
     }, []);
+
+    function cargarDelAutor(datos) {
+        fetch(API_URL + "/imagenes?usuario_id=" + datos.usuario.id, { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (!data.detail) setDelAutor(data.filter((otra) => otra.id !== datos.id).slice(0, 4));
+            })
+            .catch(() => {});
+    }
 
     function alternarGuardada() {
         if (imagen === null || USUARIO_ACTUAL === null) {
@@ -82,13 +97,19 @@ function DetalleImagen() {
         }
         const antes = imagen;
         setImagen({ ...imagen, guardada: !imagen.guardada });
-        llamarApi(
-            "POST",
-            "/imagenes/" + imagen.id + "/guardar",
-            null,
-            (respuesta) => setImagen({ ...antes, guardada: respuesta.guardada }),
-            () => setImagen(antes),
-        );
+        fetch(API_URL + "/imagenes/" + imagen.id + "/guardar", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token() },
+        })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    setImagen(antes);
+                    return;
+                }
+                setImagen({ ...antes, guardada: data.guardada });
+            })
+            .catch(() => setImagen(antes));
     }
 
     function descargar(evento) {
@@ -135,15 +156,19 @@ function DetalleImagen() {
     }
 
     function eliminar() {
-        llamarApi(
-            "DELETE",
-            "/imagenes/" + imagen.id,
-            null,
-            () => {
+        fetch(API_URL + "/imagenes/" + imagen.id, {
+            method: "DELETE",
+            headers: { Authorization: "Bearer " + token() },
+        })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    setErrorEliminar(textoDelError(data));
+                    return;
+                }
                 location.href = "../06-mis-imagenes/index.html";
-            },
-            setErrorEliminar,
-        );
+            })
+            .catch(() => setErrorEliminar(SIN_CONEXION));
     }
 
     const esAutor = imagen !== null && imagen.usuario.id === USUARIO_ACTUAL;

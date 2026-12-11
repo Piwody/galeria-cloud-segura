@@ -46,64 +46,32 @@ export function protegerPagina(soloAdmin) {
     return true;
 }
 
-function tokenActual() {
+export function token() {
     const usuario = usuarioActual();
-    return usuario && usuario.token ? usuario.token : null;
+    return usuario ? usuario.token : "";
 }
 
-export function llamarApi(metodo, ruta, datos, siTodoBien, siHayError) {
-    const opciones = { method: metodo, headers: {} };
-    const token = tokenActual();
-    if (token) {
-        opciones.headers["Authorization"] = "Bearer " + token;
+// Si la sesión venció (401) vuelve al inicio de sesión; si no, devuelve la respuesta en JSON
+export function revisarRespuesta(res) {
+    if (res.status === 401) {
+        cerrarSesion();
+        location.replace("../01-inicio-sesion/index.html");
     }
-
-    if (datos) {
-        opciones.headers["Content-Type"] = "application/json";
-        opciones.body = JSON.stringify(datos);
+    if (res.status === 204) {
+        return {};
     }
-
-    fetch(API_URL + ruta, opciones)
-        .then((respuesta) => {
-            if (respuesta.status === 401 && token && !ruta.startsWith("/auth/")) {
-                cerrarSesion();
-                location.replace("../01-inicio-sesion/index.html");
-                return;
-            }
-            if (respuesta.status === 204) {
-                siTodoBien(null);
-                return;
-            }
-            respuesta
-                .json()
-                .then((resultado) => {
-                    if (respuesta.ok) {
-                        siTodoBien(resultado);
-                    } else {
-                        siHayError(textoDelError(resultado));
-                    }
-                })
-                .catch(() => {
-                    siHayError("La API respondió con un error (código " + respuesta.status + ").");
-                });
-        })
-        .catch(() => {
-            siHayError("No se pudo conectar con la API (" + API_URL + "). Revisa que el backend esté encendido.");
-        });
+    return res.json();
 }
 
-function textoDelError(resultado) {
-    if (typeof resultado.detail === "string") {
-        return resultado.detail;
+// La API manda los errores en "detail": un texto, o una lista cuando un dato no es válido
+export function textoDelError(data) {
+    if (typeof data.detail === "string") {
+        return data.detail;
     }
-    if (Array.isArray(resultado.detail) && resultado.detail.length > 0) {
-        const texto = String(resultado.detail[0].msg);
-        if (texto.startsWith("Value error, ")) {
-            return texto.replace("Value error, ", "");
-        }
-    }
-    return "Revisa los datos del formulario.";
+    return data.detail[0].msg.replace("Value error, ", "");
 }
+
+export const SIN_CONEXION = "No se pudo conectar con la API. Revisa que el backend esté encendido.";
 
 export function iniciales(nombre) {
     const partes = nombre.split(" ");

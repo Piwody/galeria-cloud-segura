@@ -11,7 +11,7 @@ import Mosaico from "../organism/Mosaico";
 import VentanaCuenta from "../organism/VentanaCuenta";
 import VentanaNotificaciones from "../organism/VentanaNotificaciones";
 import useNotificaciones from "../servicios/useNotificaciones";
-import { llamarApi } from "../servicios/api";
+import { API_URL, SIN_CONEXION, revisarRespuesta, textoDelError, token } from "../servicios/api";
 import { cantidadDeFiltros, listaDeAutores, ordenar, pasaLosFiltros } from "../servicios/filtros";
 
 const FILTROS_VACIOS = {
@@ -37,7 +37,12 @@ function GaleriaPrincipal() {
     const herramientas = useRef(null);
 
     useEffect(() => {
-        llamarApi("GET", "/categorias", null, setCategorias, () => {});
+        fetch(API_URL + "/categorias", { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (!data.detail) setCategorias(data);
+            })
+            .catch(() => {});
     }, []);
 
     useEffect(() => {
@@ -47,20 +52,21 @@ function GaleriaPrincipal() {
         }
         setCargando(true);
         setError("");
-        llamarApi(
-            "GET",
-            ruta,
-            null,
-            (lista) => {
-                setImagenes(lista);
-                setCargando(false);
-            },
-            (texto) => {
+        fetch(API_URL + ruta, { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    setImagenes([]);
+                    setError(textoDelError(data));
+                    return;
+                }
+                setImagenes(data);
+            })
+            .catch(() => {
                 setImagenes([]);
-                setError(texto);
-                setCargando(false);
-            },
-        );
+                setError(SIN_CONEXION);
+            })
+            .finally(() => setCargando(false));
     }, [categoriaActiva]);
 
     useEffect(() => {

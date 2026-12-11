@@ -5,7 +5,7 @@ import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
 import EncabezadoPagina from "../organism/EncabezadoPagina";
 import useNotificaciones from "../servicios/useNotificaciones";
-import { USUARIO_ACTUAL, llamarApi } from "../servicios/api";
+import { API_URL, SIN_CONEXION, USUARIO_ACTUAL, revisarRespuesta, textoDelError, token } from "../servicios/api";
 
 const ALTURAS = ["media", "alta", "baja", "media"];
 
@@ -38,19 +38,17 @@ function Coleccion({ tipo }) {
     const { nuevas } = useNotificaciones();
 
     useEffect(() => {
-        llamarApi(
-            "GET",
-            coleccion.ruta,
-            null,
-            (lista) => {
-                setImagenes(lista);
-                setCargando(false);
-            },
-            (texto) => {
-                setError(texto);
-                setCargando(false);
-            },
-        );
+        fetch(API_URL + coleccion.ruta, { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    setError(textoDelError(data));
+                    return;
+                }
+                setImagenes(data);
+            })
+            .catch(() => setError(SIN_CONEXION))
+            .finally(() => setCargando(false));
     }, []);
 
     function actualizarImagen(cambiada) {

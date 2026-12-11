@@ -1,6 +1,6 @@
 import { useState } from "react";
 import IconoCorazon from "./IconoCorazon";
-import { USUARIO_ACTUAL, formatoNumero, llamarApi } from "../servicios/api";
+import { API_URL, USUARIO_ACTUAL, formatoNumero, revisarRespuesta, token } from "../servicios/api";
 
 function BotonMeGusta({ imagen, onCambio, conTexto, soloIcono, clase }) {
     const [latido, setLatido] = useState(false);
@@ -26,21 +26,19 @@ function BotonMeGusta({ imagen, onCambio, conTexto, soloIcono, clase }) {
         });
         setLatido(leGusta);
 
-        llamarApi(
-            "POST",
-            "/imagenes/" + imagen.id + "/me-gusta",
-            null,
-            (respuesta) => {
-                onCambio({
-                    ...antes,
-                    le_gusta: respuesta.le_gusta,
-                    me_gusta: respuesta.me_gusta,
-                });
-            },
-            () => {
-                onCambio(antes);
-            },
-        );
+        fetch(API_URL + "/imagenes/" + imagen.id + "/me-gusta", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + token() },
+        })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (data.detail) {
+                    onCambio(antes);
+                    return;
+                }
+                onCambio({ ...antes, le_gusta: data.le_gusta, me_gusta: data.me_gusta });
+            })
+            .catch(() => onCambio(antes));
     }
 
     return (

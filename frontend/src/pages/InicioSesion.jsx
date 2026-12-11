@@ -4,7 +4,7 @@ import PanelBienvenida from "../organism/PanelBienvenida";
 import VentanaRecuperar from "../organism/VentanaRecuperar";
 import VentanaRegistro from "../organism/VentanaRegistro";
 import VentanaSolicitar from "../organism/VentanaSolicitar";
-import { cerrarSesion, cerrarVentana, guardarSesion, llamarApi } from "../servicios/api";
+import { API_URL, SIN_CONEXION, cerrarSesion, cerrarVentana, guardarSesion, textoDelError } from "../servicios/api";
 import { validarRegistro } from "../servicios/validaciones";
 
 const REGISTRO_VACIO = {
@@ -36,22 +36,26 @@ function InicioSesion() {
         }
         setIngresando(true);
         setMensajeLogin({ texto: "", exito: false });
-        llamarApi(
-            "POST",
-            "/auth/login",
-            {
-                identificador: identificador,
-                contrasena: login.contrasena,
-            },
-            (usuario) => {
-                guardarSesion(usuario, login.recordar);
+        // Aquí no se usa revisarRespuesta: una contraseña equivocada también responde 401
+        fetch(API_URL + "/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ identificador: identificador, contrasena: login.contrasena }),
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.detail) {
+                    setMensajeLogin({ texto: textoDelError(data), exito: false });
+                    setIngresando(false);
+                    return;
+                }
+                guardarSesion(data, login.recordar);
                 location.href = "../02-galeria-principal/index.html";
-            },
-            (texto) => {
-                setMensajeLogin({ texto: texto, exito: false });
+            })
+            .catch(() => {
+                setMensajeLogin({ texto: SIN_CONEXION, exito: false });
                 setIngresando(false);
-            },
-        );
+            });
     }
 
     function cambiarRegistro(campo, valor) {
@@ -74,29 +78,32 @@ function InicioSesion() {
         }
         setRegistrando(true);
         setMensajeRegistro("");
-        llamarApi(
-            "POST",
-            "/auth/registro",
-            {
-                nombre: registro.nombre.trim(),
-                apellido: registro.apellido.trim(),
-                usuario: registro.usuario.trim(),
-                correo: registro.correo.trim(),
-                contrasena: registro.contrasena,
-            },
-            (usuario) => {
-                setRegistrando(false);
+        const datos = {
+            nombre: registro.nombre.trim(),
+            apellido: registro.apellido.trim(),
+            usuario: registro.usuario.trim(),
+            correo: registro.correo.trim(),
+            contrasena: registro.contrasena,
+        };
+        fetch(API_URL + "/auth/registro", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(datos),
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.detail) {
+                    setMensajeRegistro(textoDelError(data));
+                    return;
+                }
                 setRegistro(REGISTRO_VACIO);
                 cerrarVentana();
-                setLogin({ ...login, correo: usuario.correo, contrasena: "" });
+                setLogin({ ...login, correo: data.correo, contrasena: "" });
                 setMensajeLogin({ texto: "Cuenta creada. Escribe tu contraseña para ingresar.", exito: true });
                 document.getElementById("contrasena").focus();
-            },
-            (texto) => {
-                setMensajeRegistro(texto);
-                setRegistrando(false);
-            },
-        );
+            })
+            .catch(() => setMensajeRegistro(SIN_CONEXION))
+            .finally(() => setRegistrando(false));
     }
 
     return (
