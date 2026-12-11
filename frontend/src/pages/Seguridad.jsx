@@ -1,6 +1,10 @@
 import { LuBan, LuCheck, LuShieldCheck } from "react-icons/lu";
 import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
+import ListaSeguridadMovil from "../organism/ListaSeguridadMovil";
+import TablaActividad from "../organism/TablaActividad";
+import TablaRoles from "../organism/TablaRoles";
+import TarjetaResumen from "../molecules/TarjetaResumen";
 
 const RESUMEN = [
     {
@@ -79,8 +83,6 @@ const ACTIVIDAD = [
 ];
 
 function Seguridad() {
-    const rolesMovil = ROLES.slice().reverse();
-
     return (
         <div className="pagina">
             <BarraLateral activo="seguridad" />
@@ -98,98 +100,20 @@ function Seguridad() {
 
                 <section className="resumen solo-escritorio">
                     {RESUMEN.map((dato) => (
-                        <div className="tarjeta" key={dato.texto}>
-                            <span className={dato.vino ? "tarjeta-icono tarjeta-icono-vino" : "tarjeta-icono"}>
-                                <dato.icono size={20} color={dato.color} />
-                            </span>
-                            <div>
-                                <p className="tarjeta-numero">{dato.numero}</p>
-                                <p className="tarjeta-texto">{dato.texto}</p>
-                            </div>
-                        </div>
+                        <TarjetaResumen
+                            key={dato.texto}
+                            icono={dato.icono}
+                            color={dato.color}
+                            numero={dato.numero}
+                            texto={dato.texto}
+                            vino={dato.vino}
+                        />
                     ))}
                 </section>
 
-                <section className="tabla solo-escritorio">
-                    <h2 className="tabla-titulo">Roles y permisos</h2>
-                    <table>
-                        <tbody>
-                            <tr>
-                                <th>Rol</th>
-                                <th>Ver, descargar y guardar</th>
-                                <th>Editar sus imágenes</th>
-                                <th>Eliminar cualquier imagen</th>
-                                <th>Gestionar usuarios</th>
-                            </tr>
-                            {ROLES.map((fila) => (
-                                <tr key={fila.rol}>
-                                    <td>
-                                        <span className={"insignia " + fila.insignia}>{fila.rol}</span>
-                                    </td>
-                                    {fila.permisos.map((permitido, numero) =>
-                                        permitido ? (
-                                            <td key={numero}>
-                                                <LuCheck size={18} color="var(--uide-vino-oscuro)" title="Sí" />
-                                            </td>
-                                        ) : (
-                                            <td key={numero} className="acceso">
-                                                —
-                                            </td>
-                                        ),
-                                    )}
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </section>
-
-                <section className="tabla solo-escritorio">
-                    <h2 className="tabla-titulo">Actividad reciente</h2>
-                    <table>
-                        <tbody>
-                            <tr>
-                                <th>Usuario</th>
-                                <th>Acción</th>
-                                <th>Fecha</th>
-                            </tr>
-                            {ACTIVIDAD.map((registro) => (
-                                <tr key={registro.nombre}>
-                                    <td>
-                                        <div className="persona">
-                                            <span className={"avatar " + registro.color}>{registro.iniciales}</span>
-                                            <p className="persona-nombre">{registro.nombre}</p>
-                                        </div>
-                                    </td>
-                                    <td>{registro.accion}</td>
-                                    <td className="acceso">{registro.fecha}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </section>
-
-                <section className="lista solo-movil">
-                    <h2 className="sobretitulo">Roles y permisos</h2>
-                    {rolesMovil.map((fila) => (
-                        <div className="usuario" key={fila.rol}>
-                            <div className="usuario-datos">
-                                <span className={"insignia " + fila.insignia}>{fila.rol}</span>
-                                <p className="persona-correo">{fila.resumen}</p>
-                            </div>
-                        </div>
-                    ))}
-
-                    <h2 className="sobretitulo">Actividad reciente</h2>
-                    {ACTIVIDAD.map((registro) => (
-                        <div className="usuario" key={registro.nombre}>
-                            <span className={"avatar " + registro.color}>{registro.iniciales}</span>
-                            <div className="usuario-datos">
-                                <p className="persona-nombre">{registro.nombre}</p>
-                                <p className="persona-correo">{registro.accion + " · " + registro.fecha}</p>
-                            </div>
-                        </div>
-                    ))}
-                </section>
+                <TablaRoles roles={ROLES} />
+                <TablaActividad actividad={ACTIVIDAD} />
+                <ListaSeguridadMovil roles={ROLES} actividad={ACTIVIDAD} />
             </main>
 
             <BarraPestanas activa="" buscarEnEstaPagina={false} />

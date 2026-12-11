@@ -1,13 +1,11 @@
-import { LuUpload } from "react-icons/lu";
 import { useEffect, useState } from "react";
-import Campana from "../molecules/Campana";
 import TarjetaImagen from "../molecules/TarjetaImagen";
 import TarjetaSkeleton from "../molecules/TarjetaSkeleton";
 import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
+import EncabezadoPagina from "../organism/EncabezadoPagina";
 import useNotificaciones from "../servicios/useNotificaciones";
-import { USUARIO_ACTUAL, colorAvatar, iniciales, llamarApi, usuarioActual } from "../servicios/api";
-import LogoFlor from "../atoms/LogoFlor";
+import { USUARIO_ACTUAL, llamarApi } from "../servicios/api";
 
 const ALTURAS = ["media", "alta", "baja", "media"];
 
@@ -34,7 +32,6 @@ const COLECCIONES = {
 
 function Coleccion({ tipo }) {
     const coleccion = COLECCIONES[tipo];
-    const usuario = usuarioActual();
     const [imagenes, setImagenes] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
@@ -80,43 +77,12 @@ function Coleccion({ tipo }) {
             <BarraLateral activo={tipo} />
 
             <main className="contenido">
-                <header className="encabezado solo-escritorio">
-                    <div>
-                        <p className="sobretitulo">{coleccion.sobretitulo}</p>
-                        <h1 className="titulo">{coleccion.titulo}</h1>
-                    </div>
-                    <div className="encabezado-botones">
-                        <Campana
-                            href="../02-galeria-principal/index.html#notificaciones"
-                            clase="boton-redondo"
-                            cantidad={nuevas.length}
-                        />
-                        <a href="../03-registro-imagen/index.html" className="boton boton-verde">
-                            <LuUpload size={18} color="white" />
-                            Subir imagen
-                        </a>
-                    </div>
-                </header>
-
-                <header className="encabezado-movil solo-movil">
-                    <div className="logo">
-                        <LogoFlor size={26} color="var(--uide-vino-oscuro)" />
-                        <span className="logo-texto">Muralia</span>
-                    </div>
-                    <div className="encabezado-botones">
-                        <Campana
-                            href="../02-galeria-principal/index.html#notificaciones"
-                            clase="boton-transparente"
-                            cantidad={nuevas.length}
-                        />
-                        <a
-                            href="../02-galeria-principal/index.html#cuenta"
-                            className={"avatar " + colorAvatar(usuario.id) + " avatar-pequeno"}
-                        >
-                            {iniciales(usuario.nombre)}
-                        </a>
-                    </div>
-                </header>
+                <EncabezadoPagina
+                    sobretitulo={coleccion.sobretitulo}
+                    titulo={coleccion.titulo}
+                    nuevas={nuevas}
+                    base="../02-galeria-principal/index.html"
+                />
 
                 <div className="solo-movil">
                     <p className="sobretitulo">{coleccion.sobretitulo}</p>
