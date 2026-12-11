@@ -4,7 +4,7 @@ function ArchivoElegido({ vista, estado, editando, enviando, alQuitar }) {
     return (
         <div className="archivo" id="archivo-elegido">
             <div className="archivo-imagen">
-                <img id="archivo-vista" src={vista.url} alt="" />
+                {vista.url && <img id="archivo-vista" src={vista.url} alt="" />}
             </div>
             <div className="archivo-datos">
                 <p className="archivo-fila">
