@@ -1,7 +1,6 @@
 from datetime import datetime, timedelta
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlmodel import Session, select
 
 from app import s3
 from app.config import CARPETA_BACKEND, S3_BUCKET, S3_CARPETA
@@ -29,7 +28,6 @@ USUARIOS = [
     ("Andrés Vega", "andres.vega@muralia.com", "Usuario", "Suspendido"),
 ]
 
-# título, archivo de ejemplo, categoría, correo del responsable, visibilidad, descripción
 IMAGENES = [
     ("Atardecer en la costa", "imagen-1.svg", "Naturaleza", "gabriel.teran@muralia.com", "Privada",
      "Fotografía tomada en la playa de Montañita durante la puesta de sol. Tonos cálidos y siluetas de montañas al fondo."),
@@ -48,9 +46,8 @@ IMAGENES = [
 
 CARPETA_EJEMPLOS = CARPETA_BACKEND / "ejemplos"
 
-
 def cargar_datos_iniciales(sesion: Session):
-    if sesion.scalar(select(Usuario).limit(1)) is not None:
+    if sesion.exec(select(Usuario).limit(1)).first() is not None:
         return
 
     categorias = {n: Categoria(nombre=n, descripcion=d) for n, d in CATEGORIAS}

@@ -7,7 +7,7 @@ Dominio `adlab.local` (NetBIOS `ADLAB`) con SERVER01 (192.168.50.10) y CLIENT01 
 ## Cómo se conecta con Muralia
 
 - El script `05_Integracion_Web.ps1` crea `C:\AccesoMuralia`, lo comparte como `\\SERVER01\Muralia` y deja dentro el acceso directo `Muralia.url`, que abre el inicio de sesión publicado en S3:
-  http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com/01-inicio-sesion/index.html
+  http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com/
 - Solo ven el recurso los grupos del modelo AGDLP: `DL_Galeria_Lectura` (Usuarios, Editores, Moderadores y Admins) con lectura y `DL_Galeria_ControlTotal` (Admins) con control total. Un usuario sin rol no ve el recurso (enumeración basada en acceso).
 - Active Directory controla quién recibe el acceso directo. Dentro de la página, los permisos los controla la API de Muralia con su propio inicio de sesión (token firmado y rol verificado en el servidor). No hay inicio de sesión único (SSO) entre el dominio y la web.
 

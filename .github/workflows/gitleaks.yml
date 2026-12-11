@@ -1,5 +1,3 @@
-# CS-11 · Detección de secretos: revisa cada push y pull request con Gitleaks.
-# Si encuentra una clave (por ejemplo de AWS), el pipeline falla y el cambio no se integra.
 name: Detección de secretos
 
 on:

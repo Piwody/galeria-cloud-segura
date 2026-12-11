@@ -6,28 +6,35 @@ Tecnología elegida: **React** (con Vite). El frontend del Avance 2/3 (HTML, CSS
 
 | Antes (Avance 3) | Ahora (Avance 4) |
 |---|---|
-| Un `index.html` + `script.js` por pantalla, con `document.createElement` | Un componente de React por pantalla (`frontend/src/pages/`) |
-| `api.js` y `coleccion.js` sueltos | `frontend/src/servicios/api.js` (fetch, sesión) y `useNotificaciones.js` |
+| Un `index.html` + `script.js` por pantalla, con `document.createElement` | **Una sola aplicación de React**: un `index.html` y `App.jsx`, que cambia de página con `useState` |
+| Un `style.css` por pantalla | **Tailwind CSS 100%**: las clases van en el `className` y el único CSS es `src/main.css` (`@import "tailwindcss"` + colores UIDE) |
+| `api.js` y `coleccion.js` sueltos | `src/api.js` (`pedir()` con el token y ayudas pequeñas) y `validaciones.js` |
 | Se abría con Live Server | `npm run dev` para editar y `npm run build` para la versión de producción |
-| Se subía la carpeta del proyecto a S3 | Se sube la carpeta `frontend/dist` |
+| Se subía la carpeta del proyecto a S3 | Se sube el contenido de `frontend/dist` (un `index.html` + la carpeta `assets`) |
 
-- Se mantienen los mismos `style.css` del Avance 2 (cada pantalla importa el suyo en `estilos.css`) y los mismos íconos (`frontend/public/`).
-- Los componentes siguen la organización vista en clase: `atoms`, `molecules` y `organism`.
-- Se usa `class` en el JSX, igual que en clase (React muestra un aviso en la consola, pero funciona).
-- La única regla de estilo nueva está al final de `comun.css`: la descripción en las tarjetas de la galería y los avisos de estado.
+- **Una sola app (como el Carrito de clase):** `App.jsx` guarda `usuario`, `pagina` e `imagenId` con `useState`. La función `ir(pagina, id)` cambia de pantalla; por ejemplo, la tarjeta llama a `ir("detalle", imagen.id)`. Si no hay usuario se muestra `LoginPage`. Las páginas de administrador (Usuarios y Seguridad) solo se muestran si el rol es Administrador. No se usa `react-router`.
+- **Tailwind CSS 100%:** se mantiene el diseño de los mockups del Avance 1 (barra lateral vino, tarjetas, chips, ventanas), pero hecho con clases de Tailwind. Los colores UIDE están en el `@theme` de `src/main.css` y se usan como clases: `bg-vino`, `bg-vino-oscuro`, `text-azul`, `bg-dorado-claro`, `border-linea`, `bg-papel`, `text-gris`. Las fuentes son `font-titulo` (Bodoni Moda) y `font-sans` (Arimo). Celular y computadora con `md:` (por ejemplo `hidden md:flex`).
+- **Atomic Design (44 componentes):** `atoms` (7: Boton, Avatar, Insignia, Skeleton…), `moleculas` (11: TarjetaImagen, Buscador, Ventana, CampoTexto…), `organismos` (19: BarraLateral, Mosaico, PanelFiltros, DetalleImagen, TablaUsuarios…) y `pages` (7, una por pantalla). Cada pieza que solo se usaba en un lugar va dentro de su componente padre, para no tener archivos de más. Cada página guarda el estado con `useState` y lo baja por props (datos y funciones como `setBusqueda` o `alCambiar`).
+- **Pedidos a la API:** `pedir(ruta)` de `api.js` agrega el token y devuelve el `fetch`. En los componentes: `pedir("/imagenes").then((res) => res.json()).then((data) => setImagenes(data)).catch(...).finally(() => setCargando(false))` dentro de `useEffect`. Si la API responde 401, `pedir` borra la sesión y vuelve al inicio de sesión.
+- **Filtros y buscador:** valores calculados con `.filter`, `.toLowerCase()` e `.includes()`, igual que en clase (`coincideTexto && coincideCategoria && …`). Los chips de categoría filtran sin volver a pedir a la API.
+- **Mosaico tipo Pinterest** solo con Tailwind: `columns-2 lg:columns-3 xl:columns-4` y `break-inside-avoid` en cada tarjeta.
+- **Ventanas** (registrar usuario, nueva categoría, eliminar, nuevo usuario…) se abren con `useState` (`ventana === "eliminar" && <VentanaConfirmar … />`) y se cierran con la X, con Cancelar o con un clic en el fondo.
+- **Skeleton loaders:** `atoms/Skeleton.jsx` (`animate-pulse rounded-lg bg-linea`). La galería y las colecciones muestran tarjetas skeleton, el detalle y la actividad de Seguridad también, y la tabla de Usuarios muestra filas skeleton.
+- **Seguridad** ahora muestra datos reales: el resumen sale de `GET /usuarios` y la actividad reciente del registro de auditoría `GET /auditoria`.
+- `public/error.html` (la página de error del bucket) conserva su `error.css`, porque no pasa por React ni por Vite.
 
 ## Qué pide el avance y dónde está
 
 | Requisito | Dónde |
 |---|---|
-| Obtener y mostrar imágenes dinámicamente | `pages/GaleriaPrincipal.jsx` → `GET /imagenes`, `organism/Mosaico.jsx` |
-| Título, categoría y descripción de cada imagen | `molecules/TarjetaImagen.jsx` |
-| Filtrar por categoría | Chips de categorías: cada clic vuelve a pedir `GET /imagenes?categoria_id=` |
-| Buscador | Campo de búsqueda (título, descripción, autor y categoría) con `useState` |
-| Formulario de registro con validación | `pages/RegistroImagen.jsx` → función `validar()` antes de enviar |
-| Actualizar la galería después de registrar | Al registrar vuelve a la galería, que pide la lista de nuevo y muestra el aviso "Imagen registrada" |
-| Detalle dinámico | `pages/DetalleImagen.jsx` → `GET /imagenes/{id}` + "Más del autor" |
-| Estados de carga y errores de conexión | Mensajes "Cargando…", errores de la API y "No se pudo conectar con la API" en `servicios/api.js` |
+| Obtener y mostrar imágenes dinámicamente | `pages/GaleriaPage.jsx` → `GET /imagenes`, `organismos/Mosaico.jsx` |
+| Título, categoría y descripción de cada imagen | `moleculas/TarjetaImagen.jsx` |
+| Filtrar por categoría | `organismos/FiltroCategorias.jsx` + `coincideCategoria` en `GaleriaPage.jsx` |
+| Buscador | `moleculas/Buscador.jsx` + `coincideTexto` (título, descripción, autor y categoría) |
+| Formulario de registro con validación | `pages/RegistroPage.jsx` → `validarImagen()` de `validaciones.js` antes de enviar |
+| Actualizar la galería después de registrar | Al registrar, `ir("galeria", null, "Imagen registrada…")`: la galería vuelve a pedir la lista y muestra el aviso |
+| Detalle dinámico | `pages/DetallePage.jsx` → `GET /imagenes/{id}` + "Más del autor" |
+| Estados de carga y errores de conexión | Skeletons mientras carga, errores de la API (`detail`) y "No se pudo conectar con la API" en el `.catch` |
 | Seguridad de la sesión y permisos | Ver la sección "Seguridad incluida" |
 | CORS para el sitio de S3 | `backend/app/config.py` → `ORIGENES_PERMITIDOS` (acepta `s3-website` y `localhost`) |
 
@@ -37,7 +44,7 @@ Esta versión ya trae las correcciones de la Fase 4 de Seguridad, adaptadas a Re
 
 | Control | Backend | Frontend (React) |
 |---|---|---|
-| Sesión con token firmado (HMAC-SHA256, 8 horas) | `seguridad.py`, `autenticacion.py`: el usuario sale del token, no de `usuario_id` | `servicios/api.js` envía `Authorization: Bearer` y, si la API responde 401, cierra la sesión |
+| Sesión con token firmado (HMAC-SHA256, 8 horas) | `seguridad.py`, `autenticacion.py`: el usuario sale del token, no de `usuario_id` | `pedir()` envía `Authorization: Bearer <token>` y cierra la sesión si la API responde 401 |
 | Permisos en el servidor | Usuarios y categorías solo Administrador; subir imágenes solo Editor o Administrador | "Nueva categoría" solo aparece al Administrador |
 | Imágenes privadas | La API no se las entrega a otros usuarios | La galería ya no muestra privadas ajenas |
 | Contraseñas | Argon2id, mínimo 12 caracteres, bloqueo tras 5 intentos | Reglas de 12 caracteres en el registro y en Usuarios |
@@ -59,6 +66,8 @@ python -m pip install -r backend\requirements.txt
 
 ## 2. Probar el frontend en el computador (otra terminal)
 
+Después de actualizar el repositorio hay que correr `npm install`:
+
 ```powershell
 cd "D:\Respaldos\gabriel\UNIVERSIDAD\4TO SEMESTRE\PROGRAMACION WEB\galeria-cloud-segura\frontend"
 npm install
@@ -76,7 +85,7 @@ aws s3 sync dist s3://muralia-app-913051689392 --delete
 aws s3api get-bucket-website --bucket muralia-app-913051689392
 ```
 
-- `--delete` borra del bucket los archivos viejos del Avance 3 (`api.js`, `script.js`…) que ya no se usan.
+- `--delete` borra del bucket los archivos viejos (las carpetas `01-inicio-sesion` … `09-guardados`) que ya no se usan: ahora todo está en un solo `index.html`.
 - El último comando solo comprueba que el alojamiento de sitio web siga activo (debe mostrar `index.html`).
 - Si no tienes la CLI de AWS: en la consola de S3 borra el contenido del bucket y arrastra **el contenido** de `frontend\dist` (no la carpeta `dist`).
 
@@ -103,8 +112,8 @@ http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com
 |---|---|---|
 | 0:00 – 0:30 | Presentación del grupo 2 y del objetivo del avance. Abrir el enlace de S3 en la barra de direcciones. | Todos |
 | 0:30 – 1:00 | Terminal con la API encendida (`.\iniciar.ps1`) y http://localhost:8000/docs. Iniciar sesión en el sitio de S3. | Integrante 1 |
-| 1:00 – 2:00 | Galería: imágenes cargadas desde la API, chips de categoría, buscador, filtros y orden. Abrir F12 → Red y mostrar `GET /imagenes?categoria_id=…` respondido por `localhost:8000`. | Integrante 1 |
+| 1:00 – 2:00 | Galería: imágenes cargadas desde la API, chips de categoría, buscador y filtros. Abrir F12 → Red y mostrar `GET /imagenes` respondido por `localhost:8000`. | Integrante 1 |
 | 2:00 – 3:00 | Registro: mostrar los mensajes de validación, registrar una imagen y ver que aparece en la galería. En Red: `POST /imagenes/subida`, subida a S3 y `POST /imagenes`. | Integrante 2 |
 | 3:00 – 3:45 | Detalle: descripción, categoría, datos, "Más del autor", me gusta y guardar. | Integrante 3 |
-| 3:45 – 4:30 | Explicación técnica en VS Code: carpetas `atoms`, `molecules`, `organism` y `pages`; `useState` para la búsqueda y los filtros; `useEffect` para pedir datos a la API; `servicios/api.js`; CORS en `config.py`; `npm run build` y la subida a S3. | Integrante 3 |
+| 3:45 – 4:30 | Explicación técnica en VS Code: una sola app (`App.jsx` cambia de página con `useState`); Tailwind en el `className` con los colores UIDE de `main.css`; carpetas `atoms`, `moleculas`, `organismos` y `pages`; `useEffect` con `pedir()` para traer datos de la API; `.filter` para el buscador y las categorías; props que bajan de la página a los componentes; CORS en `config.py`; `npm run build` y la subida a S3. | Integrante 3 |
 | 4:30 – 5:00 | Aporte de cada integrante (una frase cada uno) y cierre. | Todos |

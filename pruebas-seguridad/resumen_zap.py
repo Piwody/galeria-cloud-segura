@@ -1,4 +1,3 @@
-"""Resume un informe XML de OWASP ZAP: número de alertas por riesgo y nombre de cada alerta."""
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter

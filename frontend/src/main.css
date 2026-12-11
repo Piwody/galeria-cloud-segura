@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+    --color-vino: #910048;
+    --color-vino-oscuro: #6e0037;
+    --color-azul: #002d72;
+    --color-azul-claro: #e8eef8;
+    --color-dorado: #eaaa00;
+    --color-dorado-claro: #f5cc66;
+    --color-papel: #f6f6f7;
+    --color-linea: #dcdde1;
+    --color-gris: #5f6368;
+    --color-texto: #1a1a1a;
+    --color-rojo: #d93b3b;
+    --font-sans: "Arimo", Arial, sans-serif;
+    --font-titulo: "Bodoni Moda", serif;
+}

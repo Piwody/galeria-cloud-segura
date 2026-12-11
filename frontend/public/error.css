@@ -1,4 +1,28 @@
-/* Documento de error del sitio web estático en S3 (se muestra cuando una ruta no existe) */
+:root {
+    --uide-vino: #910048;
+    --uide-vino-oscuro: #6e0037;
+    --uide-azul: #002d72;
+    --uide-azul-claro: #e8eef8;
+    --uide-dorado: #eaaa00;
+    --uide-dorado-claro: #f5cc66;
+    --uide-papel: #f6f6f7;
+    --uide-linea: #dcdde1;
+    --uide-gris: #5f6368;
+    --uide-texto: #1a1a1a;
+    --uide-rojo: #d93b3b;
+
+    --uide-vino-rgb: 145, 0, 72;
+    --uide-vino-oscuro-rgb: 110, 0, 55;
+    --uide-azul-rgb: 0, 45, 114;
+    --uide-azul-claro-rgb: 232, 238, 248;
+    --uide-dorado-rgb: 234, 170, 0;
+    --uide-dorado-claro-rgb: 245, 204, 102;
+    --uide-papel-rgb: 246, 246, 247;
+    --uide-linea-rgb: 220, 221, 225;
+    --uide-gris-rgb: 95, 99, 104;
+    --uide-texto-rgb: 26, 26, 26;
+    --uide-rojo-rgb: 217, 59, 59;
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
     display: flex;
@@ -6,8 +30,8 @@ body {
     justify-content: center;
     min-height: 100vh;
     padding: 24px;
-    background: #FBF8EF;
-    color: #013E37;
+    background: var(--uide-papel);
+    color: var(--uide-texto);
     font-family: "Arimo", sans-serif;
     line-height: 1.5;
     text-align: center;
@@ -16,14 +40,14 @@ body {
     max-width: 440px;
     padding: 40px 32px;
     background: #FFFFFF;
-    border: 1px solid #E6E0CF;
+    border: 1px solid var(--uide-linea);
     border-radius: 20px;
 }
 .codigo {
     font-family: "Bodoni Moda", serif;
     font-size: 72px;
     line-height: 1;
-    color: #0A5A50;
+    color: var(--uide-vino);
 }
 h1 {
     margin: 12px 0 8px;
@@ -31,7 +55,7 @@ h1 {
     font-size: 28px;
     font-weight: 500;
 }
-p { color: #5E6F6B; }
+p { color: var(--uide-gris); }
 .botones {
     display: flex;
     flex-wrap: wrap;
@@ -45,5 +69,5 @@ a {
     font-weight: 700;
     text-decoration: none;
 }
-.principal { background: #0A5A50; color: #FFFFFF; }
-.secundario { border: 1px solid #E6E0CF; color: #013E37; }
+.principal { background: var(--uide-vino); color: #FFFFFF; }
+.secundario { border: 1px solid var(--uide-linea); color: var(--uide-vino-oscuro); }

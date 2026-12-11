@@ -1,12 +1,20 @@
-import { colorAvatar, iniciales } from "../servicios/api";
+import { iniciales } from "../api";
 
-function Avatar({ usuario, clase }) {
-    let clases = "avatar " + colorAvatar(usuario.id);
-    if (clase) {
-        clases = clases + " " + clase;
-    }
+const COLORES = ["bg-vino", "bg-vino-oscuro", "bg-azul"];
 
-    return <span class={clases}>{iniciales(usuario.nombre)}</span>;
+function Avatar({ usuario, tamano = "h-10 w-10" }) {
+    return (
+        <span
+            className={
+                "flex shrink-0 items-center justify-center rounded-full font-bold text-dorado-claro " +
+                COLORES[usuario.id % 3] +
+                " " +
+                tamano
+            }
+        >
+            {iniciales(usuario.nombre)}
+        </span>
+    );
 }
 
 export default Avatar;

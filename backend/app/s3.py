@@ -21,19 +21,14 @@ cliente = boto3.client(
     config=Config(signature_version="s3v4", s3={"addressing_style": "virtual"}),
 )
 
-
 def url_de(clave: str) -> str:
     return URL_BASE_S3 + clave
 
-
 def carpeta_de(nombre_categoria: str) -> str:
-    """Prefijo de S3 para una categoría: "Fotografía" -> "fotografia", "Paisajes urbanos" -> "paisajes-urbanos"."""
     sin_tildes = unicodedata.normalize("NFKD", nombre_categoria).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", sin_tildes.lower()).strip("-") or "sin-categoria"
 
-
 def clave_de(url: str) -> str | None:
-    """Devuelve la clave approved/<categoria>/<archivo> si la URL es de nuestro bucket; si no, None."""
     inicio = URL_BASE_S3 + S3_CARPETA
     if not url.startswith(inicio):
         return None
@@ -42,15 +37,11 @@ def clave_de(url: str) -> str | None:
         return None
     return url[len(URL_BASE_S3):]
 
-
 def mover(origen: str, destino: str):
-    """Mueve un archivo dentro del bucket (S3 no tiene "mover": se copia y se borra el original)."""
     cliente.copy_object(Bucket=S3_BUCKET, Key=destino, CopySource={"Bucket": S3_BUCKET, "Key": origen})
     cliente.delete_object(Bucket=S3_BUCKET, Key=origen)
 
-
 def firmar_subida(tipo: str, nombre_categoria: str) -> dict:
-    # Las imágenes se organizan por categoría: uploads/naturaleza/<id>.jpg -> approved/naturaleza/<id>.jpg
     nombre = f"{carpeta_de(nombre_categoria)}/{uuid.uuid4().hex}{TIPOS_PERMITIDOS[tipo]}"
     firma = cliente.generate_presigned_post(
         Bucket=S3_BUCKET,
@@ -62,10 +53,8 @@ def firmar_subida(tipo: str, nombre_categoria: str) -> dict:
         ],
         ExpiresIn=MINUTOS_PARA_SUBIR * 60,
     )
-    # La URL final apunta a approved/: solo existirá si Rekognition aprueba la imagen
     return {"url_subida": firma["url"], "campos": firma["fields"],
             "url_imagen": url_de(f"{S3_CARPETA}{nombre}")}
-
 
 def datos_del_archivo(clave: str) -> dict | None:
     try:
@@ -74,9 +63,7 @@ def datos_del_archivo(clave: str) -> dict | None:
         return None
     return {"tamano": objeto["ContentLength"], "tipo": objeto.get("ContentType", "")}
 
-
 def esperar_moderacion(clave: str) -> str:
-    """Espera el veredicto de la Lambda: "aprobada", "rechazada" o "pendiente"."""
     nombre = clave[len(S3_CARPETA):]
     limite = time.monotonic() + SEGUNDOS_MODERACION
     while True:
@@ -88,10 +75,8 @@ def esperar_moderacion(clave: str) -> str:
             return "pendiente"
         time.sleep(1)
 
-
 def borrar(clave: str):
     cliente.delete_object(Bucket=S3_BUCKET, Key=clave)
-
 
 def subir_desde_disco(ruta: Path, clave: str, tipo: str):
     cliente.upload_file(str(ruta), S3_BUCKET, clave, ExtraArgs={"ContentType": tipo})
