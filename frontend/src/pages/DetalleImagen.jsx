@@ -17,18 +17,15 @@ import {
     usuarioActual,
 } from "../servicios/api";
 
+// Cuenta la vista solo la primera vez que se abre la imagen en esta pestaña
 function debeContarVista(imagenId) {
-    try {
-        const vistas = JSON.parse(sessionStorage.getItem("muralia_vistas") || "[]");
-        if (vistas.includes(imagenId)) {
-            return false;
-        }
-        vistas.push(imagenId);
-        sessionStorage.setItem("muralia_vistas", JSON.stringify(vistas));
-        return true;
-    } catch (error) {
+    const vistas = JSON.parse(sessionStorage.getItem("muralia_vistas") || "[]");
+    if (vistas.includes(imagenId)) {
         return false;
     }
+    vistas.push(imagenId);
+    sessionStorage.setItem("muralia_vistas", JSON.stringify(vistas));
+    return true;
 }
 
 function nombreDeDescarga(imagen) {

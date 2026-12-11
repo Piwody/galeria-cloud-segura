@@ -1,30 +1,24 @@
 export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
-const CLAVE_SESION = "muralia_usuario";
-
 export function usuarioActual() {
-    try {
-        const guardado = localStorage.getItem(CLAVE_SESION) || sessionStorage.getItem(CLAVE_SESION);
-        return guardado ? JSON.parse(guardado) : null;
-    } catch (error) {
-        return null;
+    const guardado = localStorage.getItem("muralia_usuario") || sessionStorage.getItem("muralia_usuario");
+    if (!guardado) return null;
+    return JSON.parse(guardado);
+}
+
+// "Recordarme" guarda la sesión en localStorage (queda al cerrar el navegador); si no, en sessionStorage
+export function guardarSesion(usuario, recordar) {
+    cerrarSesion();
+    if (recordar) {
+        localStorage.setItem("muralia_usuario", JSON.stringify(usuario));
+    } else {
+        sessionStorage.setItem("muralia_usuario", JSON.stringify(usuario));
     }
 }
 
-export function guardarSesion(usuario, recordar) {
-    try {
-        localStorage.removeItem(CLAVE_SESION);
-        sessionStorage.removeItem(CLAVE_SESION);
-        const almacen = recordar ? localStorage : sessionStorage;
-        almacen.setItem(CLAVE_SESION, JSON.stringify(usuario));
-    } catch (error) {}
-}
-
 export function cerrarSesion() {
-    try {
-        localStorage.removeItem(CLAVE_SESION);
-        sessionStorage.removeItem(CLAVE_SESION);
-    } catch (error) {}
+    localStorage.removeItem("muralia_usuario");
+    sessionStorage.removeItem("muralia_usuario");
 }
 
 export const USUARIO_ACTUAL = usuarioActual() ? usuarioActual().id : null;
