@@ -1,3 +1,8 @@
+# Proyecto Integrador - Fase 4
+# Galeria Cloud Segura
+# Autores: Gabriel Teran y Joaquin Carranza
+# Script 04: Configuracion y respaldo de GPO
+
 Import-Module GroupPolicy -ErrorAction Stop
 
 $ErrorActionPreference = "Stop"

@@ -1,3 +1,8 @@
+# Proyecto Integrador - Fase 4
+# Galeria Cloud Segura
+# Autores: Gabriel Teran y Joaquin Carranza
+# Script 01: Verificacion de infraestructura
+
 Import-Module ActiveDirectory -ErrorAction Stop
 Import-Module GroupPolicy -ErrorAction Stop
 

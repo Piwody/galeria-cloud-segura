@@ -1,3 +1,8 @@
+# Proyecto Integrador - Fase 4
+# Galeria Cloud Segura
+# Autores: Gabriel Teran y Joaquin Carranza
+# Script 02: Alta automatizada de usuarios
+
 Import-Module ActiveDirectory -ErrorAction Stop
 
 $ErrorActionPreference = "Stop"
