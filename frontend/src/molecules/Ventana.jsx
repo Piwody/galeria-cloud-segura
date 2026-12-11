@@ -1,17 +1,7 @@
-import { useEffect } from "react";
 import { cerrarVentana } from "../servicios/api";
 
 function Ventana({ id, onSubmit, children }) {
-    useEffect(() => {
-        function conEscape(evento) {
-            if (evento.key === "Escape" && location.hash === "#" + id) {
-                cerrarVentana();
-            }
-        }
-        document.addEventListener("keydown", conEscape);
-        return () => document.removeEventListener("keydown", conEscape);
-    }, [id]);
-
+    // Clic en el fondo oscuro (no en la caja) cierra la ventana
     function clicEnElFondo(evento) {
         if (evento.target === evento.currentTarget) {
             cerrarVentana();

@@ -1,5 +1,5 @@
 import { LuSlidersHorizontal } from "react-icons/lu";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Buscador from "../molecules/Buscador";
 import ChipsCategorias from "../molecules/ChipsCategorias";
 import BarraLateral from "../organism/BarraLateral";
@@ -34,7 +34,6 @@ function GaleriaPrincipal() {
     const [error, setError] = useState("");
     const [aviso, setAviso] = useState("");
     const { nuevas, limpiar } = useNotificaciones();
-    const herramientas = useRef(null);
 
     useEffect(() => {
         fetch(API_URL + "/categorias", { headers: { Authorization: "Bearer " + token() } })
@@ -77,25 +76,7 @@ function GaleriaPrincipal() {
         }
     }, []);
 
-    useEffect(() => {
-        function clicFuera(evento) {
-            if (herramientas.current && !herramientas.current.contains(evento.target)) {
-                setPanelAbierto(null);
-            }
-        }
-        function conEscape(evento) {
-            if (evento.key === "Escape") {
-                setPanelAbierto(null);
-            }
-        }
-        document.addEventListener("click", clicFuera);
-        document.addEventListener("keydown", conEscape);
-        return () => {
-            document.removeEventListener("click", clicFuera);
-            document.removeEventListener("keydown", conEscape);
-        };
-    }, []);
-
+    // El mismo botón abre y cierra el panel; panelAbierto es "filtros", "orden" o null
     function alternarPanel(panel) {
         setPanelAbierto(panelAbierto === panel ? null : panel);
     }
@@ -136,7 +117,7 @@ function GaleriaPrincipal() {
             <main className="contenido">
                 <EncabezadoPagina sobretitulo="Explorar" titulo="Galería" nuevas={nuevas} base="" />
 
-                <section className="herramientas" ref={herramientas}>
+                <section className="herramientas">
                     <Buscador busqueda={busqueda} setBusqueda={setBusqueda} />
                     <DesplegableFiltros
                         abierto={panelAbierto === "filtros"}
