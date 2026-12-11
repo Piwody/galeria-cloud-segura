@@ -1,7 +1,6 @@
 import { LuFile, LuUpload } from "react-icons/lu";
 import ArchivoElegido from "../moleculas/ArchivoElegido";
 
-// Paso 1: elegir la imagen. El input de archivo tapa toda la zona, así también se puede arrastrar y soltar.
 function ZonaSubida({ editando, vista, estado, enviando, alElegir, alQuitar }) {
     return (
         <section className="flex flex-col gap-4 md:rounded-[20px] md:border md:border-linea md:bg-white md:p-7">

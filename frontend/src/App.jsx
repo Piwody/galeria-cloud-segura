@@ -10,7 +10,6 @@ import UsuariosPage from "./pages/UsuariosPage";
 import SeguridadPage from "./pages/SeguridadPage";
 import { borrarSesion, usuarioGuardado } from "./api";
 
-// Páginas que muestran la barra de pestañas en el celular
 const CON_PESTANAS = ["galeria", "mis-imagenes", "favoritos", "guardados", "usuarios", "seguridad"];
 
 function App() {
@@ -19,7 +18,6 @@ function App() {
     const [imagenId, setImagenId] = useState(null);
     const [aviso, setAviso] = useState("");
 
-    // Cambia de página; id es la imagen que se abre o edita, y aviso un mensaje para la galería
     function ir(nueva, id = null, texto = "") {
         setPagina(nueva);
         setImagenId(id);
@@ -52,7 +50,6 @@ function App() {
     return (
         <div className="min-h-screen md:flex">
             <BarraLateral usuario={usuario} pagina={pagina} ir={ir} alSalir={salir} />
-
             <main className="flex min-w-0 flex-1 flex-col gap-4 px-4 pt-6 pb-28 md:gap-6 md:px-10 md:py-8">
                 {pagina === "galeria" && <GaleriaPage usuario={usuario} ir={ir} aviso={aviso} alSalir={salir} />}
                 {pagina === "registro" && <RegistroPage usuario={usuario} ir={ir} />}
@@ -70,7 +67,6 @@ function App() {
                 {pagina === "usuarios" && esAdmin && <UsuariosPage />}
                 {pagina === "seguridad" && esAdmin && <SeguridadPage />}
             </main>
-
             {CON_PESTANAS.includes(pagina) && <BarraPestanas pagina={pagina} ir={ir} />}
         </div>
     );

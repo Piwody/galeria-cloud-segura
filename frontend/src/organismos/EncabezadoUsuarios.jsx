@@ -2,7 +2,6 @@ import { LuDownload, LuPlus } from "react-icons/lu";
 import Boton from "../atoms/Boton";
 
 function EncabezadoUsuarios({ usuarios, alNuevo }) {
-    // Arma un archivo CSV con la lista de usuarios y lo descarga
     function exportar() {
         let csv = "Nombre,Correo,Rol,Estado,Imágenes\n";
         usuarios.forEach((u) => {

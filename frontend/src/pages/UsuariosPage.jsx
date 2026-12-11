@@ -9,7 +9,6 @@ import VentanaOpciones from "../organismos/VentanaOpciones";
 import VentanaUsuario from "../organismos/VentanaUsuario";
 import { SIN_CONEXION, enviar, pedir, textoDelError } from "../api";
 
-// Solo para el administrador
 function UsuariosPage() {
     const [usuarios, setUsuarios] = useState([]);
     const [cargando, setCargando] = useState(true);
@@ -17,7 +16,7 @@ function UsuariosPage() {
     const [busqueda, setBusqueda] = useState("");
     const [filtroRol, setFiltroRol] = useState("");
     const [filtroEstado, setFiltroEstado] = useState("");
-    const [ventana, setVentana] = useState(null); // "nuevo", "editar", "estado", "eliminar", "opciones", "filtros" o null
+    const [ventana, setVentana] = useState(null);
     const [elegido, setElegido] = useState(null);
     const [aviso, setAviso] = useState("");
 
@@ -39,7 +38,6 @@ function UsuariosPage() {
         setAviso("");
     }
 
-    // Manda el cambio a la API; si sale bien cierra la ventana y vuelve a pedir la lista
     function enviarCambio(metodo, ruta, datos) {
         enviar(metodo, ruta, datos)
             .then((res) => (res.status === 204 ? {} : res.json()))
@@ -61,7 +59,7 @@ function UsuariosPage() {
         }
         const cambios = { nombre: datos.nombre, correo: datos.correo, rol: datos.rol, estado: datos.estado };
         if (datos.contrasena !== "") {
-            cambios.contrasena = datos.contrasena; // vacía = no cambiarla
+            cambios.contrasena = datos.contrasena;
         }
         enviarCambio("PUT", "/usuarios/" + elegido.id, cambios);
     }
@@ -105,7 +103,6 @@ function UsuariosPage() {
                 setFiltroEstado={setFiltroEstado}
                 alAbrir={abrir}
             />
-
             {(ventana === "nuevo" || ventana === "editar") && (
                 <VentanaUsuario elegido={elegido} aviso={aviso} alGuardar={guardar} alCerrar={() => setVentana(null)} />
             )}

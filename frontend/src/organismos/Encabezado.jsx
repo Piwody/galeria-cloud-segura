@@ -9,13 +9,11 @@ import VentanaCuenta from "./VentanaCuenta";
 import VentanaNotificaciones from "./VentanaNotificaciones";
 import { pedir } from "../api";
 
-// Encabezado de la galería y de las colecciones: título, campana de notificaciones y botón para subir
 function Encabezado({ sobretitulo, titulo, tituloMovil, usuario, ir, alSalir }) {
     const [nuevas, setNuevas] = useState([]);
     const [ventana, setVentana] = useState(null);
     const clave = "muralia_notificaciones_" + usuario.id;
 
-    // Notificaciones: imágenes de otros usuarios subidas después de la última vez que se limpiaron
     useEffect(() => {
         const marca = localStorage.getItem(clave) || "";
         pedir("/imagenes")
@@ -48,7 +46,6 @@ function Encabezado({ sobretitulo, titulo, tituloMovil, usuario, ir, alSalir }) 
                     </Boton>
                 </div>
             </header>
-
             <header className="flex items-center justify-between md:hidden">
                 <div className="flex items-center gap-2.5">
                     <LogoFlor size={26} clase="text-vino-oscuro" />

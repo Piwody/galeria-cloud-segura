@@ -1,5 +1,3 @@
-// Ventana emergente: fondo oscuro, caja blanca y X para cerrar.
-// Es un formulario: al enviarlo llama a alEnviar (si la ventana tiene uno).
 function Ventana({ titulo, alCerrar, alEnviar, ancho = "max-w-[380px]", children }) {
     function clicEnElFondo(evento) {
         if (evento.target === evento.currentTarget) {

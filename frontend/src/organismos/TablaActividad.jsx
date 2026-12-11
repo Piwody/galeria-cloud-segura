@@ -18,9 +18,7 @@ const ACCIONES = {
     acceso_denegado: "Acceso denegado",
 };
 
-// Últimos movimientos del registro de auditoría de la API
 function TablaActividad({ actividad, usuarios, cargando }) {
-    // Busca el usuario de cada registro; si ya no existe se muestra "Usuario eliminado"
     function usuarioDe(registro) {
         const usuario = usuarios.find((u) => u.id === registro.usuario_id);
         return usuario || { id: 0, nombre: "Usuario eliminado" };

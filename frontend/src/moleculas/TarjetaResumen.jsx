@@ -1,4 +1,3 @@
-// Tarjeta con un número grande (total de usuarios, activos, etc.)
 function TarjetaResumen({ icono, numero, texto, azul }) {
     const Icono = icono;
     return (

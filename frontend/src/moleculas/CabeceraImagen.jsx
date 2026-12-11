@@ -3,7 +3,6 @@ import Insignia from "../atoms/Insignia";
 import Skeleton from "../atoms/Skeleton";
 import BotonMeGusta from "./BotonMeGusta";
 
-// Categoría, visibilidad, título, descripción, me gusta y vistas
 function CabeceraImagen({ imagen, error, alCambiar }) {
     if (error) {
         return (

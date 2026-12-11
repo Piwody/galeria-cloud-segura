@@ -1,10 +1,9 @@
 import { LuHeart } from "react-icons/lu";
 import { pedir } from "../api";
 
-// Corazón de me gusta: cambia al instante y luego confirma con la API
 function BotonMeGusta({ imagen, alCambiar, conTexto, soloIcono }) {
     function cambiar(evento) {
-        evento.stopPropagation(); // para que no se abra la tarjeta
+        evento.stopPropagation();
         const antes = imagen;
         const leGusta = !imagen.le_gusta;
         alCambiar({ ...imagen, le_gusta: leGusta, me_gusta: imagen.me_gusta + (leGusta ? 1 : -1) });

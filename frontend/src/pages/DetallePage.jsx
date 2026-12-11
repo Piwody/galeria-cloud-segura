@@ -10,7 +10,6 @@ import VentanaCompartir from "../organismos/VentanaCompartir";
 import VisorImagen from "../organismos/VisorImagen";
 import { SIN_CONEXION, pedir, textoDelError } from "../api";
 
-// La vista se cuenta solo la primera vez que se abre la imagen en esta pestaña
 function debeContarVista(id) {
     const vistas = JSON.parse(sessionStorage.getItem("muralia_vistas") || "[]");
     if (vistas.includes(id)) return false;
@@ -22,7 +21,7 @@ function DetallePage({ usuario, ir, imagenId }) {
     const [imagen, setImagen] = useState(null);
     const [error, setError] = useState("");
     const [delAutor, setDelAutor] = useState([]);
-    const [ventana, setVentana] = useState(null); // "compartir", "eliminar" o null
+    const [ventana, setVentana] = useState(null);
     const [errorEliminar, setErrorEliminar] = useState("");
     const [descargando, setDescargando] = useState(false);
 
@@ -51,7 +50,6 @@ function DetallePage({ usuario, ir, imagenId }) {
             .catch(() => setImagen(antes));
     }
 
-    // Baja el archivo desde S3 y lo descarga con su nombre
     function descargar() {
         setDescargando(true);
         fetch(imagen.url)
@@ -85,7 +83,6 @@ function DetallePage({ usuario, ir, imagenId }) {
                 </Boton>
                 <p className="text-xs font-bold">{"Vista como: " + usuario.rol}</p>
             </header>
-
             <div className="grid gap-5 md:gap-7 lg:grid-cols-[1.4fr_1fr]">
                 <VisorImagen
                     imagen={imagen}
@@ -113,7 +110,6 @@ function DetallePage({ usuario, ir, imagenId }) {
                     )}
                 </section>
             </div>
-
             {ventana === "compartir" && <VentanaCompartir imagen={imagen} alCerrar={() => setVentana(null)} />}
             {ventana === "eliminar" && (
                 <VentanaConfirmar

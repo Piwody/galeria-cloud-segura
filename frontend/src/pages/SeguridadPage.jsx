@@ -6,7 +6,6 @@ import TablaActividad from "../organismos/TablaActividad";
 import TablaRoles from "../organismos/TablaRoles";
 import { SIN_CONEXION, pedir, textoDelError } from "../api";
 
-// Solo para el administrador: resumen de cuentas, permisos por rol y registro de auditoría
 function SeguridadPage() {
     const [usuarios, setUsuarios] = useState([]);
     const [actividad, setActividad] = useState([]);

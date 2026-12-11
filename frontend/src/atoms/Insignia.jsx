@@ -5,7 +5,6 @@ const COLORES = {
     azul: "bg-azul-claro text-azul",
 };
 
-// Etiqueta redonda (categoría, rol, estado); punto agrega el circulito de color
 function Insignia({ color, punto, children }) {
     return (
         <span

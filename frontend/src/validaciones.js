@@ -1,5 +1,3 @@
-// Reglas de los formularios: registro de usuarios e imágenes
-
 export const PATRON_CONTRASENA = "(?=.*[A-ZÁÉÍÓÚÜÑ])(?=.*[0-9]).{12,}";
 
 export const REGLAS_CONTRASENA = [

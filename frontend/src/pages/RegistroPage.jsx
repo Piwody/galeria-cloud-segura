@@ -6,7 +6,6 @@ import ZonaSubida from "../organismos/ZonaSubida";
 import { SIN_CONEXION, enviar, pedir, subirAS3, textoDelError } from "../api";
 import { tamanoLegible, validarImagen } from "../validaciones";
 
-// Registrar una imagen nueva, o editarla si llega imagenId
 function RegistroPage({ usuario, ir, imagenId }) {
     const editando = Boolean(imagenId);
     const [categorias, setCategorias] = useState([]);
@@ -31,7 +30,7 @@ function RegistroPage({ usuario, ir, imagenId }) {
                 .then((res) => res.json())
                 .then((imagen) => {
                     if (imagen.usuario.id !== usuario.id) {
-                        ir("detalle", imagenId); // solo el autor puede editar
+                        ir("detalle", imagenId);
                         return;
                     }
                     setDatos({
@@ -95,7 +94,6 @@ function RegistroPage({ usuario, ir, imagenId }) {
             return;
         }
 
-        // Subida en 3 pasos: 1) la API firma un permiso, 2) el navegador sube el archivo a S3, 3) la API guarda los datos
         setEstado({ texto: "Preparando la subida a AWS S3", avance: "20%" });
         enviar("POST", "/imagenes/subida", {
             tipo: archivo.type,
@@ -131,7 +129,6 @@ function RegistroPage({ usuario, ir, imagenId }) {
     return (
         <>
             <EncabezadoRegistro editando={editando} ir={ir} />
-
             <form onSubmit={registrar} noValidate className="grid gap-5 md:grid-cols-[1.2fr_1fr] md:gap-6">
                 <ZonaSubida
                     editando={editando}
@@ -153,7 +150,6 @@ function RegistroPage({ usuario, ir, imagenId }) {
                     alCancelar={() => ir("galeria")}
                 />
             </form>
-
             {ventana && <VentanaNuevaCategoria alCreada={categoriaCreada} alCerrar={() => setVentana(false)} />}
         </>
     );

@@ -5,7 +5,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
-
 class Usuario(Base):
     __tablename__ = "usuarios"
 
@@ -19,7 +18,6 @@ class Usuario(Base):
 
     imagenes: Mapped[list["Imagen"]] = relationship(back_populates="usuario")
 
-
 class Categoria(Base):
     __tablename__ = "categorias"
 
@@ -28,7 +26,6 @@ class Categoria(Base):
     descripcion: Mapped[str] = mapped_column(Text, default="")
 
     imagenes: Mapped[list["Imagen"]] = relationship(back_populates="categoria")
-
 
 class Imagen(Base):
     __tablename__ = "imagenes"
@@ -51,27 +48,21 @@ class Imagen(Base):
     me_gusta: Mapped[list["MeGusta"]] = relationship(cascade="all, delete-orphan")
     favoritos: Mapped[list["Favorito"]] = relationship(cascade="all, delete-orphan")
 
-
 class MeGusta(Base):
-    """Un usuario le dio me gusta a una imagen."""
     __tablename__ = "me_gusta"
 
     usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id", ondelete="CASCADE"), primary_key=True)
     imagen_id: Mapped[int] = mapped_column(ForeignKey("imagenes.id", ondelete="CASCADE"), primary_key=True)
     fecha: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
-
 class Favorito(Base):
-    """Un usuario guardó una imagen en sus favoritos."""
     __tablename__ = "favoritos"
 
     usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id", ondelete="CASCADE"), primary_key=True)
     imagen_id: Mapped[int] = mapped_column(ForeignKey("imagenes.id", ondelete="CASCADE"), primary_key=True)
     fecha: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
-
 class RegistroAuditoria(Base):
-    """Bitácora de acciones críticas (CS-12). La API solo permite agregar y consultar, nunca editar ni borrar."""
     __tablename__ = "registro_auditoria"
 
     id: Mapped[int] = mapped_column(primary_key=True)

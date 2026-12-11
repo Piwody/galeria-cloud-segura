@@ -29,7 +29,6 @@ USUARIOS = [
     ("Andrés Vega", "andres.vega@muralia.com", "Usuario", "Suspendido"),
 ]
 
-# título, archivo de ejemplo, categoría, correo del responsable, visibilidad, descripción
 IMAGENES = [
     ("Atardecer en la costa", "imagen-1.svg", "Naturaleza", "gabriel.teran@muralia.com", "Privada",
      "Fotografía tomada en la playa de Montañita durante la puesta de sol. Tonos cálidos y siluetas de montañas al fondo."),
@@ -47,7 +46,6 @@ IMAGENES = [
 ]
 
 CARPETA_EJEMPLOS = CARPETA_BACKEND / "ejemplos"
-
 
 def cargar_datos_iniciales(sesion: Session):
     if sesion.scalar(select(Usuario).limit(1)) is not None:

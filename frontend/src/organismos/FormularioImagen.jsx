@@ -6,7 +6,6 @@ import SelectorVisibilidad from "../moleculas/SelectorVisibilidad";
 const CAJA =
     "w-full rounded-xl border border-linea bg-white px-3.5 outline-none placeholder:text-gris focus:border-2 focus:border-dorado";
 
-// Paso 2: título, categoría, descripción y visibilidad
 function FormularioImagen({
     datos,
     cambiarDato,
@@ -79,7 +78,6 @@ function FormularioImagen({
             <p role="alert" className={"text-[13px] " + (mensaje.exito ? "text-green-700" : "text-red-700")}>
                 {mensaje.texto}
             </p>
-
             <div className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-2 gap-3 border-t border-linea bg-white p-4 md:static md:mt-auto md:border-0 md:p-0">
                 <Boton color="blanco" onClick={alCancelar}>
                     Cancelar

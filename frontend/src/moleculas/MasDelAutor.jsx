@@ -1,4 +1,3 @@
-// Miniaturas de otras imágenes del mismo autor
 function MasDelAutor({ autor, imagenes, ir }) {
     if (imagenes.length === 0) {
         return null;

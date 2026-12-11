@@ -1,6 +1,5 @@
 import { LuBookmark, LuHeart, LuLayoutGrid, LuPlus, LuSearch } from "react-icons/lu";
 
-// Barra de abajo que se ve solo en el celular
 const PESTANAS = [
     { pagina: "galeria", texto: "Galería", icono: LuLayoutGrid },
     { pagina: "buscar", texto: "Buscar", icono: LuSearch },

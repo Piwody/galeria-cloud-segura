@@ -8,9 +8,7 @@ from app.schemas import UsuarioActualizar, UsuarioCrear, UsuarioRespuesta
 from app.services import auditoria
 from app.services import usuarios as servicio
 
-# Toda la gestión de usuarios es solo para Administradores (H-02, RS-06)
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
-
 
 @router.post("", response_model=UsuarioRespuesta, status_code=201)
 def registrar_usuario(datos: UsuarioCrear, request: Request, sesion: Session = Depends(obtener_sesion),
@@ -19,17 +17,14 @@ def registrar_usuario(datos: UsuarioCrear, request: Request, sesion: Session = D
     auditoria.registrar(sesion, "usuario_creado", admin.id, request, f"{nuevo.usuario} con rol {nuevo.rol}")
     return servicio.a_respuesta(nuevo)
 
-
 @router.get("", response_model=list[UsuarioRespuesta])
 def consultar_usuarios(sesion: Session = Depends(obtener_sesion), _: Usuario = Depends(solo_administrador)):
     return [servicio.a_respuesta(u) for u in servicio.listar(sesion)]
-
 
 @router.get("/{usuario_id}", response_model=UsuarioRespuesta)
 def consultar_usuario(usuario_id: int, sesion: Session = Depends(obtener_sesion),
                       _: Usuario = Depends(solo_administrador)):
     return servicio.a_respuesta(servicio.buscar(sesion, usuario_id))
-
 
 @router.put("/{usuario_id}", response_model=UsuarioRespuesta)
 def actualizar_usuario(usuario_id: int, datos: UsuarioActualizar, request: Request,
@@ -47,7 +42,6 @@ def actualizar_usuario(usuario_id: int, datos: UsuarioActualizar, request: Reque
         auditoria.registrar(sesion, "cambio_estado", admin.id, request,
                             f"{usuario.usuario}: {estado_antes} -> {usuario.estado}")
     return servicio.a_respuesta(usuario)
-
 
 @router.delete("/{usuario_id}", status_code=204)
 def eliminar_usuario(usuario_id: int, request: Request, sesion: Session = Depends(obtener_sesion),

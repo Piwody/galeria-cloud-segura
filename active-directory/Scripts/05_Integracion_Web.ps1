@@ -1,8 +1,3 @@
-# Proyecto Integrador - Fase 4
-# Galeria Cloud Segura
-# Autores: Gabriel Teran y Joaquin Carranza
-# Script 05: Integracion de aplicacion web
-
 $ErrorActionPreference = "Stop"
 
 $ruta = "C:\AccesoMuralia"
@@ -18,13 +13,9 @@ Clear-Host
 Write-Host "=== GALERIA CLOUD SEGURA ===" -ForegroundColor Cyan
 Write-Host "Integracion de aplicacion web Muralia"
 
-# Crear carpeta
-
 New-Item -Path $ruta -ItemType Directory -Force | Out-Null
 
 Write-Host "[OK] Carpeta creada" -ForegroundColor Green
-
-# Configurar permisos NTFS
 
 icacls $ruta /inheritance:r
 
@@ -40,8 +31,6 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host "[OK] Permisos NTFS configurados" -ForegroundColor Green
 
-# Crear acceso directo web
-
 $contenido = @"
 [InternetShortcut]
 URL=$url
@@ -51,8 +40,6 @@ Set-Content -Path "$ruta\Muralia.url" -Value $contenido -Encoding ASCII
 
 Write-Host "[OK] Acceso directo creado" -ForegroundColor Green
 
-# Compartir carpeta
-
 if (-not (Get-SmbShare -Name $recurso -ErrorAction SilentlyContinue)) {
 
     New-SmbShare -Name $recurso -Path $ruta -FullAccess $control -ReadAccess $lectura -FolderEnumerationMode AccessBased | Out-Null
@@ -61,8 +48,6 @@ if (-not (Get-SmbShare -Name $recurso -ErrorAction SilentlyContinue)) {
 else {
     Write-Host "El recurso ya existe. Revisar sus permisos."
 }
-
-# Verificacion
 
 Write-Host "`n=== RECURSO COMPARTIDO ===" -ForegroundColor Cyan
 

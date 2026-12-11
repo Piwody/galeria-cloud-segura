@@ -1,7 +1,6 @@
 import Boton from "../atoms/Boton";
 import Ventana from "../moleculas/Ventana";
 
-// Opciones de un usuario en el celular (los tres puntos)
 function VentanaOpciones({ elegido, alAbrir, alCerrar }) {
     return (
         <Ventana titulo={elegido.nombre} alCerrar={alCerrar}>

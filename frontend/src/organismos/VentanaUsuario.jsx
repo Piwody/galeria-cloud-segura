@@ -6,8 +6,6 @@ import { PATRON_CONTRASENA } from "../validaciones";
 
 const SELECT = "h-12 w-full rounded-xl border border-linea bg-white px-3.5";
 
-// Crear un usuario (elegido = null) o editar uno que ya existe.
-// El navegador revisa los campos required y pattern antes de enviar.
 function VentanaUsuario({ elegido, aviso, alGuardar, alCerrar }) {
     const editando = elegido !== null;
     const [datos, setDatos] = useState(

@@ -7,9 +7,7 @@ from app.models import Usuario
 from app.schemas import RegistroAuditoriaRespuesta
 from app.services import auditoria as servicio
 
-# Solo lectura: no hay rutas para editar ni borrar entradas del registro
 router = APIRouter(prefix="/auditoria", tags=["Auditoría"])
-
 
 @router.get("", response_model=list[RegistroAuditoriaRespuesta])
 def consultar_registro(limite: int = 200, sesion: Session = Depends(obtener_sesion),

@@ -7,12 +7,10 @@ import MenuOrden from "./MenuOrden";
 import PanelFiltros from "./PanelFiltros";
 import { FILTROS_VACIOS, cantidadDeFiltros } from "../filtros";
 
-// Buscador, botón de filtros y menú de orden de la galería
 function Herramientas({ busqueda, setBusqueda, filtros, setFiltros, orden, setOrden, imagenes, resultados }) {
-    const [panel, setPanel] = useState(null); // "filtros", "orden" o null
+    const [panel, setPanel] = useState(null);
     const cantidad = cantidadDeFiltros(filtros);
 
-    // El mismo botón abre y cierra el panel
     function abrir(nombre) {
         setPanel(panel === nombre ? null : nombre);
     }

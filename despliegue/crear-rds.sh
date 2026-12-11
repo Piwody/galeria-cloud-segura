@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Crea la base de datos compartida de Muralia en Amazon RDS (PostgreSQL) con autenticación IAM.
-# Se corre una sola vez en AWS CloudShell con la cuenta dueña del proyecto.
 set -e
 export AWS_PAGER=""
 REGION=us-east-1

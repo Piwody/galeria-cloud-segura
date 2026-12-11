@@ -2,7 +2,6 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// CSP solo en la versión de producción (npm run build)
 function politicaDeSeguridad(apiUrl) {
     const csp = [
         "default-src 'self'",

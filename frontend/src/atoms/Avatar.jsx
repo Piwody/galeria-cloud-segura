@@ -2,7 +2,6 @@ import { iniciales } from "../api";
 
 const COLORES = ["bg-vino", "bg-vino-oscuro", "bg-azul"];
 
-// tamano: clases de alto, ancho y letra (por defecto 40 px)
 function Avatar({ usuario, tamano = "h-10 w-10" }) {
     return (
         <span

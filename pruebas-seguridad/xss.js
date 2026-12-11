@@ -1,6 +1,3 @@
-// PS-09: abre el detalle de una imagen como laura.andrade y comprueba que el XSS guardado no se ejecuta
-// y que la CSP bloquea scripts en línea. Uso: node pruebas-seguridad/xss.js [texto del título] [captura.png]
-// (la app es una sola página: se abre la tarjeta cuyo título tenga ese texto; sin texto, la primera)
 const { chromium } = require("playwright");
 
 (async () => {
@@ -24,7 +21,7 @@ const { chromium } = require("playwright");
     const r = await pagina.evaluate(async () => {
         const h1 = document.querySelector("h1");
         const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
-        // Segunda capa: se intenta ejecutar un script en línea inyectado en el DOM
+
         window.__ejecutado = false;
         const violacion = new Promise((ok) => {
             document.addEventListener("securitypolicyviolation", (e) => ok(e.violatedDirective), { once: true });

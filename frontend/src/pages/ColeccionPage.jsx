@@ -3,7 +3,6 @@ import Encabezado from "../organismos/Encabezado";
 import Mosaico from "../organismos/Mosaico";
 import { SIN_CONEXION, pedir, textoDelError } from "../api";
 
-// Las tres colecciones usan la misma página; cambia el título, la ruta de la API y el mensaje si está vacía
 const COLECCIONES = {
     "mis-imagenes": {
         sobretitulo: "Tu colección",
@@ -47,7 +46,6 @@ function ColeccionPage({ tipo, usuario, ir, alSalir }) {
     }, []);
 
     function actualizarImagen(cambiada) {
-        // En Favoritos, si le quitas el me gusta, la imagen sale de la lista
         if (tipo === "favoritos" && !cambiada.le_gusta) {
             setImagenes(imagenes.filter((imagen) => imagen.id !== cambiada.id));
             return;

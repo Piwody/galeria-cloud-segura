@@ -11,10 +11,8 @@ from app.services import usuarios as servicio
 
 router = APIRouter(prefix="/auth", tags=["Inicio de sesión"])
 
-
 @router.post("/registro", response_model=UsuarioRespuesta, status_code=201)
 def registrar_cuenta(datos: RegistroUsuario, request: Request, sesion: Session = Depends(obtener_sesion)):
-    # Se guarda "Nombre Apellido" para que las iniciales salgan de cada uno (ej. Gabriel Terán -> GT)
     nombre = f"{datos.nombre.capitalize()} {datos.apellido.capitalize()}"
     cuenta = datos.model_dump(exclude={"nombre", "apellido"})
     nuevo = UsuarioCrear(**cuenta, nombre=nombre, rol="Usuario", estado="Activo")
@@ -22,13 +20,11 @@ def registrar_cuenta(datos: RegistroUsuario, request: Request, sesion: Session =
     auditoria.registrar(sesion, "registro_cuenta", creado.id, request, creado.usuario)
     return servicio.a_respuesta(creado)
 
-
 @router.post("/login", response_model=SesionIniciada)
 def iniciar_sesion(datos: InicioSesion, request: Request, sesion: Session = Depends(obtener_sesion)):
     usuario = servicio.iniciar_sesion(sesion, datos, request)
     token, expira = crear_token(usuario.id)
     return SesionIniciada(**servicio.a_respuesta(usuario).model_dump(), token=token, expira=expira)
-
 
 @router.get("/yo", response_model=UsuarioRespuesta)
 def quien_soy(usuario: Usuario = Depends(usuario_actual)):

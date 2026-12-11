@@ -1,4 +1,3 @@
-// Sobretítulo en mayúsculas y título grande de cada página
 function Titulo({ sobretitulo, texto, descripcion }) {
     return (
         <div>

@@ -4,7 +4,6 @@ import CampoTexto from "../moleculas/CampoTexto";
 import Ventana from "../moleculas/Ventana";
 import { SIN_CONEXION, enviar, textoDelError } from "../api";
 
-// Solo para el administrador: crea una categoría y avisa a la página con alCreada
 function VentanaNuevaCategoria({ alCreada, alCerrar }) {
     const [nombre, setNombre] = useState("");
     const [descripcion, setDescripcion] = useState("");

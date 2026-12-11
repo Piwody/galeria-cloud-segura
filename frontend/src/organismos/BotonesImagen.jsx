@@ -3,7 +3,6 @@ import Boton from "../atoms/Boton";
 import BotonIcono from "../atoms/BotonIcono";
 import BotonGuardar from "../moleculas/BotonGuardar";
 
-// Descargar, compartir y guardar; editar y eliminar solo los ve el autor
 function BotonesImagen({ imagen, esAutor, descargando, alDescargar, alCompartir, alGuardar, alEditar, alEliminar }) {
     return (
         <div className="flex flex-col gap-3">

@@ -1,7 +1,6 @@
 import TarjetaImagen from "../moleculas/TarjetaImagen";
 import TarjetaSkeleton from "../moleculas/TarjetaSkeleton";
 
-// Tres alturas que se van turnando para que parezca un mosaico tipo Pinterest
 const ALTURAS = ["h-[340px]", "h-[270px]", "h-[210px]"];
 
 function Mosaico({ imagenes, cargando, ir, alCambiar }) {

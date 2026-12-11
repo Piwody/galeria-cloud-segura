@@ -10,7 +10,6 @@ const PESTANAS = [
     { estado: "Suspendido", texto: "Suspendidos" },
 ];
 
-// Lista de usuarios del celular: buscador, pestañas por estado y tarjetas
 function ListaUsuariosMovil({
     usuarios,
     total,

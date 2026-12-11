@@ -1,7 +1,6 @@
 import Boton from "../atoms/Boton";
 import Ventana from "./Ventana";
 
-// Pregunta "¿Seguro?" antes de eliminar o suspender
 function VentanaConfirmar({ titulo, texto, error, textoBoton, alConfirmar, alCerrar }) {
     return (
         <Ventana titulo={titulo} alCerrar={alCerrar} alEnviar={alConfirmar}>

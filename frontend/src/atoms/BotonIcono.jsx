@@ -1,4 +1,3 @@
-// Botón cuadrado solo con un ícono
 function BotonIcono({ titulo, onClick, tamano = "h-11 w-11", clase = "", children }) {
     return (
         <button

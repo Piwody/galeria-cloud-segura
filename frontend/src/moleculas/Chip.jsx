@@ -1,4 +1,3 @@
-// Botón redondo para elegir una opción (categorías, filtros, pestañas)
 function Chip({ activo, onClick, children }) {
     return (
         <button

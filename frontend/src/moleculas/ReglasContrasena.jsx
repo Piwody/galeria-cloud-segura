@@ -1,6 +1,5 @@
 import { REGLAS_CONTRASENA } from "../validaciones";
 
-// Lista de requisitos de la contraseña: se ponen en verde cuando se cumplen
 function ReglasContrasena({ contrasena }) {
     return (
         <ul className="flex flex-col gap-0.5 text-xs">

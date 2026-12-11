@@ -5,7 +5,6 @@ import FilaUsuario from "../moleculas/FilaUsuario";
 const COLUMNAS = ["Usuario", "Rol", "Estado", "Imágenes", "Acciones"];
 const SELECT = "h-[46px] rounded-xl border border-linea bg-white px-5 font-bold text-vino-oscuro";
 
-// Tabla de usuarios de la computadora, con buscador y filtros arriba
 function TablaUsuarios({
     usuarios,
     total,

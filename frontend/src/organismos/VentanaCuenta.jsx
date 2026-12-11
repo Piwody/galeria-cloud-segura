@@ -1,7 +1,6 @@
 import Boton from "../atoms/Boton";
 import Ventana from "../moleculas/Ventana";
 
-// Menú de la cuenta en el celular (se abre tocando el avatar)
 function VentanaCuenta({ usuario, ir, alSalir, alCerrar }) {
     const esAdmin = usuario.rol === "Administrador";
 

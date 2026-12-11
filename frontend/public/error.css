@@ -1,5 +1,3 @@
-/* Documento de error del sitio web estático en S3 (se muestra cuando una ruta no existe) */
-/* Copia de la paleta UIDE (public/ no pasa por Vite, por eso no puede importar src/paleta.css) */
 :root {
     --uide-vino: #910048;
     --uide-vino-oscuro: #6e0037;
@@ -13,7 +11,6 @@
     --uide-texto: #1a1a1a;
     --uide-rojo: #d93b3b;
 
-    /* Los mismos colores en números, para usarlos con transparencia: rgba(var(--uide-vino-rgb), 0.5) */
     --uide-vino-rgb: 145, 0, 72;
     --uide-vino-oscuro-rgb: 110, 0, 55;
     --uide-azul-rgb: 0, 45, 114;

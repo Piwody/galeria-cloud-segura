@@ -2,7 +2,6 @@ import { fechaCorta, hora } from "../api";
 
 const TITULO = "mb-2.5 text-[11px] font-bold tracking-[1.3px] text-gris uppercase";
 
-// Tabla de datos en la computadora y tres tarjetitas en el celular
 function DatosImagen({ imagen }) {
     const datos = [
         { nombre: "Categoría", valor: imagen.categoria.nombre },

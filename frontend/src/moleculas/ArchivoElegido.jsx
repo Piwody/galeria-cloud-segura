@@ -1,6 +1,5 @@
 import { LuX } from "react-icons/lu";
 
-// Miniatura del archivo elegido, su tamaño y la barra de avance de la subida
 function ArchivoElegido({ vista, estado, editando, enviando, alQuitar }) {
     return (
         <div className="flex items-center gap-3.5 rounded-2xl border border-linea bg-white p-3">

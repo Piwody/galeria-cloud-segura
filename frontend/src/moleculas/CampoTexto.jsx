@@ -1,4 +1,3 @@
-// Etiqueta + caja de texto (con un ícono opcional a la izquierda)
 function CampoTexto({
     id,
     etiqueta,

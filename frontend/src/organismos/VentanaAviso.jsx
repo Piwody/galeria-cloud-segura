@@ -4,7 +4,6 @@ import Boton from "../atoms/Boton";
 import CampoTexto from "../moleculas/CampoTexto";
 import Ventana from "../moleculas/Ventana";
 
-// "Recuperar contraseña" y "Solicitar acceso": por ahora solo muestran el formulario
 function VentanaAviso({ tipo, alCerrar }) {
     const recuperar = tipo === "recuperar";
     const [nombre, setNombre] = useState("");

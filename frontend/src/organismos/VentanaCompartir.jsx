@@ -2,12 +2,10 @@ import { useState } from "react";
 import Boton from "../atoms/Boton";
 import Ventana from "../moleculas/Ventana";
 
-// Muestra el enlace de la imagen en S3 para copiarlo
 function VentanaCompartir({ imagen, alCerrar }) {
     const [copiado, setCopiado] = useState(false);
 
     function copiar() {
-        // El portapapeles solo funciona en https; en http se copia a mano
         if (navigator.clipboard) {
             navigator.clipboard.writeText(imagen.url).then(() => setCopiado(true));
         }

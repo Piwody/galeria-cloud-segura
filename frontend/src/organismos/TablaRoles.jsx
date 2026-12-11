@@ -19,7 +19,6 @@ const ROLES = [
     { rol: "Usuario", color: "gris", permisos: [true, false, false, false], resumen: "Ver, descargar y guardar" },
 ];
 
-// Qué puede hacer cada rol: tabla en la computadora y lista en el celular
 function TablaRoles() {
     return (
         <section className="overflow-hidden md:rounded-[20px] md:border md:border-linea md:bg-white">

@@ -1,6 +1,5 @@
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
-// Ruta "Galería > Subir imagen" y título de la página de registro
 function EncabezadoRegistro({ editando, ir }) {
     return (
         <>

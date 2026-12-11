@@ -15,7 +15,7 @@ function LoginPage({ alIngresar }) {
     const [registro, setRegistro] = useState(REGISTRO_VACIO);
     const [mensajeRegistro, setMensajeRegistro] = useState("");
     const [registrando, setRegistrando] = useState(false);
-    const [ventana, setVentana] = useState(null); // "registro", "recuperar", "solicitar" o null
+    const [ventana, setVentana] = useState(null);
 
     function ingresar() {
         if (login.correo.trim().length < 3 || login.contrasena === "") {
@@ -43,10 +43,10 @@ function LoginPage({ alIngresar }) {
     function cambiarRegistro(campo, valor) {
         let limpio = valor;
         if (campo === "nombre" || campo === "apellido") {
-            limpio = valor.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, ""); // solo letras
+            limpio = valor.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, "");
         }
         if (campo === "usuario") {
-            limpio = valor.replace(/[\s@]/g, ""); // sin espacios ni @
+            limpio = valor.replace(/[\s@]/g, "");
         }
         setRegistro({ ...registro, [campo]: limpio });
     }
@@ -92,7 +92,6 @@ function LoginPage({ alIngresar }) {
                     alAbrir={setVentana}
                 />
             </section>
-
             {ventana === "registro" && (
                 <VentanaRegistro
                     registro={registro}

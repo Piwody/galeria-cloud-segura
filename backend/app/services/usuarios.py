@@ -8,7 +8,6 @@ from app.seguridad import (cifrar_contrasena, limpiar_fallos, necesita_migrar, r
                            segundos_de_bloqueo, verificar_contrasena)
 from app.services import auditoria
 
-
 def a_respuesta(usuario: Usuario) -> UsuarioRespuesta:
     return UsuarioRespuesta(
         id=usuario.id,
@@ -20,29 +19,24 @@ def a_respuesta(usuario: Usuario) -> UsuarioRespuesta:
         total_imagenes=len(usuario.imagenes),
     )
 
-
 def buscar(sesion: Session, usuario_id: int) -> Usuario:
     usuario = sesion.get(Usuario, usuario_id)
     if usuario is None:
         raise HTTPException(404, "El usuario no existe")
     return usuario
 
-
 def revisar_correo(sesion: Session, correo: str, id_actual: int | None = None):
     otro = sesion.scalar(select(Usuario).where(Usuario.correo == correo))
     if otro is not None and otro.id != id_actual:
         raise HTTPException(409, "Ya existe una cuenta registrada con ese correo")
-
 
 def revisar_usuario(sesion: Session, nombre_usuario: str, id_actual: int | None = None):
     otro = sesion.scalar(select(Usuario).where(Usuario.usuario == nombre_usuario))
     if otro is not None and otro.id != id_actual:
         raise HTTPException(409, "Ese nombre de usuario ya está en uso")
 
-
 def listar(sesion: Session) -> list[Usuario]:
     return list(sesion.scalars(select(Usuario).order_by(Usuario.id)))
-
 
 def crear(sesion: Session, datos: UsuarioCrear) -> Usuario:
     correo = datos.correo.lower()
@@ -61,7 +55,6 @@ def crear(sesion: Session, datos: UsuarioCrear) -> Usuario:
     sesion.commit()
     sesion.refresh(usuario)
     return usuario
-
 
 def actualizar(sesion: Session, usuario_id: int, datos: UsuarioActualizar) -> Usuario:
     usuario = buscar(sesion, usuario_id)
@@ -85,14 +78,12 @@ def actualizar(sesion: Session, usuario_id: int, datos: UsuarioActualizar) -> Us
     sesion.refresh(usuario)
     return usuario
 
-
 def eliminar(sesion: Session, usuario_id: int):
     usuario = buscar(sesion, usuario_id)
     if usuario.imagenes:
         raise HTTPException(409, "No se puede eliminar: el usuario tiene imágenes registradas")
     sesion.delete(usuario)
     sesion.commit()
-
 
 def iniciar_sesion(sesion: Session, datos: InicioSesion, request: Request | None = None) -> Usuario:
     identificador = datos.identificador.strip().lower()
@@ -118,7 +109,6 @@ def iniciar_sesion(sesion: Session, datos: InicioSesion, request: Request | None
                             resultado="denegado")
         raise HTTPException(403, f"Tu cuenta está {usuario.estado.lower()[:-1]}a. Habla con un administrador")
     limpiar_fallos(identificador)
-    # Migración a Argon2id (H-05): el hash viejo se reemplaza en el primer login correcto
     if necesita_migrar(usuario.contrasena):
         usuario.contrasena = cifrar_contrasena(datos.contrasena)
         sesion.commit()

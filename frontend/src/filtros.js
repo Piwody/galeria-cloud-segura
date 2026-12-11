@@ -1,5 +1,3 @@
-// Ayudas de la galería: ordenar, autores y cuántos filtros hay activos
-
 export const ORDENES = [
     { clave: "recientes", texto: "Más recientes" },
     { clave: "antiguas", texto: "Más antiguas" },

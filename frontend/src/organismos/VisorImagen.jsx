@@ -5,7 +5,6 @@ import BotonGuardar from "../moleculas/BotonGuardar";
 import BotonMeGusta from "../moleculas/BotonMeGusta";
 import MasDelAutor from "../moleculas/MasDelAutor";
 
-// La imagen grande; en el celular lleva encima los botones de volver, me gusta, compartir y guardar
 function VisorImagen({ imagen, delAutor, ir, alCambiar, alGuardar, alCompartir }) {
     return (
         <section className="flex flex-col gap-4">

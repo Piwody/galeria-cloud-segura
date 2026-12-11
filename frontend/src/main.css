@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Paleta institucional UIDE y fuentes de Muralia */
 @theme {
     --color-vino: #910048;
     --color-vino-oscuro: #6e0037;

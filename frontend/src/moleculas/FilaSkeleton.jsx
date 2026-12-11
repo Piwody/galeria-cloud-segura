@@ -1,6 +1,5 @@
 import Skeleton from "../atoms/Skeleton";
 
-// Fila gris de la tabla de usuarios mientras carga
 function FilaSkeleton() {
     return (
         <tr className="border-t border-linea">
