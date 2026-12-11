@@ -7,12 +7,15 @@ Tecnología elegida: **React** (con Vite). El frontend del Avance 2/3 (HTML, CSS
 | Antes (Avance 3) | Ahora (Avance 4) |
 |---|---|
 | Un `index.html` + `script.js` por pantalla, con `document.createElement` | Un componente de React por pantalla (`frontend/src/pages/`) |
-| `api.js` y `coleccion.js` sueltos | `frontend/src/servicios/api.js` (fetch, sesión) y `useNotificaciones.js` |
+| `api.js` y `coleccion.js` sueltos | `frontend/src/servicios/api.js` (sesión, token y ayudas pequeñas), `validaciones.js` y `filtros.js` |
 | Se abría con Live Server | `npm run dev` para editar y `npm run build` para la versión de producción |
 | Se subía la carpeta del proyecto a S3 | Se sube la carpeta `frontend/dist` |
 
 - Se mantienen los mismos `style.css` del Avance 2 (cada pantalla importa el suyo en `estilos.css`) y los mismos íconos (`frontend/public/`).
-- Los componentes siguen la organización vista en clase: `atoms`, `molecules` y `organism`.
+- Los componentes siguen la organización vista en clase: `atoms`, `molecules` y `organism`. Cada página guarda el estado con `useState` y se lo pasa a sus componentes por props (datos y funciones como `setBusqueda` o `alGuardar`).
+- **Pedidos a la API con `fetch` directo:** cada página llama a `fetch(API_URL + ruta)` dentro de `useEffect` (o en la función del botón) con `.then(res => ...)`, `.then(data => ...)`, `.catch(...)` y `.finally(() => setCargando(false))`. Ya no existe la función `llamarApi`. `api.js` solo tiene `API_URL`, la sesión (`usuarioActual`, `guardarSesion`, `cerrarSesion`, `token()`), `revisarRespuesta` (si la API responde 401 cierra la sesión y vuelve al inicio de sesión), `textoDelError` (lee el `detail` que manda la API) y ayudas como `iniciales` o `fechaCorta`.
+- **Notificaciones:** ya no existe `useNotificaciones.js`. La galería y las colecciones piden `GET /imagenes` con `useState` + `useEffect`, filtran con `imagenesNuevas(lista)` de `api.js`, y la galería tiene `limpiarNotificaciones()`.
+- Los paneles de Filtros y Orden se abren y cierran solo con `useState` (`panelAbierto`), sin `useRef` ni `addEventListener`. Las ventanas se cierran con la X o con un clic en el fondo.
 - El JSX usa `className` (lo que pide React), así ya no sale el aviso de `class` en la consola.
 - **Paleta UIDE:** los colores están en `frontend/src/paleta.css` como variables `--uide-*` (vino, azul, dorado, papel, línea, gris, texto). Los `style.css`, `comun.css` y los íconos del JSX usan esas variables en lugar de colores sueltos. `public/error.css` tiene su propia copia porque `public/` no pasa por Vite. El foco con teclado se marca en dorado.
 - **Tailwind CSS v4** (`frontend/src/tailwind.css`): solo tema y utilidades, sin preflight, para no cambiar el diseño del Avance 2. Los colores UIDE están disponibles como clases (`bg-vino`, `text-azul`, `bg-linea`…). Cada `estilos.css` importa, en orden: `paleta.css`, `style.css`, `comun.css` y `tailwind.css`.
@@ -27,10 +30,10 @@ Tecnología elegida: **React** (con Vite). El frontend del Avance 2/3 (HTML, CSS
 | Título, categoría y descripción de cada imagen | `molecules/TarjetaImagen.jsx` |
 | Filtrar por categoría | Chips de categorías: cada clic vuelve a pedir `GET /imagenes?categoria_id=` |
 | Buscador | Campo de búsqueda (título, descripción, autor y categoría) con `useState` |
-| Formulario de registro con validación | `pages/RegistroImagen.jsx` → función `validar()` antes de enviar |
+| Formulario de registro con validación | `pages/RegistroImagen.jsx` → función `validarImagen()` de `servicios/validaciones.js` antes de enviar |
 | Actualizar la galería después de registrar | Al registrar vuelve a la galería, que pide la lista de nuevo y muestra el aviso "Imagen registrada" |
 | Detalle dinámico | `pages/DetalleImagen.jsx` → `GET /imagenes/{id}` + "Más del autor" |
-| Estados de carga y errores de conexión | Mensajes "Cargando…", errores de la API y "No se pudo conectar con la API" en `servicios/api.js` |
+| Estados de carga y errores de conexión | Skeletons mientras carga, errores de la API (`detail`) y "No se pudo conectar con la API" en el `.catch` de cada `fetch` |
 | Seguridad de la sesión y permisos | Ver la sección "Seguridad incluida" |
 | CORS para el sitio de S3 | `backend/app/config.py` → `ORIGENES_PERMITIDOS` (acepta `s3-website` y `localhost`) |
 
@@ -40,7 +43,7 @@ Esta versión ya trae las correcciones de la Fase 4 de Seguridad, adaptadas a Re
 
 | Control | Backend | Frontend (React) |
 |---|---|---|
-| Sesión con token firmado (HMAC-SHA256, 8 horas) | `seguridad.py`, `autenticacion.py`: el usuario sale del token, no de `usuario_id` | `servicios/api.js` envía `Authorization: Bearer` y, si la API responde 401, cierra la sesión |
+| Sesión con token firmado (HMAC-SHA256, 8 horas) | `seguridad.py`, `autenticacion.py`: el usuario sale del token, no de `usuario_id` | cada `fetch` envía `Authorization: Bearer ` + `token()` y `revisarRespuesta` cierra la sesión si la API responde 401 |
 | Permisos en el servidor | Usuarios y categorías solo Administrador; subir imágenes solo Editor o Administrador | "Nueva categoría" solo aparece al Administrador |
 | Imágenes privadas | La API no se las entrega a otros usuarios | La galería ya no muestra privadas ajenas |
 | Contraseñas | Argon2id, mínimo 12 caracteres, bloqueo tras 5 intentos | Reglas de 12 caracteres en el registro y en Usuarios |
@@ -111,5 +114,5 @@ http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com
 | 1:00 – 2:00 | Galería: imágenes cargadas desde la API, chips de categoría, buscador, filtros y orden. Abrir F12 → Red y mostrar `GET /imagenes?categoria_id=…` respondido por `localhost:8000`. | Integrante 1 |
 | 2:00 – 3:00 | Registro: mostrar los mensajes de validación, registrar una imagen y ver que aparece en la galería. En Red: `POST /imagenes/subida`, subida a S3 y `POST /imagenes`. | Integrante 2 |
 | 3:00 – 3:45 | Detalle: descripción, categoría, datos, "Más del autor", me gusta y guardar. | Integrante 3 |
-| 3:45 – 4:30 | Explicación técnica en VS Code: carpetas `atoms`, `molecules`, `organism` y `pages`; `useState` para la búsqueda y los filtros; `useEffect` para pedir datos a la API; `servicios/api.js`; CORS en `config.py`; `npm run build` y la subida a S3. | Integrante 3 |
+| 3:45 – 4:30 | Explicación técnica en VS Code: carpetas `atoms`, `molecules`, `organism` y `pages`; `useState` para la búsqueda y los filtros; `useEffect` con `fetch` para pedir datos a la API; props que bajan de la página a los componentes; CORS en `config.py`; `npm run build` y la subida a S3. | Integrante 3 |
 | 4:30 – 5:00 | Aporte de cada integrante (una frase cada uno) y cierre. | Todos |
