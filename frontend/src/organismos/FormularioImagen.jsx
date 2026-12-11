@@ -1,7 +1,11 @@
-import { LuCheck, LuTag } from "react-icons/lu";
+import { LuCheck, LuGlobe, LuLock, LuTag } from "react-icons/lu";
 import Boton from "../atoms/Boton";
 import CampoTexto from "../moleculas/CampoTexto";
-import SelectorVisibilidad from "../moleculas/SelectorVisibilidad";
+
+const VISIBILIDADES = [
+    { valor: "Pública", icono: LuGlobe },
+    { valor: "Privada", icono: LuLock },
+];
 
 const CAJA =
     "w-full rounded-xl border border-linea bg-white px-3.5 outline-none placeholder:text-gris focus:border-2 focus:border-dorado";
@@ -74,7 +78,25 @@ function FormularioImagen({
                 ></textarea>
                 <p className="hidden text-xs text-gris md:block">{datos.descripcion.length + " / 500 caracteres"}</p>
             </div>
-            <SelectorVisibilidad valor={datos.visibilidad} alCambiar={(valor) => cambiarDato("visibilidad", valor)} />
+            <div className="flex flex-col gap-1.5">
+                <p className="text-[13px] font-bold">Visibilidad</p>
+                <div className="grid grid-cols-2 gap-1 rounded-xl border border-linea bg-white p-1">
+                    {VISIBILIDADES.map((opcion) => (
+                        <button
+                            key={opcion.valor}
+                            type="button"
+                            onClick={() => cambiarDato("visibilidad", opcion.valor)}
+                            className={
+                                "flex cursor-pointer items-center justify-center gap-2 rounded-[10px] py-2.5 text-[13px] font-bold " +
+                                (datos.visibilidad === opcion.valor ? "bg-vino-oscuro text-dorado-claro" : "text-gris")
+                            }
+                        >
+                            <opcion.icono size={16} />
+                            {opcion.valor}
+                        </button>
+                    ))}
+                </div>
+            </div>
             <p role="alert" className={"text-[13px] " + (mensaje.exito ? "text-green-700" : "text-red-700")}>
                 {mensaje.texto}
             </p>

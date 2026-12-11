@@ -2,7 +2,7 @@ import { LuLock, LuUser } from "react-icons/lu";
 import Boton from "../atoms/Boton";
 import CampoTexto from "../moleculas/CampoTexto";
 
-function FormularioLogin({ login, setLogin, mensaje, ingresando, alIngresar, alAbrir }) {
+function FormularioLogin({ login, setLogin, mensaje, ingresando, alIngresar, alRegistro }) {
     function enviar(evento) {
         evento.preventDefault();
         alIngresar();
@@ -32,24 +32,15 @@ function FormularioLogin({ login, setLogin, mensaje, ingresando, alIngresar, alA
                     valor={login.contrasena}
                     alCambiar={(valor) => setLogin({ ...login, contrasena: valor })}
                 />
-                <div className="flex items-center justify-between text-[13px]">
-                    <label className="flex cursor-pointer items-center gap-2">
-                        <input
-                            type="checkbox"
-                            checked={login.recordar}
-                            onChange={(e) => setLogin({ ...login, recordar: e.target.checked })}
-                            className="h-[18px] w-[18px] accent-vino"
-                        />
-                        Recordarme
-                    </label>
-                    <button
-                        type="button"
-                        onClick={() => alAbrir("recuperar")}
-                        className="cursor-pointer text-xs font-bold text-vino"
-                    >
-                        ¿Olvidaste tu contraseña?
-                    </button>
-                </div>
+                <label className="flex cursor-pointer items-center gap-2 text-[13px]">
+                    <input
+                        type="checkbox"
+                        checked={login.recordar}
+                        onChange={(e) => setLogin({ ...login, recordar: e.target.checked })}
+                        className="h-[18px] w-[18px] accent-vino"
+                    />
+                    Recordarme
+                </label>
                 <p
                     role="alert"
                     className={"min-h-5 text-[13px] " + (mensaje.exito ? "text-green-700" : "text-red-700")}
@@ -60,22 +51,9 @@ function FormularioLogin({ login, setLogin, mensaje, ingresando, alIngresar, alA
                     {ingresando ? "Ingresando…" : "Ingresar"}
                 </Boton>
             </form>
-            <Boton color="blanco" clase="mt-3 w-full" onClick={() => alAbrir("registro")}>
+            <Boton color="blanco" clase="mt-3 w-full" onClick={alRegistro}>
                 Registrar nuevo usuario
             </Boton>
-            <div className="mt-6 hidden items-center gap-3 text-gris md:flex">
-                <span className="h-px flex-1 bg-linea"></span>o<span className="h-px flex-1 bg-linea"></span>
-            </div>
-            <p className="mt-6 hidden text-center text-[13px] text-gris md:block">
-                ¿No tienes cuenta?{" "}
-                <button
-                    type="button"
-                    onClick={() => alAbrir("solicitar")}
-                    className="cursor-pointer font-bold text-vino"
-                >
-                    Solicitar acceso al administrador
-                </button>
-            </p>
         </div>
     );
 }

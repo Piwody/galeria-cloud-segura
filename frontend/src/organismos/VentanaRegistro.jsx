@@ -1,8 +1,8 @@
 import { LuLock, LuMail, LuUser } from "react-icons/lu";
 import Boton from "../atoms/Boton";
 import CampoTexto from "../moleculas/CampoTexto";
-import ReglasContrasena from "../moleculas/ReglasContrasena";
 import Ventana from "../moleculas/Ventana";
+import { REGLAS_CONTRASENA } from "../validaciones";
 
 function VentanaRegistro({ registro, alCambiar, mensaje, registrando, alRegistrar, alCerrar }) {
     return (
@@ -56,7 +56,16 @@ function VentanaRegistro({ registro, alCambiar, mensaje, registrando, alRegistra
                 valor={registro.contrasena}
                 alCambiar={(valor) => alCambiar("contrasena", valor)}
             >
-                <ReglasContrasena contrasena={registro.contrasena} />
+                <ul className="flex flex-col gap-0.5 text-xs">
+                    {REGLAS_CONTRASENA.map((regla) => (
+                        <li
+                            key={regla.clave}
+                            className={regla.cumple(registro.contrasena) ? "text-green-700" : "text-gris"}
+                        >
+                            {(regla.cumple(registro.contrasena) ? "✓ " : "• ") + regla.texto}
+                        </li>
+                    ))}
+                </ul>
             </CampoTexto>
             <p role="alert" className="text-[13px] text-red-700">
                 {mensaje}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import EncabezadoRegistro from "../organismos/EncabezadoRegistro";
+import { LuChevronLeft } from "react-icons/lu";
+import BotonIcono from "../atoms/BotonIcono";
 import FormularioImagen from "../organismos/FormularioImagen";
 import VentanaNuevaCategoria from "../organismos/VentanaNuevaCategoria";
 import ZonaSubida from "../organismos/ZonaSubida";
@@ -128,7 +129,19 @@ function RegistroPage({ usuario, ir, imagenId }) {
 
     return (
         <>
-            <EncabezadoRegistro editando={editando} ir={ir} />
+            <header className="flex items-center gap-3">
+                <BotonIcono titulo="Volver" onClick={() => ir("galeria")}>
+                    <LuChevronLeft size={18} />
+                </BotonIcono>
+                <div>
+                    <h1 className="font-titulo text-[28px] leading-tight md:text-4xl">
+                        {editando ? "Editar imagen" : "Registrar nueva imagen"}
+                    </h1>
+                    <p className="hidden text-gris md:block">
+                        Completa la información para publicar tu imagen en la galería.
+                    </p>
+                </div>
+            </header>
             <form onSubmit={registrar} noValidate className="grid gap-5 md:grid-cols-[1.2fr_1fr] md:gap-6">
                 <ZonaSubida
                     editando={editando}

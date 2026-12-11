@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
+import { LuDownload, LuPlus } from "react-icons/lu";
+import Boton from "../atoms/Boton";
 import VentanaConfirmar from "../moleculas/VentanaConfirmar";
-import EncabezadoUsuarios from "../organismos/EncabezadoUsuarios";
-import ListaUsuariosMovil from "../organismos/ListaUsuariosMovil";
 import ResumenUsuarios from "../organismos/ResumenUsuarios";
 import TablaUsuarios from "../organismos/TablaUsuarios";
-import VentanaFiltroRol from "../organismos/VentanaFiltroRol";
-import VentanaOpciones from "../organismos/VentanaOpciones";
 import VentanaUsuario from "../organismos/VentanaUsuario";
 import { SIN_CONEXION, enviar, pedir, textoDelError } from "../api";
 
@@ -64,6 +62,17 @@ function UsuariosPage() {
         enviarCambio("PUT", "/usuarios/" + elegido.id, cambios);
     }
 
+    function exportar() {
+        let csv = "Nombre,Correo,Rol,Estado,Imágenes\n";
+        usuarios.forEach((u) => {
+            csv = csv + u.nombre + "," + u.correo + "," + u.rol + "," + u.estado + "," + u.total_imagenes + "\n";
+        });
+        const enlace = document.createElement("a");
+        enlace.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+        enlace.download = "usuarios.csv";
+        enlace.click();
+    }
+
     const texto = busqueda.toLowerCase();
     const visibles = usuarios.filter((usuario) => {
         const coincideTexto = (usuario.nombre + " " + usuario.usuario + " " + usuario.correo)
@@ -77,7 +86,22 @@ function UsuariosPage() {
 
     return (
         <>
-            <EncabezadoUsuarios usuarios={usuarios} alNuevo={() => abrir("nuevo", null)} />
+            <header className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h1 className="font-titulo text-3xl leading-tight md:text-4xl">Gestión de usuarios</h1>
+                    <p className="mt-1 text-gris">Administra cuentas, roles y estados de acceso a la plataforma.</p>
+                </div>
+                <div className="flex gap-3">
+                    <Boton color="blanco" onClick={exportar}>
+                        <LuDownload size={18} />
+                        Exportar
+                    </Boton>
+                    <Boton onClick={() => abrir("nuevo", null)}>
+                        <LuPlus size={18} />
+                        Nuevo usuario
+                    </Boton>
+                </div>
+            </header>
             <ResumenUsuarios usuarios={usuarios} />
             <TablaUsuarios
                 usuarios={visibles}
@@ -88,17 +112,6 @@ function UsuariosPage() {
                 setBusqueda={setBusqueda}
                 filtroRol={filtroRol}
                 setFiltroRol={setFiltroRol}
-                filtroEstado={filtroEstado}
-                setFiltroEstado={setFiltroEstado}
-                alAbrir={abrir}
-            />
-            <ListaUsuariosMovil
-                usuarios={visibles}
-                total={usuarios.length}
-                cargando={cargando}
-                error={error}
-                busqueda={busqueda}
-                setBusqueda={setBusqueda}
                 filtroEstado={filtroEstado}
                 setFiltroEstado={setFiltroEstado}
                 alAbrir={abrir}
@@ -132,12 +145,6 @@ function UsuariosPage() {
                     alConfirmar={() => enviarCambio("DELETE", "/usuarios/" + elegido.id, {})}
                     alCerrar={() => setVentana(null)}
                 />
-            )}
-            {ventana === "opciones" && (
-                <VentanaOpciones elegido={elegido} alAbrir={abrir} alCerrar={() => setVentana(null)} />
-            )}
-            {ventana === "filtros" && (
-                <VentanaFiltroRol filtroRol={filtroRol} setFiltroRol={setFiltroRol} alCerrar={() => setVentana(null)} />
             )}
         </>
     );

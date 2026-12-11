@@ -1,7 +1,7 @@
 import { LuHeart } from "react-icons/lu";
 import { pedir } from "../api";
 
-function BotonMeGusta({ imagen, alCambiar, conTexto, soloIcono }) {
+function BotonMeGusta({ imagen, alCambiar, conTexto }) {
     function cambiar(evento) {
         evento.stopPropagation();
         const antes = imagen;
@@ -23,9 +23,6 @@ function BotonMeGusta({ imagen, alCambiar, conTexto, soloIcono }) {
     let clases =
         "inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs font-bold hover:bg-rojo/10 active:scale-110 ";
     clases = clases + (imagen.le_gusta ? "text-rojo" : "text-gris hover:text-rojo");
-    if (soloIcono) {
-        clases = clases + " h-11 w-11 justify-center rounded-xl border border-linea bg-white";
-    }
 
     return (
         <button
@@ -35,7 +32,7 @@ function BotonMeGusta({ imagen, alCambiar, conTexto, soloIcono }) {
             onClick={cambiar}
         >
             <LuHeart size={16} className={imagen.le_gusta ? "fill-current" : ""} />
-            {!soloIcono && <span>{imagen.me_gusta + (conTexto ? " me gusta" : "")}</span>}
+            <span>{imagen.me_gusta + (conTexto ? " me gusta" : "")}</span>
         </button>
     );
 }

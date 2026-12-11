@@ -58,7 +58,6 @@ function ColeccionPage({ tipo, usuario, ir, alSalir }) {
             <Encabezado
                 sobretitulo={coleccion.sobretitulo}
                 titulo={coleccion.titulo}
-                tituloMovil
                 usuario={usuario}
                 ir={ir}
                 alSalir={alSalir}

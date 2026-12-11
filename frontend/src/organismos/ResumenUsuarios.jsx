@@ -7,7 +7,7 @@ function ResumenUsuarios({ usuarios }) {
     const suspendidos = usuarios.filter((u) => u.estado === "Suspendido").length;
 
     return (
-        <section className="hidden gap-4 md:grid md:grid-cols-2 xl:grid-cols-4">
+        <section className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
             <TarjetaResumen icono={LuUsers} numero={usuarios.length} texto="Total de usuarios" />
             <TarjetaResumen icono={LuCheck} numero={activos} texto="Activos" />
             <TarjetaResumen icono={LuShieldCheck} numero={administradores} texto="Administradores" />

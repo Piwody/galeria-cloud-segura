@@ -1,12 +1,8 @@
 import { useEffect, useState } from "react";
 import { LuChevronLeft } from "react-icons/lu";
 import Boton from "../atoms/Boton";
-import AutorImagen from "../moleculas/AutorImagen";
-import CabeceraImagen from "../moleculas/CabeceraImagen";
-import DatosImagen from "../moleculas/DatosImagen";
 import VentanaConfirmar from "../moleculas/VentanaConfirmar";
-import BotonesImagen from "../organismos/BotonesImagen";
-import VentanaCompartir from "../organismos/VentanaCompartir";
+import DetalleImagen from "../organismos/DetalleImagen";
 import VisorImagen from "../organismos/VisorImagen";
 import { SIN_CONEXION, pedir, textoDelError } from "../api";
 
@@ -21,7 +17,7 @@ function DetallePage({ usuario, ir, imagenId }) {
     const [imagen, setImagen] = useState(null);
     const [error, setError] = useState("");
     const [delAutor, setDelAutor] = useState([]);
-    const [ventana, setVentana] = useState(null);
+    const [ventana, setVentana] = useState(false);
     const [errorEliminar, setErrorEliminar] = useState("");
     const [descargando, setDescargando] = useState(false);
 
@@ -84,41 +80,27 @@ function DetallePage({ usuario, ir, imagenId }) {
                 <p className="text-xs font-bold">{"Vista como: " + usuario.rol}</p>
             </header>
             <div className="grid gap-5 md:gap-7 lg:grid-cols-[1.4fr_1fr]">
-                <VisorImagen
+                <VisorImagen imagen={imagen} delAutor={delAutor} ir={ir} />
+                <DetalleImagen
                     imagen={imagen}
-                    delAutor={delAutor}
-                    ir={ir}
+                    error={error}
+                    esAutor={esAutor}
+                    descargando={descargando}
                     alCambiar={setImagen}
                     alGuardar={guardar}
-                    alCompartir={() => setVentana("compartir")}
+                    alDescargar={descargar}
+                    alEditar={() => ir("editar", imagen.id)}
+                    alEliminar={() => setVentana(true)}
                 />
-                <section className="flex flex-col gap-5 md:self-start md:rounded-[20px] md:border md:border-linea md:bg-white md:p-7">
-                    <CabeceraImagen imagen={imagen} error={error} alCambiar={setImagen} />
-                    {imagen && <DatosImagen imagen={imagen} />}
-                    {imagen && <AutorImagen imagen={imagen} />}
-                    {imagen && (
-                        <BotonesImagen
-                            imagen={imagen}
-                            esAutor={esAutor}
-                            descargando={descargando}
-                            alDescargar={descargar}
-                            alCompartir={() => setVentana("compartir")}
-                            alGuardar={guardar}
-                            alEditar={() => ir("editar", imagen.id)}
-                            alEliminar={() => setVentana("eliminar")}
-                        />
-                    )}
-                </section>
             </div>
-            {ventana === "compartir" && <VentanaCompartir imagen={imagen} alCerrar={() => setVentana(null)} />}
-            {ventana === "eliminar" && (
+            {ventana && (
                 <VentanaConfirmar
                     titulo="¿Eliminar imagen?"
                     texto="La imagen se quitará de la galería y se borrará del servidor."
                     error={errorEliminar}
                     textoBoton="Eliminar"
                     alConfirmar={eliminar}
-                    alCerrar={() => setVentana(null)}
+                    alCerrar={() => setVentana(false)}
                 />
             )}
         </>

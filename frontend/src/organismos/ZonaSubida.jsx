@@ -1,5 +1,4 @@
-import { LuFile, LuUpload } from "react-icons/lu";
-import ArchivoElegido from "../moleculas/ArchivoElegido";
+import { LuUpload, LuX } from "react-icons/lu";
 
 function ZonaSubida({ editando, vista, estado, enviando, alElegir, alQuitar }) {
     return (
@@ -14,29 +13,38 @@ function ZonaSubida({ editando, vista, estado, enviando, alElegir, alQuitar }) {
                         title="Elegir imagen"
                         className="absolute inset-0 cursor-pointer opacity-0"
                     />
-                    <span className="mb-2 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-vino text-dorado-claro md:h-16 md:w-16">
+                    <span className="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-vino text-dorado-claro">
                         <LuUpload size={24} />
                     </span>
-                    <p className="font-bold md:font-titulo md:text-lg">
-                        <span className="md:hidden">Toca para elegir una imagen</span>
-                        <span className="hidden md:inline">Arrastra y suelta tu imagen aquí</span>
-                    </p>
-                    <p className="hidden text-gris md:block">o</p>
-                    <span className="hidden items-center gap-2 rounded-xl border border-linea bg-white px-5 py-3 font-bold md:flex">
-                        <LuFile size={18} />
-                        Seleccionar archivo
-                    </span>
+                    <p className="font-bold md:font-titulo md:text-lg">Haz clic o arrastra tu imagen aquí</p>
                     <p className="text-xs text-gris">Formatos permitidos: JPG, PNG, WEBP · Tamaño máximo 10 MB</p>
                 </div>
             )}
             {vista.url && (
-                <ArchivoElegido
-                    vista={vista}
-                    estado={estado}
-                    editando={editando}
-                    enviando={enviando}
-                    alQuitar={alQuitar}
-                />
+                <div className="flex items-center gap-3.5 rounded-2xl border border-linea bg-white p-3">
+                    <img src={vista.url} alt="" className="h-14 w-14 shrink-0 rounded-xl bg-papel object-cover" />
+                    <div className="min-w-0 flex-1">
+                        <p className="flex justify-between gap-2 text-[13px]">
+                            <strong className="truncate">{vista.nombre}</strong>
+                            <span className="text-gris">{vista.tamano}</span>
+                        </p>
+                        <div className="my-1.5 h-1.5 overflow-hidden rounded-full bg-linea">
+                            <div className="h-full rounded-full bg-vino" style={{ width: estado.avance }}></div>
+                        </div>
+                        <p className="text-xs text-gris">{estado.texto}</p>
+                    </div>
+                    {!editando && (
+                        <button
+                            type="button"
+                            title="Quitar archivo"
+                            disabled={enviando}
+                            onClick={alQuitar}
+                            className="cursor-pointer text-gris"
+                        >
+                            <LuX size={18} />
+                        </button>
+                    )}
+                </div>
             )}
         </section>
     );

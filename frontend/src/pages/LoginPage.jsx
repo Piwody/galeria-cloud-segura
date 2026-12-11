@@ -1,7 +1,6 @@
 import { useState } from "react";
 import FormularioLogin from "../organismos/FormularioLogin";
 import PanelBienvenida from "../organismos/PanelBienvenida";
-import VentanaAviso from "../organismos/VentanaAviso";
 import VentanaRegistro from "../organismos/VentanaRegistro";
 import { API_URL, SIN_CONEXION, textoDelError } from "../api";
 import { validarRegistro } from "../validaciones";
@@ -15,7 +14,7 @@ function LoginPage({ alIngresar }) {
     const [registro, setRegistro] = useState(REGISTRO_VACIO);
     const [mensajeRegistro, setMensajeRegistro] = useState("");
     const [registrando, setRegistrando] = useState(false);
-    const [ventana, setVentana] = useState(null);
+    const [ventana, setVentana] = useState(false);
 
     function ingresar() {
         if (login.correo.trim().length < 3 || login.contrasena === "") {
@@ -71,7 +70,7 @@ function LoginPage({ alIngresar }) {
                 }
                 setRegistro(REGISTRO_VACIO);
                 setMensajeRegistro("");
-                setVentana(null);
+                setVentana(false);
                 setLogin({ ...login, correo: data.correo, contrasena: "" });
                 setMensaje({ texto: "Cuenta creada. Escribe tu contraseña para ingresar.", exito: true });
             })
@@ -89,21 +88,18 @@ function LoginPage({ alIngresar }) {
                     mensaje={mensaje}
                     ingresando={ingresando}
                     alIngresar={ingresar}
-                    alAbrir={setVentana}
+                    alRegistro={() => setVentana(true)}
                 />
             </section>
-            {ventana === "registro" && (
+            {ventana && (
                 <VentanaRegistro
                     registro={registro}
                     alCambiar={cambiarRegistro}
                     mensaje={mensajeRegistro}
                     registrando={registrando}
                     alRegistrar={registrarse}
-                    alCerrar={() => setVentana(null)}
+                    alCerrar={() => setVentana(false)}
                 />
-            )}
-            {(ventana === "recuperar" || ventana === "solicitar") && (
-                <VentanaAviso tipo={ventana} alCerrar={() => setVentana(null)} />
             )}
         </main>
     );

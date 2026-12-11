@@ -1,6 +1,6 @@
-import Chip from "./Chip";
+import Chip from "../moleculas/Chip";
 
-function ChipsCategorias({ categorias, activa, alElegir, contador }) {
+function FiltroCategorias({ categorias, activa, alElegir, contador }) {
     return (
         <section className="flex items-center justify-between gap-4">
             <nav className="flex gap-2 overflow-x-auto [scrollbar-width:none] lg:flex-wrap">
@@ -18,4 +18,4 @@ function ChipsCategorias({ categorias, activa, alElegir, contador }) {
     );
 }
 
-export default ChipsCategorias;
+export default FiltroCategorias;

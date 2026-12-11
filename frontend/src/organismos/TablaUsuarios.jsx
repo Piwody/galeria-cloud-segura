@@ -1,5 +1,5 @@
+import Skeleton from "../atoms/Skeleton";
 import Buscador from "../moleculas/Buscador";
-import FilaSkeleton from "../moleculas/FilaSkeleton";
 import FilaUsuario from "../moleculas/FilaUsuario";
 
 const COLUMNAS = ["Usuario", "Rol", "Estado", "Imágenes", "Acciones"];
@@ -23,8 +23,8 @@ function TablaUsuarios({
     if (error) pie = error;
 
     return (
-        <section className="hidden overflow-hidden rounded-[20px] border border-linea bg-white md:block">
-            <div className="flex gap-3 p-4">
+        <section className="overflow-hidden rounded-[20px] border border-linea bg-white">
+            <div className="flex flex-col gap-3 p-4 md:flex-row">
                 <Buscador valor={busqueda} alCambiar={setBusqueda} placeholder="Buscar por nombre o correo…" />
                 <select value={filtroRol} onChange={(e) => setFiltroRol(e.target.value)} className={SELECT}>
                     <option value="">Rol: Todos</option>
@@ -39,22 +39,33 @@ function TablaUsuarios({
                     <option>Suspendido</option>
                 </select>
             </div>
-            <table className="w-full text-left">
-                <thead className="bg-papel text-[11px] tracking-[1.3px] text-gris uppercase">
-                    <tr>
-                        {COLUMNAS.map((columna) => (
-                            <th key={columna} className="px-5 py-3.5 font-bold">
-                                {columna}
-                            </th>
-                        ))}
-                    </tr>
-                </thead>
-                <tbody>
-                    {cargando && [1, 2, 3, 4, 5].map((n) => <FilaSkeleton key={n} />)}
-                    {!cargando &&
-                        usuarios.map((usuario) => <FilaUsuario key={usuario.id} usuario={usuario} alAbrir={alAbrir} />)}
-                </tbody>
-            </table>
+            <div className="overflow-x-auto">
+                <table className="w-full min-w-[720px] text-left">
+                    <thead className="bg-papel text-[11px] tracking-[1.3px] text-gris uppercase">
+                        <tr>
+                            {COLUMNAS.map((columna) => (
+                                <th key={columna} className="px-5 py-3.5 font-bold">
+                                    {columna}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {cargando &&
+                            [1, 2, 3, 4, 5].map((n) => (
+                                <tr key={n} className="border-t border-linea">
+                                    <td colSpan="5" className="px-5 py-3">
+                                        <Skeleton clase="h-10 w-full" />
+                                    </td>
+                                </tr>
+                            ))}
+                        {!cargando &&
+                            usuarios.map((usuario) => (
+                                <FilaUsuario key={usuario.id} usuario={usuario} alAbrir={alAbrir} />
+                            ))}
+                    </tbody>
+                </table>
+            </div>
             <p className={"border-t border-linea px-5 py-4 text-xs " + (error ? "text-red-700" : "text-gris")}>{pie}</p>
         </section>
     );

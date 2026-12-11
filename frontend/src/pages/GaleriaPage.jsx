@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import ChipsCategorias from "../moleculas/ChipsCategorias";
+import Buscador from "../moleculas/Buscador";
 import Encabezado from "../organismos/Encabezado";
-import Herramientas from "../organismos/Herramientas";
+import FiltroCategorias from "../organismos/FiltroCategorias";
 import Mosaico from "../organismos/Mosaico";
+import PanelFiltros from "../organismos/PanelFiltros";
 import { SIN_CONEXION, pedir, textoDelError } from "../api";
-import { FILTROS_VACIOS, cantidadDeFiltros, ordenar } from "../filtros";
+
+const FILTROS_VACIOS = { visibilidad: "Todas", formato: "Todos", autor: "", meGusta: false, guardadas: false };
 
 function GaleriaPage({ usuario, ir, aviso, alSalir }) {
     const [imagenes, setImagenes] = useState([]);
@@ -12,7 +14,6 @@ function GaleriaPage({ usuario, ir, aviso, alSalir }) {
     const [categoria, setCategoria] = useState(null);
     const [busqueda, setBusqueda] = useState("");
     const [filtros, setFiltros] = useState(FILTROS_VACIOS);
-    const [orden, setOrden] = useState("recientes");
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
 
@@ -60,27 +61,38 @@ function GaleriaPage({ usuario, ir, aviso, alSalir }) {
             coincideMarcas
         );
     });
-    ordenar(visibles, orden);
 
-    const hayFiltros = categoria !== null || texto !== "" || cantidadDeFiltros(filtros) > 0;
+    let cantidad = 0;
+    if (filtros.visibilidad !== "Todas") cantidad++;
+    if (filtros.formato !== "Todos") cantidad++;
+    if (filtros.autor !== "") cantidad++;
+    if (filtros.meGusta) cantidad++;
+    if (filtros.guardadas) cantidad++;
+
+    const hayFiltros = categoria !== null || texto !== "" || cantidad > 0;
     const contador = hayFiltros && !cargando ? visibles.length + (visibles.length === 1 ? " imagen" : " imágenes") : "";
 
     return (
         <>
             <Encabezado sobretitulo="Explorar" titulo="Galería" usuario={usuario} ir={ir} alSalir={alSalir} />
 
-            <Herramientas
-                busqueda={busqueda}
-                setBusqueda={setBusqueda}
-                filtros={filtros}
-                setFiltros={setFiltros}
-                orden={orden}
-                setOrden={setOrden}
-                imagenes={imagenes}
-                resultados={visibles.length}
-            />
+            <section className="flex gap-3">
+                <Buscador
+                    valor={busqueda}
+                    alCambiar={setBusqueda}
+                    placeholder="Buscar por título, descripción, autor o categoría…"
+                />
+                <PanelFiltros
+                    filtros={filtros}
+                    setFiltros={setFiltros}
+                    alLimpiar={() => setFiltros(FILTROS_VACIOS)}
+                    cantidad={cantidad}
+                    imagenes={imagenes}
+                    resultados={visibles.length}
+                />
+            </section>
 
-            <ChipsCategorias categorias={categorias} activa={categoria} alElegir={setCategoria} contador={contador} />
+            <FiltroCategorias categorias={categorias} activa={categoria} alElegir={setCategoria} contador={contador} />
 
             {aviso && <p className="rounded-xl bg-green-50 px-3.5 py-2.5 text-green-800">{aviso}</p>}
             {error && <p className="text-red-700">{error}</p>}

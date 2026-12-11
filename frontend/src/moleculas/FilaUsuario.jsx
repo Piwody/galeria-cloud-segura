@@ -1,7 +1,10 @@
 import { LuBan, LuCheck, LuPencil, LuTrash2 } from "react-icons/lu";
 import Avatar from "../atoms/Avatar";
 import BotonIcono from "../atoms/BotonIcono";
-import InsigniasUsuario from "./InsigniasUsuario";
+import Insignia from "../atoms/Insignia";
+
+const COLOR_ROL = { Administrador: "vino", Editor: "dorado", Usuario: "gris" };
+const COLOR_ESTADO = { Activo: "vino", Inactivo: "gris", Suspendido: "azul" };
 
 function FilaUsuario({ usuario, alAbrir }) {
     return (
@@ -16,10 +19,12 @@ function FilaUsuario({ usuario, alAbrir }) {
                 </div>
             </td>
             <td className="px-5">
-                <InsigniasUsuario usuario={usuario} tipo="rol" />
+                <Insignia color={COLOR_ROL[usuario.rol]}>{usuario.rol}</Insignia>
             </td>
             <td className="px-5">
-                <InsigniasUsuario usuario={usuario} tipo="estado" />
+                <Insignia color={COLOR_ESTADO[usuario.estado]} punto>
+                    {usuario.estado}
+                </Insignia>
             </td>
             <td className="px-5">{usuario.total_imagenes}</td>
             <td className="px-5">
