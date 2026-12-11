@@ -134,7 +134,7 @@ Los administradores ven además **Usuarios** y **Seguridad** en el menú.
 
 | Qué cambias | Dónde | Cómo se ve el cambio |
 |---|---|---|
-| Diseño, textos, pantallas | `frontend/src/…` (componentes) y `frontend/0X-…/style.css` (estilos) | Guarda el archivo (Ctrl + S) y **Vite recarga la página solo**. |
+| Diseño, textos, pantallas | `frontend/src/…` (componentes; los estilos son clases de Tailwind en el `className`) | Guarda el archivo (Ctrl + S) y **Vite recarga la página solo**. |
 | Lógica de la API, reglas, base de datos | `backend/app/…` | Guarda el archivo y **uvicorn se reinicia solo** (por el `--reload`). Mira la terminal por si sale un error. |
 | Probar un endpoint sin la página | http://localhost:8000/docs | Elige el endpoint → **Try it out** → **Execute**. |
 

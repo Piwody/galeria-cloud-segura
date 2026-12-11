@@ -40,21 +40,5 @@ export default defineConfig(({ mode }) => {
 
     return {
         plugins: [react(), tailwindcss(), politicaDeSeguridad(apiUrl)],
-        build: {
-            rollupOptions: {
-                input: {
-                    inicio: "index.html",
-                    login: "01-inicio-sesion/index.html",
-                    galeria: "02-galeria-principal/index.html",
-                    registro: "03-registro-imagen/index.html",
-                    detalle: "04-detalle-imagen/index.html",
-                    usuarios: "05-gestion-usuarios/index.html",
-                    misImagenes: "06-mis-imagenes/index.html",
-                    favoritos: "07-favoritos/index.html",
-                    seguridad: "08-seguridad/index.html",
-                    guardados: "09-guardados/index.html",
-                },
-            },
-        },
     };
 });

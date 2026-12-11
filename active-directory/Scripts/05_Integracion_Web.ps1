@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 $ruta = "C:\AccesoMuralia"
 $recurso = "Muralia"
 
-$url = "http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com/01-inicio-sesion/index.html"
+$url = "http://muralia-app-913051689392.s3-website-us-east-1.amazonaws.com/"
 
 $lectura = "ADLAB\DL_Galeria_Lectura"
 $control = "ADLAB\DL_Galeria_ControlTotal"
