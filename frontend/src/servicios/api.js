@@ -99,6 +99,7 @@ export function formatoNumero(numero) {
     return Number(numero || 0).toLocaleString("es-EC");
 }
 
+// Lee el ?id= de la dirección, por ejemplo index.html?id=5 devuelve "5"
 export function idDeLaDireccion() {
     return new URLSearchParams(location.search).get("id");
 }
@@ -107,4 +108,12 @@ export function cerrarVentana() {
     const posicion = window.scrollY;
     location.hash = "";
     window.scrollTo(0, posicion);
+}
+
+// Imágenes de otros usuarios subidas después de la última vez que se limpiaron las notificaciones
+export function imagenesNuevas(lista) {
+    const marca = localStorage.getItem("muralia_notificaciones_" + USUARIO_ACTUAL) || "";
+    return lista
+        .filter((imagen) => imagen.usuario.id !== USUARIO_ACTUAL && imagen.fecha_registro > marca)
+        .sort((a, b) => b.fecha_registro.localeCompare(a.fecha_registro));
 }

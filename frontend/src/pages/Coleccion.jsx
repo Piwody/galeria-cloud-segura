@@ -4,8 +4,15 @@ import TarjetaSkeleton from "../molecules/TarjetaSkeleton";
 import BarraLateral from "../organism/BarraLateral";
 import BarraPestanas from "../organism/BarraPestanas";
 import EncabezadoPagina from "../organism/EncabezadoPagina";
-import useNotificaciones from "../servicios/useNotificaciones";
-import { API_URL, SIN_CONEXION, USUARIO_ACTUAL, revisarRespuesta, textoDelError, token } from "../servicios/api";
+import {
+    API_URL,
+    SIN_CONEXION,
+    USUARIO_ACTUAL,
+    imagenesNuevas,
+    revisarRespuesta,
+    textoDelError,
+    token,
+} from "../servicios/api";
 
 const ALTURAS = ["media", "alta", "baja", "media"];
 
@@ -35,7 +42,7 @@ function Coleccion({ tipo }) {
     const [imagenes, setImagenes] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
-    const { nuevas } = useNotificaciones();
+    const [nuevas, setNuevas] = useState([]);
 
     useEffect(() => {
         fetch(API_URL + coleccion.ruta, { headers: { Authorization: "Bearer " + token() } })
@@ -49,6 +56,15 @@ function Coleccion({ tipo }) {
             })
             .catch(() => setError(SIN_CONEXION))
             .finally(() => setCargando(false));
+    }, []);
+
+    useEffect(() => {
+        fetch(API_URL + "/imagenes", { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (!data.detail) setNuevas(imagenesNuevas(data));
+            })
+            .catch(() => {});
     }, []);
 
     function actualizarImagen(cambiada) {

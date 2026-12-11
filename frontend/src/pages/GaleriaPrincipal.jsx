@@ -10,8 +10,15 @@ import EncabezadoPagina from "../organism/EncabezadoPagina";
 import Mosaico from "../organism/Mosaico";
 import VentanaCuenta from "../organism/VentanaCuenta";
 import VentanaNotificaciones from "../organism/VentanaNotificaciones";
-import useNotificaciones from "../servicios/useNotificaciones";
-import { API_URL, SIN_CONEXION, revisarRespuesta, textoDelError, token } from "../servicios/api";
+import {
+    API_URL,
+    SIN_CONEXION,
+    USUARIO_ACTUAL,
+    imagenesNuevas,
+    revisarRespuesta,
+    textoDelError,
+    token,
+} from "../servicios/api";
 import { cantidadDeFiltros, listaDeAutores, ordenar, pasaLosFiltros } from "../servicios/filtros";
 
 const FILTROS_VACIOS = {
@@ -32,8 +39,7 @@ function GaleriaPrincipal() {
     const [panelAbierto, setPanelAbierto] = useState(null);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
-    const [aviso, setAviso] = useState("");
-    const { nuevas, limpiar } = useNotificaciones();
+    const [nuevas, setNuevas] = useState([]);
 
     useEffect(() => {
         fetch(API_URL + "/categorias", { headers: { Authorization: "Bearer " + token() } })
@@ -69,12 +75,22 @@ function GaleriaPrincipal() {
     }, [categoriaActiva]);
 
     useEffect(() => {
-        const nueva = new URLSearchParams(location.search).get("nueva");
-        if (nueva) {
-            setAviso("Imagen registrada. Ya aparece en la galería.");
-            history.replaceState(null, "", location.pathname);
-        }
+        fetch(API_URL + "/imagenes", { headers: { Authorization: "Bearer " + token() } })
+            .then((res) => revisarRespuesta(res))
+            .then((data) => {
+                if (!data.detail) setNuevas(imagenesNuevas(data));
+            })
+            .catch(() => {});
     }, []);
+
+    // Guarda la fecha de la imagen más nueva; desde ahí se cuentan las próximas notificaciones
+    function limpiarNotificaciones() {
+        if (nuevas.length === 0) {
+            return;
+        }
+        localStorage.setItem("muralia_notificaciones_" + USUARIO_ACTUAL, nuevas[0].fecha_registro);
+        setNuevas([]);
+    }
 
     // El mismo botón abre y cierra el panel; panelAbierto es "filtros", "orden" o null
     function alternarPanel(panel) {
@@ -148,7 +164,9 @@ function GaleriaPrincipal() {
                     contador={contador}
                 />
 
-                {aviso && <p className="aviso-exito">{aviso}</p>}
+                {location.search.includes("nueva") && (
+                    <p className="aviso-exito">Imagen registrada. Ya aparece en la galería.</p>
+                )}
                 <p className={error ? "mensaje mensaje-problema" : "mensaje"} id="mensaje">
                     {mensaje}
                 </p>
@@ -157,7 +175,7 @@ function GaleriaPrincipal() {
 
             <BarraPestanas activa="galeria" buscarEnEstaPagina={true} />
 
-            <VentanaNotificaciones nuevas={nuevas} onLimpiar={limpiar} />
+            <VentanaNotificaciones nuevas={nuevas} onLimpiar={limpiarNotificaciones} />
             <VentanaCuenta />
         </div>
     );
