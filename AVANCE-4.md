@@ -45,7 +45,7 @@ Esta versión ya trae las correcciones de la Fase 4 de Seguridad, adaptadas a Re
 | Control | Backend | Frontend (React) |
 |---|---|---|
 | Sesión con token firmado (HMAC-SHA256, 8 horas) | `seguridad.py`, `autenticacion.py`: el usuario sale del token, no de `usuario_id` | `pedir()` envía `Authorization: Bearer <token>` y cierra la sesión si la API responde 401 |
-| Permisos en el servidor | Usuarios y categorías solo Administrador; subir imágenes solo Editor o Administrador | "Nueva categoría" solo aparece al Administrador |
+| Permisos en el servidor | Usuarios y categorías solo Administrador; cualquier usuario con sesión sube imágenes; editar solo el autor y eliminar el autor o un Administrador | "Nueva categoría" solo aparece al Administrador |
 | Imágenes privadas | La API no se las entrega a otros usuarios | La galería ya no muestra privadas ajenas |
 | Contraseñas | Argon2id, mínimo 12 caracteres, bloqueo tras 5 intentos | Reglas de 12 caracteres en el registro y en Usuarios |
 | Cabeceras y CSP | Cabeceras de seguridad en la API | CSP en cada página de la versión de producción (`vite.config.js`) y en `error.html` |
